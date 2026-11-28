@@ -41,8 +41,25 @@ async function capture(path,viewport){
   await page.evaluate(async()=>{const step=Math.max(300,innerHeight-100);let y=0;while(y<document.documentElement.scrollHeight&&y<80000){scrollTo(0,y);await new Promise(r=>setTimeout(r,35));y+=step;}await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,2500))]);scrollTo(0,0);});
   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
   // Check critical component geometry independently of screenshot tolerance.
-  entry.components=await page.evaluate(()=>{const selectors=["main",".match-poster",".nf-details",".lineup-bench-tile",".lineup-tactics",".scout-method-grid",".stadium-hero"];return selectors.flatMap(selector=>{const e=document.querySelector(selector);if(!e)return [];const b=e.getBoundingClientRect();return [{selector,x:b.x,y:b.y+scrollY,width:b.width,height:b.height,overflow:Math.max(0,e.scrollWidth-e.clientWidth)}];});});
-  for(const c of entry.components)if(!Number.isFinite(c.width)||c.width<=0||c.height<=0||c.overflow>2)failures.push("Invalid component geometry: "+c.selector);
+  entry.components=await page.evaluate(()=>{
+   const selectors=["main",".match-poster",".nf-details",".lineup-bench-tile",".lineup-tactics",".scout-method-grid",".stadium-hero"];
+   return selectors.flatMap(selector=>{
+    const e=document.querySelector(selector);if(!e)return [];
+    const b=e.getBoundingClientRect(),overflow=Math.max(0,e.scrollWidth-e.clientWidth),overflowX=getComputedStyle(e).overflowX;
+    // The poster deliberately crops oversized artwork. Its own box and all
+    // visible links/buttons must remain inside the clipping boundary.
+    const clipped=selector===".match-poster"&&["hidden","clip"].includes(overflowX);
+    const clippedControls=clipped?[...e.querySelectorAll("a[href],button")].filter(n=>{
+     const r=n.getBoundingClientRect(),style=getComputedStyle(n);
+     return r.width>0&&r.height>0&&style.visibility!=="hidden"&&(r.left<b.left-2||r.right>b.right+2||r.top<b.top-2||r.bottom>b.bottom+2);
+    }).map(n=>n.getAttribute("aria-label")||n.textContent.trim()):[];
+    return [{selector,x:b.x,y:b.y+scrollY,width:b.width,height:b.height,overflow,overflowX,clipped,clippedControls,viewportWidth:innerWidth}];
+   });
+  });
+  for(const c of entry.components){
+   const invalidBox=![c.x,c.y,c.width,c.height].every(Number.isFinite)||c.width<=0||c.height<=0||c.x<-2||c.x+c.width>c.viewportWidth+2;
+   if(invalidBox||(!c.clipped&&c.overflow>2)||c.clippedControls.length)failures.push("Invalid component geometry: "+JSON.stringify(c));
+  }
   if(path==="/squad/matchday"){const sizes=await page.locator(".lineup-bench-tile a").evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));if(sizes.length!==7||sizes.some(h=>h<24))failures.push("Substitute target height below 24px");}
   entry.details=await page.evaluate(()=>({
    title:document.title,h1:document.querySelector("main h1")?.textContent,
