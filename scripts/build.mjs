@@ -18,12 +18,13 @@ for (const [page, [title, description]] of Object.entries(metadata)) {
     .replace(/(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_,a,b)=>a+esc(description)+b)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (_,a,b)=>a+url+b)
     .replace('<div id="root"></div>', () => '<div id="root" data-page="'+esc(page)+'">'+render(page)+'</div>');
+  if (page === "account" || page.startsWith("account/")) html = html.replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex,follow$2");
   if (!html.includes('data-page=') || !html.includes("<h1")) throw new Error("Prerender root not found: "+page);
   const file = page === "home" ? "dist/index.html" : "dist/"+page+".html";
   await mkdir(dirname(file), {recursive:true});
   await writeFile(file, html);
 }
-await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).map(p=>'  <url><loc>'+base+(p==="home"?"/":"/"+p)+'</loc></url>').join("\n")+'\n</urlset>\n');
+await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).filter(p=>p!=="account"&&!p.startsWith("account/")).map(p=>'  <url><loc>'+base+(p==="home"?"/":"/"+p)+'</loc></url>').join("\n")+'\n</urlset>\n');
 await writeFile("dist/404.html", template.replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2").replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
 await rm(".prerender", {recursive:true,force:true});
 console.log("Prerendered "+Object.keys(metadata).length+" pages");

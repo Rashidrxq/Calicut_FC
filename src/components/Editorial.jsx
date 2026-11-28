@@ -4,6 +4,7 @@ import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
 import champions from "../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
+import { SupporterVoice } from "./SupporterAccount";
 import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "./ClubStore";
 import { FanRegistration } from "./FanRegistration";
@@ -76,6 +77,7 @@ export function Home() {
         </div>
         <NewsGrid />
       </section>
+      <SupporterVoice />
       <section className="archive">
         <div className="wrap archivegrid">
           <img

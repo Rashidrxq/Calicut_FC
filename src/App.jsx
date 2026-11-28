@@ -11,6 +11,7 @@ import { ClubHub } from "./components/ClubHub";
 import { StorePage } from "./components/StorePage";
 import { TicketPage } from "./components/TicketPage";
 import { MyTickets } from "./components/MyTickets";
+import { SupporterAccount } from "./components/SupporterAccount";
 import { FanRegistration } from "./components/FanRegistration";
 const routes = {
   news: NewsGrid,
@@ -64,6 +65,8 @@ export function App({ page = "home" }) {
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
+        ) : page === "account" ? (
+          <SupporterAccount />
         ) : page === "account/tickets" ? (
           <MyTickets />
         ) : page === "tickets" ? (

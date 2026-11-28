@@ -24,6 +24,10 @@ export const metadata = {
     "Fan & volunteer registration | Calicut FC",
     "Explore the fan and volunteer registration preview for the independent Calicut FC supporter project."
   ],
+  "account": [
+    "Supporter Account | Calicut FC",
+    "Explore the supporter account, matchday tickets, club shop and fan story submission frontend preview."
+  ],
   "account/tickets": [
     "My Tickets | Calicut FC Demo Wallet",
     "View locally saved demonstration matchday passes. No real tickets or user authentication."
