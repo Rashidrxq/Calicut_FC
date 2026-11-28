@@ -40,6 +40,6 @@ export function NextFixtureCard({upcoming,season}){
     <small className="nf-ticket-note">Real ticket sales are not open.</small>
    </aside>
   </div>
-  <div className="nf-links"><a href="/squad"><Users size={18} aria-hidden="true"/><span>Meet the squad</span><ArrowUpRight size={16} aria-hidden="true"/></a><a href="/fixtures"><CalendarDays size={18} aria-hidden="true"/><span>Fixtures & results</span><ArrowUpRight size={16} aria-hidden="true"/></a><a href="/fans"><span className="nf-mini-mark" aria-hidden="true">CFC</span><span>The Beacons</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
+  <div className="nf-links"><a href="/squad/matchday"><Users size={18} aria-hidden="true"/><span>Meet the squad</span><ArrowUpRight size={16} aria-hidden="true"/></a><a href="/fixtures"><CalendarDays size={18} aria-hidden="true"/><span>Fixtures & results</span><ArrowUpRight size={16} aria-hidden="true"/></a><a href="/fans"><span className="nf-mini-mark" aria-hidden="true">CFC</span><span>The Beacons</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
  </section>;
 }

@@ -51,6 +51,7 @@ export function Squad() {
               <br />
               <em>team.</em>
             </h1>
+            <a className="button" href="/squad/matchday">MATCHDAY LINE-UP ↗</a>
           </div>
           <div className="team-lineup" aria-hidden="true">
             {["emil-benny", "maximiliano-urruti", "mirshad-michu"].map(

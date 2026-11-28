@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {resolveLineup} from "../src/components/matchday-lineup-model.js";
+const roster=JSON.parse(readFileSync(new URL("../data/squad.json",import.meta.url),"utf8"));
+test("eleven starters and unique squad, correctly grouped",()=>{const {starters,bench}=resolveLineup(roster);assert.equal(starters.length,11);assert.equal(new Set([...starters.map(s=>s.player.slug),...bench.map(p=>p.slug)]).size,18);assert.deepEqual(["GK","DEF","MID","FWD"].map(g=>starters.filter(s=>s.group===g).length),[1,4,3,3]);for(const s of starters){assert.equal(s.group,s.player.position);assert.ok(s.x>0&&s.x<100&&s.y>0&&s.y<100);}});
+test("invalid roster fails rather than inventing players",()=>{assert.throws(()=>resolveLineup([]));});

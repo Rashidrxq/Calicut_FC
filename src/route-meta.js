@@ -8,6 +8,10 @@ export const metadata = {
     "First team squad | Calicut FC",
     "Explore the Calicut FC first team and individual player profiles."
   ],
+  "squad/matchday": [
+    "Matchday Line-up Preview | Calicut FC",
+    "Explore an illustrative Calicut FC starting eleven, substitutes and tactical 4–3–3 pitch. Official line-up awaiting confirmation."
+  ],
   "fixtures": [
     "Fixtures & results | Calicut FC",
     "Calicut FC match results, upcoming fixtures and Super League Kerala updates."

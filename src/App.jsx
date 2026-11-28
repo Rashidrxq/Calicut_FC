@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { Header, Footer, pages } from "./components/Layout";
 import { Home, NewsGrid } from "./components/Editorial";
 import { Squad, Fans } from "./components/Community";
+import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";
 import { PlayerProfile, playerForRoute } from "./components/Players";
 import sections from "../data/club-sections.json";
@@ -61,7 +62,7 @@ export function App({ page = "home" }) {
       >
         Skip to content
       </a>
-      <Header page={player ? "squad" : page === "fans/register" ? "fans" : page} />
+      <Header page={player || page === "squad/matchday" ? "squad" : page === "fans/register" ? "fans" : page} />
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
@@ -79,6 +80,8 @@ export function App({ page = "home" }) {
           <ClubHub section={section} />
         ) : player ? (
           <PlayerProfile player={player} />
+        ) : page === "squad/matchday" ? (
+          <MatchdayLineup />
         ) : page === "squad" ? (
           <Squad />
         ) : page === "fixtures" ? (
