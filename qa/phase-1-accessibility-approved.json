@@ -1,0 +1,63 @@
+{
+  "baselineArtifact": 15262196996,
+  "reviewedCandidateArtifact": 15264617081,
+  "reviewedCandidateCommit": "bb44945785fb971dedfec145bbccc154be89e277",
+  "entries": [
+    {
+      "path": "/",
+      "viewport": "desktop",
+      "before": [
+        1440,
+        8918
+      ],
+      "after": [
+        1440,
+        8918
+      ],
+      "sha256": "8c511108d9f96fd15ab7dc00be6ab1c4970d13a606be4a2313d577c6a7ced01e",
+      "reason": "Reviewed fixture semantic correction and icon positioning; 536 changed pixels, no size change."
+    },
+    {
+      "path": "/squad/matchday",
+      "viewport": "desktop",
+      "before": [
+        1440,
+        4161
+      ],
+      "after": [
+        1440,
+        4173
+      ],
+      "sha256": "17f646a3aacc2125e88ac12f7b7e2245e460242ae242f97f21c504e7fd5ced48",
+      "reason": "Substitute contrast and minimum link size; 12px height increase."
+    },
+    {
+      "path": "/squad/matchday",
+      "viewport": "tablet",
+      "before": [
+        768,
+        3490
+      ],
+      "after": [
+        768,
+        3570
+      ],
+      "sha256": "5ab38cd8e40c9a109b6abde9c74b0426e6961b58fba6c21fbbac3c316a6999cb",
+      "reason": "Substitute contrast and minimum link size; 80px height increase."
+    },
+    {
+      "path": "/squad/matchday",
+      "viewport": "mobile",
+      "before": [
+        390,
+        4613
+      ],
+      "after": [
+        390,
+        4680
+      ],
+      "sha256": "2f5258e9c3fdfe6fcae820b16a6f1c51c07a66be4d674cd57025f2cd131bd902",
+      "reason": "Substitute contrast and minimum link size; 67px height increase."
+    }
+  ]
+}

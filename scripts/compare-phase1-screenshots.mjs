@@ -1,6 +1,9 @@
 import { chromium } from "@playwright/test";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+const approvals=JSON.parse(await readFile(new URL("../qa/phase-1-accessibility-approved.json",import.meta.url),"utf8"));
+if(approvals.baselineArtifact!==15262196996||approvals.entries.length!==4)throw Error("Unexpected visual approval manifest");
 const original=resolve("test-results/original-baseline"),candidate=resolve("test-results/phase-1-candidate");
 const a=JSON.parse(await readFile(resolve(original,"report.json"),"utf8")),b=JSON.parse(await readFile(resolve(candidate,"report.json"),"utf8"));
 if(a.baselineCommit!==b.baselineCommit||a.screenshotClock!==b.screenshotClock||a.captured!==150||b.plannedCaptures!==150)throw Error("Baseline identity or capture count mismatch");
@@ -33,11 +36,16 @@ try{
   const {diff:image,...metrics}=diff;Object.assign(r,metrics);
   if(image)await writeFile(resolve(candidate,"diffs",before.screenshot.replaceAll("/","--")),Buffer.from(image,"base64"));
   r.status=!r.dimensionMismatch&&r.changed===0&&!r.metadataDifferences.length?"passed":"failed";
+  const approved=approvals.entries.find(e=>e.path===r.path&&e.viewport===r.viewport);
+  if(r.status==="failed"&&approved&&!r.metadataDifferences.length&&JSON.stringify(r.before)===JSON.stringify(approved.before)&&JSON.stringify(r.after)===JSON.stringify(approved.after)){
+   r.candidateSha256=createHash("sha256").update(y).digest("hex");
+   if(r.candidateSha256===approved.sha256){r.status="approved-accessibility";r.approvalReason=approved.reason;}
+  }
  }
 }finally{
  await browser.close();
- const report={baselineArtifact:15262196996,compared:results.length,identical:results.filter(x=>x.status==="passed").length,different:results.filter(x=>x.status!=="passed").length,results};
+ const report={baselineArtifact:15262196996,compared:results.length,identical:results.filter(x=>x.status==="passed").length,approvedAccessibility:results.filter(x=>x.status==="approved-accessibility").length,different:results.filter(x=>x.status==="failed").length,results};
  await writeFile(resolve(candidate,"comparison.json"),JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({compared:report.compared,identical:report.identical,different:report.different,failures:results.filter(r=>r.status!=="passed")},null,2));
+ console.log(JSON.stringify({compared:report.compared,identical:report.identical,approvedAccessibility:report.approvedAccessibility,different:report.different,approved:results.filter(r=>r.status==="approved-accessibility"),failures:results.filter(r=>r.status==="failed")},null,2));
  if(report.compared!==150||report.different)process.exitCode=1;
 }
