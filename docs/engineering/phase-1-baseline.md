@@ -18,3 +18,7 @@ The script checks HTTP status, prerender route, SEO metadata/canonical/robots, v
 ## Status at creation
 
 Production deployment identity verified; screenshot and browser results pending execution. A successful Vercel build alone is not a pass. Report pre-existing defects separately, and do not bypass failed checks.
+
+## Baseline evidence review — 28 November 2026
+
+Original run [46143037026](https://github.com/Rashidrxq/Calicut_FC/actions/runs/46143037026), [artifact 15262196996](https://github.com/Rashidrxq/Calicut_FC/actions/runs/46143037026/artifacts/15262196996). Original archive SHA-256: `4aae7b870bf98517b022331a11880dde073c7bccf3ad4cd893187142548b6774`. ZIP CRC and checksum verified; 150/150 PNG captures, 144/150 page checks passed, 4/10 journeys passed. Representative screenshots reviewed; no candidate pixel comparison yet. No recorded overflow, broken first-party images or metadata failures. All six failed route/viewport checks report React hydration error #418 on / and /tickets. This predates Phase 1 changes. Three test issues identified: ambiguous mobile menu selector, disabled fieldset matcher, duplicated article title in closed details. Corrected the assertions without weakening browser-error detection. Original artifact remains the baseline. Root cause of hydration error pending Phase 1.2 investigation; do not merge. Retain the original ZIP before GitHub artifact expiration.
