@@ -8,6 +8,7 @@ import { MatchCentre } from "./components/Matches";
 import { PlayerProfile, playerForRoute } from "./components/Players";
 import sections from "../data/club-sections.json";
 import { ClubHub } from "./components/ClubHub";
+import { StorePage } from "./components/StorePage";
 const routes = {
   news: NewsGrid,
   squad: Squad,
@@ -60,6 +61,8 @@ export function App({ page = "home" }) {
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
+        ) : page === "store" ? (
+          <StorePage />
         ) : section ? (
           <ClubHub section={section} />
         ) : player ? (

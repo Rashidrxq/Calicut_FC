@@ -20,6 +20,10 @@ export const metadata = {
     "Fan zone | Calicut FC",
     "Explore the Beacons supporters’ community and club social channels."
   ],
+  "store": [
+    "Calicut FC Store | Jersey & Merchandise Collection Preview",
+    "Explore Calicut FC-inspired jersey, supporter scarf and club cap concepts. Independent supporter project; ordering is not yet available."
+  ],
   "club": [
     "About Calicut FC | Calicut FC",
     "Explore about calicut fc on the independent Calicut FC supporter website."

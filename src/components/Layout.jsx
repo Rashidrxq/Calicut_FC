@@ -9,6 +9,7 @@ export const pages = {
   fixtures: "Fixtures & results",
   news: "News",
   fans: "Fan zone",
+  store: "Store",
 };
 export const socials = {
   Instagram: "https://www.instagram.com/calicut_fc_official/",

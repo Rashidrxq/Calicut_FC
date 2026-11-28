@@ -10,7 +10,7 @@ const collection = [
   { id:"detail", name:"The club crest", line:"Made of identity.", description:"A closer look at the crest and the texture of the club’s home shirt.", tag:"04 / KIT DETAIL" },
 ];
 
-function ProductArt({ type, className = "" }) {
+export function ProductArt({ type, className = "" }) {
   const uid = useId().replace(/:/g, "");
   const g = (name) => uid + "-" + name;
   const paint = (name) => "url(#" + g(name) + ")";
@@ -84,9 +84,9 @@ export function ClubStore() {
           <span className="club-store-index">{item.tag}</span>
           <h3>{item.line}</h3>
           <p>{item.description}</p>
-          <button type="button" className="club-store-next" onClick={() => move(1)}>
+          <a href="/store" className="club-store-next">
             Explore collection <ArrowRight size={17} aria-hidden="true" />
-          </button>
+          </a>
         </div>
         <div className="club-store-hero" key={item.id}>
           <ProductArt type={item.id} className="club-store-main-art" />

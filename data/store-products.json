@@ -1,0 +1,37 @@
+[
+  {
+    "id": "home-jersey",
+    "name": "Calicut home jersey",
+    "category": "Kits",
+    "art": "jersey",
+    "description": "A navy and teal shirt concept inspired by Calicut’s home colours.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ]
+  },
+  {
+    "id": "supporter-scarf",
+    "name": "The Beacons scarf",
+    "category": "Accessories",
+    "art": "scarf",
+    "description": "A club-inspired scarf concept for supporters on matchday.",
+    "sizes": [
+      "One size"
+    ]
+  },
+  {
+    "id": "club-cap",
+    "name": "Calicut club cap",
+    "category": "Lifestyle",
+    "art": "cap",
+    "description": "A navy and teal everyday cap concept featuring the club crest.",
+    "sizes": [
+      "One size"
+    ]
+  }
+]
