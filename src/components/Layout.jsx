@@ -1,4 +1,5 @@
 import { SponsorLogo } from "./SponsorLogo";
+import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
@@ -158,16 +159,18 @@ export const kitPartners = [
 ];
 
 export function Footer() {
+  const sponsorSurface = useRef(null);
   return (
     <footer className="club-footer">
       <section className="partner-wall" aria-label="Season three kit partners">
-        <div className="wrap">
+        <SponsorLaser surfaceRef={sponsorSurface} />
+        <div className="wrap partner-wall-content">
           <div className="partner-heading">
             <span>CALICUT FC</span>
             <h2>Club partners</h2>
             <span>SLK / SEASON 03</span>
           </div>
-          <ul>
+          <ul ref={sponsorSurface}>
             {kitPartners.map(([name, role]) => (
               <li key={name}>
                 <SponsorLogo name={name}/>
