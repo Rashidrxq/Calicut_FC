@@ -1,0 +1,87 @@
+.club-intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  background: #061725;
+  color: #f3fafb;
+  pointer-events: none;
+  overflow: hidden;
+  animation: club-intro-exit 360ms cubic-bezier(.4,0,.2,1) 1440ms both;
+}
+.club-intro-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 34px);
+  padding-inline: 16px;
+  max-width: 100%;
+}
+.club-intro-crest {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(58px, 9vw, 100px);
+  height: auto;
+  aspect-ratio: 96 / 112;
+  object-fit: contain;
+}
+.club-intro-words {
+  position: relative;
+  width: clamp(170px, 42vw, 340px);
+  height: clamp(65px, 11vw, 108px);
+  overflow: hidden;
+}
+.club-intro-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font: 800 clamp(2rem, 6vw, 4.6rem)/.9 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  opacity: 0;
+}
+.club-intro-word-0 {
+  color: var(--aqua);
+  animation: club-intro-word-first 480ms cubic-bezier(.22,.61,.36,1) both;
+}
+.club-intro-word-1 {
+  color: #f3fafb;
+  animation: club-intro-word-next 480ms cubic-bezier(.22,.61,.36,1) 480ms both;
+}
+.club-intro-word-2 {
+  animation: club-intro-word-final 480ms cubic-bezier(.22,.61,.36,1) 960ms both;
+}
+.club-intro-word-2 small {
+  font: 400 clamp(.9rem, 2.3vw, 1.8rem)/1.2 var(--body);
+  letter-spacing: .12em;
+  margin-top: 6px;
+  color: var(--aqua);
+}
+@keyframes club-intro-word-first {
+  0%, 65% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-45%); }
+}
+@keyframes club-intro-word-next {
+  0% { opacity: 0; transform: translateY(45%); }
+  24%, 65% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-45%); }
+}
+@keyframes club-intro-word-final {
+  0% { opacity: 0; transform: translateY(45%); }
+  25%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes club-intro-exit {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 360px) {
+  .club-intro-lockup { gap: 12px; }
+  .club-intro-words { width: 170px; }
+  .club-intro-word { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .club-intro-loader { display: none; animation: none; }
+}
