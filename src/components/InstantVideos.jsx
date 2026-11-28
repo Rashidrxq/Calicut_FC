@@ -5,7 +5,9 @@ import "./instant-videos.css";
 
 const watchUrl = (id) => "https://www.youtube.com/watch?v=" + id;
 
-export function InstantVideos() {
+const categories = ["Goals", "Assists", "Dribbles", "Celebrations", "Match highlights", "Saves"];
+
+export function InstantVideos({ items = videos }) {
   const rail = useRef(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
@@ -29,7 +31,7 @@ export function InstantVideos() {
       observer?.disconnect();
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [items.length]);
 
   useEffect(() => {
     if (active && dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -63,9 +65,9 @@ export function InstantVideos() {
     <section className="instant-videos" aria-labelledby="instant-videos-title">
       <div className="instant-videos-heading">
         <div>
-          <span className="kicker">THE GAME IN MOTION / CFC TV</span>
-          <h2 id="instant-videos-title">Instant videos<span>.</span></h2>
-          <p>Relive the moments that make us Calicut.</p>
+          <span className="kicker">THE GAME IN MOTION</span>
+          <h2 id="instant-videos-title">Calicut FC TV<span>.</span></h2>
+          <p>Goals, skills and moments that make us Calicut.</p>
         </div>
         <div className="instant-videos-controls" aria-label="Video carousel controls">
           <button type="button" aria-label="Previous videos" aria-controls="instant-video-rail"
@@ -81,7 +83,22 @@ export function InstantVideos() {
             event.preventDefault();
             move(event.key === "ArrowLeft" ? -1 : 1);
           }}>
-        {videos.map((video) => (
+        {items.length === 0 && categories.map((category, index) => (
+          <li className="instant-video-card instant-video-placeholder" key={category}>
+            <div className="instant-video-poster">
+              <span className="instant-video-category">{category}</span>
+              <span className="instant-placeholder-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span className="instant-placeholder-mark" aria-hidden="true"><Play size={28} /></span>
+              <span className="instant-placeholder-status">COMING SOON</span>
+            </div>
+            <div className="instant-video-copy">
+              <span className="instant-video-date">CALICUT FC TV</span>
+              <h3>{category}</h3>
+              <p>Videos coming soon</p>
+            </div>
+          </li>
+        ))}
+        {items.map((video) => (
           <li className="instant-video-card" key={video.id}>
             <a href={watchUrl(video.id)} onClick={(event) => play(event, video)}
                aria-label={"Watch " + video.title}>
@@ -104,9 +121,7 @@ export function InstantVideos() {
       </ul>
       <div className="instant-video-footer">
         <span>SWIPE OR SCROLL TO EXPLORE</span>
-        <a href="https://www.youtube.com/@superleaguekerala" target="_blank" rel="noopener noreferrer">
-          More league videos <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <span>{items.length === 0 ? "VIDEO LIBRARY COMING SOON" : items.length + " VIDEOS"}</span>
       </div>
       <dialog className="instant-video-dialog" ref={dialog} onClose={onClose}
         aria-labelledby="instant-player-title">

@@ -58,3 +58,25 @@
 @media(prefers-reduced-motion:reduce) {
   .instant-videos *, .instant-videos *::before, .instant-videos *::after { transition:none !important; }
 }
+
+/* Intentional empty state: no remote media, fake footage or playable controls. */
+.instant-video-placeholder .instant-video-poster {
+  background: repeating-linear-gradient(125deg, transparent 0 44px, #49dfcf13 45px 46px, transparent 47px 64px),
+    radial-gradient(ellipse at 80% 90%, #036d77 0%, #092b3c 55%, #061725 100%);
+}
+.instant-video-placeholder .instant-video-poster::after { display:none; }
+.instant-placeholder-index {
+  position:absolute; right:12px; bottom:-8px;
+  font:800 clamp(5rem,9vw,8rem)/1 var(--display); color:#49dfcf20;
+  letter-spacing:-.06em; pointer-events:none;
+}
+.instant-placeholder-mark {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:56px; height:56px;
+  border:1px solid #49dfcf70; border-radius:50%; color:var(--aqua);
+}
+.instant-placeholder-mark svg { margin-left:3px; }
+.instant-placeholder-status {
+  position:absolute; bottom:12px; left:12px; color:var(--muted);
+  font:600 .68rem var(--body); letter-spacing:.12em;
+}
