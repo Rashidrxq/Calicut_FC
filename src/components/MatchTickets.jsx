@@ -21,7 +21,7 @@ export function StadiumPlan({ selected, select }) {
           const c=classFor(z.tier).color;
           const [x,y]=zoneLabel(z.index);
           return <g key={z.id} className={"ticket-map-zone"+(active?" selected":"")} onClick={()=>select(z.id)} aria-hidden="true">
-            <title>{z.id} · {z.label} · {classFor(z.tier).name}</title>
+            <title>{`${z.id} · ${z.label} · ${classFor(z.tier).name}`}</title>
             {[0,1,2,3,4,5].map(i=><path key={i} d={zonePath(z.index,174+i*14,91+i*11.5,186+i*14,101+i*11.5)} fill={active?"#063538":c} fillOpacity={i===2?.78:1} stroke="#f8faf6" strokeWidth="1.3"/>)}
             <path className="ticket-zone-outline" d={zonePath(z.index,174,91,256,158)} fill="transparent" stroke={active?"#063538":"transparent"} strokeWidth="2.5"/>
             <text x={x} y={y} fill={active?"#fff":"#092d3b"} fontSize="10" fontWeight="700" textAnchor="middle" dominantBaseline="central" stroke={active?"#063538":"#f8faf6"} strokeWidth="2.5" paintOrder="stroke">{z.id}</text>

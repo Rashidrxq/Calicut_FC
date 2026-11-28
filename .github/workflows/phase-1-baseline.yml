@@ -1,12 +1,13 @@
-name: Phase 1.1 production baseline
+name: Phase 1.2 candidate verification
 on:
   push:
     branches: ["engineering/phase-1-stability"]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
-  baseline:
+  candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -22,15 +23,35 @@ jobs:
         run: npm run build
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Capture production screenshots and verify workflows
+      - name: Download and verify immutable original baseline
         env:
-          BASELINE_URL: https://calicut-fc.vercel.app
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p test-results/original-baseline
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Rashidrxq/Calicut_FC/actions/artifacts/15262196996/zip" -o /tmp/phase1-original.zip
+          echo "4aae7b870bf98517b022331a11880dde073c7bccf3ad4cd893187142548b6774  /tmp/phase1-original.zip" | sha256sum --check
+          unzip -q /tmp/phase1-original.zip -d test-results/original-baseline
+      - name: Start clean-URL static candidate server
+        run: |
+          node scripts/serve-phase1-candidate.mjs > /tmp/phase1-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ -o /dev/null && exit 0; sleep 1; done
+          cat /tmp/phase1-server.log
+          exit 1
+      - name: Inspect original and candidate hydration
+        run: node scripts/probe-phase1-hydration.mjs
+      - name: Capture candidate screenshots and verify all workflows
+        env:
+          BASELINE_URL: http://127.0.0.1:4173
+          BASELINE_OUTPUT: test-results/phase-1-candidate
         run: node scripts/capture-phase1-baseline.mjs
-      - name: Retain baseline evidence
+      - name: Compare candidate to original baseline
+        if: always()
+        run: node scripts/compare-phase1-screenshots.mjs
+      - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: phase-1-production-baseline
-          path: test-results/phase-1-baseline/
-          if-no-files-found: warn
+          name: phase-1-candidate-evidence
+          path: test-results/phase-1-candidate/
+          if-no-files-found: error
           retention-days: 90
