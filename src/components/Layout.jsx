@@ -164,12 +164,12 @@ export function Footer() {
     <footer className="club-footer">
       <section className="partner-wall" aria-label="Season three kit partners">
         <SponsorLaser surfaceRef={sponsorSurface} />
+        <div className="partner-heading">
+          <span className="partner-meta-left">CALICUT FC</span>
+          <h2>Sponsors</h2>
+          <span className="partner-meta-right">SLK / SEASON 03</span>
+        </div>
         <div className="wrap partner-wall-content">
-          <div className="partner-heading">
-            <span>CALICUT FC</span>
-            <h2>Club partners</h2>
-            <span>SLK / SEASON 03</span>
-          </div>
           <ul ref={sponsorSurface}>
             {kitPartners.map(([name, role]) => (
               <li key={name}>

@@ -776,9 +776,25 @@ footer {
   background: #061725;
   color: var(--white);
 }
-.partner-wall-content { position: relative; z-index: 1; padding-top: clamp(145px, 20vw, 245px); }
-.partner-heading { border-bottom: 0; padding-bottom: 18px; }
-.partner-heading > span { color: #b9d1d8; }
+.partner-wall-content { position: relative; z-index: 1; padding-top: clamp(200px, 24vw, 305px); }
+/* Heading is a sibling of the shader, above its stacking layer for legibility. */
+.partner-wall .partner-heading {
+  position: absolute; inset: clamp(18px, 2.4vw, 32px) 0 auto;
+  z-index: 3; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: start; gap: clamp(6px, 2vw, 22px);
+  padding: 0 clamp(16px, 3vw, 48px); border: 0; pointer-events: none;
+}
+.partner-wall .partner-heading h2 {
+  font: 300 clamp(2rem, 4vw, 3.8rem)/1 var(--body);
+  text-transform: uppercase; letter-spacing: .12em; color: #e0f4f2;
+  text-align: center; text-shadow: 0 1px 12px #061725, 0 1px 24px #061725;
+}
+.partner-wall .partner-heading > span {
+  display: block; color: #b9d1d8; font: 400 clamp(.64rem, 1.15vw, .86rem)/1.4 var(--body);
+  letter-spacing: .12em; padding-top: 5px;
+}
+.partner-meta-left { justify-self: start; text-align: left; }
+.partner-meta-right { justify-self: end; text-align: right; }
 .partner-wall ul {
   margin-top: 0;
   padding: 26px 12px;
@@ -789,13 +805,16 @@ footer {
 }
 .partner-laser-stage { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .partner-laser-fallback { position: absolute; inset: 0; opacity: .28; background:
-  linear-gradient(90deg, transparent calc(50% - 12px), #00b4b633 calc(50% - 3px), #49dfcfcc 50%, #00b4b633 calc(50% + 3px), transparent calc(50% + 12px)) top center / 100% clamp(145px,20vw,245px) no-repeat,
+  linear-gradient(90deg, transparent calc(50% - 12px), #00b4b633 calc(50% - 3px), #49dfcfcc 50%, #00b4b633 calc(50% + 3px), transparent calc(50% + 12px)) top center / 100% clamp(200px,24vw,305px) no-repeat,
   radial-gradient(ellipse at 50% 0%, #00b4b629, transparent 58%); }
 .partner-laser-stage .partner-laser-shader { position: absolute; inset: 0; }
-.partner-laser-toggle { position: absolute; top: 12px; right: max(5%, calc((100% - 1360px)/2)); z-index: 3; color: #b9d1d8; font-size: .68rem; padding: 6px 9px; border: 1px solid #284b59; }
+.partner-laser-toggle { position: absolute; top: 88px; right: clamp(16px, 3vw, 48px); z-index: 3; color: #b9d1d8; font-size: .68rem; padding: 6px 9px; border: 1px solid #284b59; }
 .partner-laser-toggle:hover { color: #49dfcf; }
 @media (max-width: 780px) {
-  .partner-wall-content { padding-top: 145px; }
+  .partner-wall-content { padding-top: 200px; }
+  .partner-wall .partner-heading h2 { font-size: clamp(1.25rem, 5vw, 2.2rem); letter-spacing: .09em; }
+  .partner-wall .partner-heading > span { font-size: clamp(.57rem, 1.8vw, .75rem); letter-spacing: .06em; padding-top: 3px; }
+  .partner-laser-toggle { top: 70px; }
   .partner-wall ul { gap: 16px 0; padding: 20px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
