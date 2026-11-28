@@ -31,6 +31,16 @@ jobs:
           curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Rashidrxq/Calicut_FC/actions/artifacts/15262196996/zip" -o /tmp/phase1-original.zip
           echo "4aae7b870bf98517b022331a11880dde073c7bccf3ad4cd893187142548b6774  /tmp/phase1-original.zip" | sha256sum --check
           unzip -q /tmp/phase1-original.zip -d test-results/original-baseline
+      - name: Download and verify reviewed accessibility baseline v1.5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p test-results/reviewed-baseline
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Rashidrxq/Calicut_FC/actions/artifacts/15264617081/zip" -o /tmp/phase15-reviewed.zip
+          echo "9c3704ac39e26c89cffb4dea3813437519d07d864d104e93ddce1fd6f4fcea7f  /tmp/phase15-reviewed.zip" | sha256sum --check
+          unzip -q /tmp/phase15-reviewed.zip -d test-results/reviewed-baseline
+      - name: Verify visual policy unit tests
+        run: node --test tests/visual-policy.test.js
       - name: Start clean-URL static candidate server
         run: |
           node scripts/serve-phase1-candidate.mjs > /tmp/phase1-server.log 2>&1 &
@@ -44,7 +54,7 @@ jobs:
           BASELINE_URL: http://127.0.0.1:4173
           BASELINE_OUTPUT: test-results/phase-1-candidate
         run: node scripts/capture-phase1-baseline.mjs
-      - name: Compare candidate to original baseline
+      - name: Compare candidate to versioned visual references
         if: always()
         run: node scripts/compare-phase1-screenshots.mjs
       - name: Verify empty-data production prerender and fallback UI

@@ -1,0 +1,36 @@
+{
+  "version": "1.5.0",
+  "historical": {
+    "artifact": 15262196996,
+    "sha256": "4aae7b870bf98517b022331a11880dde073c7bccf3ad4cd893187142548b6774"
+  },
+  "reviewed": {
+    "artifact": 15264617081,
+    "sha256": "9c3704ac39e26c89cffb4dea3813437519d07d864d104e93ddce1fd6f4fcea7f",
+    "commit": "bb44945785fb971dedfec145bbccc154be89e277"
+  },
+  "policy": {
+    "maxChangedRatio": 0.0005,
+    "maxChannelDelta": 12,
+    "maxTileChangedRatio": 0.15,
+    "tileSize": 32
+  },
+  "overrides": [
+    {
+      "path": "/",
+      "viewport": "desktop"
+    },
+    {
+      "path": "/squad/matchday",
+      "viewport": "desktop"
+    },
+    {
+      "path": "/squad/matchday",
+      "viewport": "tablet"
+    },
+    {
+      "path": "/squad/matchday",
+      "viewport": "mobile"
+    }
+  ]
+}

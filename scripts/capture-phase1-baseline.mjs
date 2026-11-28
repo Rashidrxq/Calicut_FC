@@ -39,6 +39,11 @@ async function capture(path,viewport){
   entry.deploymentHeader=response.headers()["x-vercel-id"]||null;
   // Trigger below-fold lazy images without altering the page or its CSS.
   await page.evaluate(async()=>{const step=Math.max(300,innerHeight-100);let y=0;while(y<document.documentElement.scrollHeight&&y<80000){scrollTo(0,y);await new Promise(r=>setTimeout(r,35));y+=step;}await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,2500))]);scrollTo(0,0);});
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+  // Check critical component geometry independently of screenshot tolerance.
+  entry.components=await page.evaluate(()=>{const selectors=["main",".match-poster",".nf-details",".lineup-bench-tile",".lineup-tactics",".scout-method-grid",".stadium-hero"];return selectors.flatMap(selector=>{const e=document.querySelector(selector);if(!e)return [];const b=e.getBoundingClientRect();return [{selector,x:b.x,y:b.y+scrollY,width:b.width,height:b.height,overflow:Math.max(0,e.scrollWidth-e.clientWidth)}];});});
+  for(const c of entry.components)if(!Number.isFinite(c.width)||c.width<=0||c.height<=0||c.overflow>2)failures.push("Invalid component geometry: "+c.selector);
+  if(path==="/squad/matchday"){const sizes=await page.locator(".lineup-bench-tile a").evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));if(sizes.length!==7||sizes.some(h=>h<24))failures.push("Substitute target height below 24px");}
   entry.details=await page.evaluate(()=>({
    title:document.title,h1:document.querySelector("main h1")?.textContent,
    rootPage:document.querySelector("#root")?.dataset.page,
