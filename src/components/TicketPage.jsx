@@ -4,6 +4,7 @@ import {StadiumPlan} from "./MatchTickets";
 import {classes,zones,clampQuantity} from "./ticket-model";
 import {demoMatches,getSelection,quote,validateContact} from "./ticket-checkout-model";
 import "./ticket-page.css";
+import {TicketHero} from "./TicketHero";
 import {PassCollection} from "./DigitalTicket";
 import {createDemoPasses,savePasses} from "./demo-ticket-wallet";
 
@@ -33,8 +34,8 @@ export function TicketPage(){
   function finish(){if(finishing.current||!confirmed||Object.keys(validateContact(contact)).length)return;finishing.current=true;const id="DEMO-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)).toUpperCase();const next=createDemoPasses(matchId,selection.section,selection.quantity,id);setPasses(next);try{setSaved(savePasses(window.localStorage,next));}catch{setSaved(false);}setContact(empty);setErrors({});setStep(3);}
   function restart(){finishing.current=false;setPasses([]);setSaved(false);setSelection(getSelection("B02",1));setMatchId(demoMatches[0].id);setContact(empty);setErrors({});setConfirmed(false);setStep(0);}
   return <div className="ticket-buy">
-    <div className="ticket-buy-mast"><div className="wrap ticket-buy-mast-inner"><div><a href="/#tickets" className="ticket-buy-back"><ArrowLeft size={15}/> Back to matchday</a><span className="ticket-kicker">CALICUT FC / MATCHDAY</span><h1>Match <em>tickets.</em></h1><p>From the first whistle to the final roar. Choose your place.</p></div><div className="ticket-buy-mast-mark"><img src="/crest.webp" alt="" width="84" height="98"/><span>EMS CORPORATION STADIUM<br/>KOZHIKODE, KERALA</span></div></div></div>
-    <div className="wrap ticket-buy-shell">
+    <TicketHero step={step} />
+    <div className="wrap ticket-buy-shell" id="ticket-booking">
       <div className="ticket-buy-notice"><Info size={19}/><div><strong>Demonstration only — not an official ticket shop.</strong><p>Sample fixtures, section codes and prices are illustrative. No real booking, payment or valid entry ticket is created. Only non-personal demo passes are saved locally. Use fictional contact details.</p></div></div>
       <ol className="ticket-steps" aria-label="Booking progress">{steps.map((label,i)=><li key={label} aria-current={step===i?"step":undefined} data-done={step>i?"":undefined}><span>{step>i?<Check size={15}/>:String(i+1).padStart(2,"0")}</span><b>{label}</b></li>)}</ol>
       <div className="ticket-buy-grid">

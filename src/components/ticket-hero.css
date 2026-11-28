@@ -1,0 +1,34 @@
+.ticket-hero-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr) minmax(195px,.75fr)}
+.ticket-hero .news-hero-copy h1{font-size:clamp(4.5rem,7.5vw,8.4rem)}
+.ticket-hero-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;font-size:.78rem;font-weight:600;color:var(--nh-muted)}
+.ticket-hero-art{position:relative;min-width:0;isolation:isolate;padding:24px 0 14px}
+.ticket-hero-90{position:absolute;top:-18%;right:-3%;font:800 clamp(11rem,23vw,24rem)/.9 var(--display);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px #baffef90;z-index:-1;pointer-events:none}
+.ticket-hero-photo{position:relative;aspect-ratio:1.55;overflow:hidden;background:#073d4c;border:1px solid #b8fff75e;box-shadow:0 18px 45px #00212c45}
+.ticket-hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ticket-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061725b0,transparent 65%);pointer-events:none}
+.ticket-hero-photo>span{position:absolute;bottom:12px;left:12px;color:#fff;z-index:1;font:600 .65rem var(--body);letter-spacing:.1em}
+.ticket-hero-pass{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,.29fr);width:96%;margin:-8px 0 0 4%;border-radius:8px;overflow:hidden;box-shadow:0 12px 32px #001c3650;background:#f2fbeb;color:#063538}
+.ticket-hero-pass-main{padding:clamp(12px,1.8vw,24px);min-width:0}
+.ticket-hero-pass-top{display:flex;align-items:center;gap:8px;font:600 .56rem/1.3 var(--body);letter-spacing:.07em}
+.ticket-hero-pass-top img{object-fit:contain;flex:none}
+.ticket-hero-pass h2{font:800 clamp(2.2rem,4vw,4.1rem)/.82 var(--display);letter-spacing:-.025em;margin:10px 0;text-transform:uppercase}
+.ticket-hero-pass h2 span{color:#007b78}
+.ticket-hero-pass-venue{display:flex;align-items:center;gap:5px;border-top:1px solid #a9c9bc;padding-top:8px;font-size:.74rem;font-weight:600}
+.ticket-hero-pass-main>small{font:.57rem/1.4 ui-monospace,monospace;color:#456460}
+.ticket-hero-stub{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px;border-left:1px dashed #789b91;padding:12px 6px;text-align:center;color:#063538}
+.ticket-hero-stub::before,.ticket-hero-stub::after{content:"";position:absolute;left:-7px;width:14px;height:14px;border-radius:50%;background:#075564}
+.ticket-hero-stub::before{top:-7px}.ticket-hero-stub::after{bottom:-7px}
+.ticket-hero-stub>span{font:600 .55rem var(--body);letter-spacing:.06em}
+.ticket-hero-stub svg{color:#006e70}.ticket-hero-stub b{font:700 .6rem/1.35 var(--body);color:#9b342e}
+.ticket-hero-status{font-size:.75rem;color:#456460;margin-bottom:12px}
+.ticket-hero-links{display:grid}
+.ticket-hero-links a{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #a9c9bc;color:#062c34;min-width:0}
+.ticket-hero-links a>svg{flex:none;color:#006e70}.ticket-hero-links a>div{flex:1;min-width:0}
+.ticket-hero-links strong{display:block;font:700 1.12rem/1.1 var(--display)}.ticket-hero-links small{display:block;font-size:.68rem;line-height:1.3;color:#456460;margin-top:4px}
+.ticket-hero-links a:hover{color:#006e70}.ticket-hero-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed #a9c9bc;padding-top:10px;font-size:.61rem;letter-spacing:.06em}.ticket-hero-progress strong{font:700 1rem var(--display)}
+#ticket-booking{scroll-margin-top:20px}
+.ticket-buy .ticket-hero :focus-visible{outline-color:#70ffdc}.ticket-buy .ticket-hero-rail :focus-visible,html[data-kit=away] .ticket-buy .ticket-hero :focus-visible{outline-color:#006e70}
+html[data-kit=away] .ticket-hero-90{-webkit-text-stroke:1.5px #006e7044}html[data-kit=away] .ticket-hero-stub::before,html[data-kit=away] .ticket-hero-stub::after{background:#b6d8cf}
+@media(min-width:901px) and (max-width:1150px){.ticket-hero-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(185px,.85fr)}.ticket-hero .news-hero-copy h1{font-size:clamp(4rem,6.6vw,5.9rem)}}
+@media(max-width:900px){.ticket-hero-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.ticket-hero .news-hero-copy h1{font-size:clamp(4rem,9vw,6rem)}.ticket-hero-status,.ticket-hero-links,.ticket-hero-progress{grid-column:1/-1}.ticket-hero-status{margin:10px 0 0}.ticket-hero-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}}
+@media(max-width:540px){.ticket-hero-layout{grid-template-columns:minmax(0,1fr)}.ticket-hero .news-hero-copy h1{font-size:clamp(4.2rem,16vw,6.5rem)}.ticket-hero-art{padding:0}.ticket-hero-90{display:none}.ticket-hero-links{grid-template-columns:1fr;gap:0}.ticket-hero-pass{width:100%;margin:-1px 0 0}.ticket-hero-photo{aspect-ratio:16/9}}
