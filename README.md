@@ -1,17 +1,19 @@
 # Calicut Football Club
 
-Independent supporter website built with React, Tailwind CSS and Vite. Six hash-linked pages work on a static host, including a GitHub Pages project subdirectory. Requires Node.js 22.12+ or 24.
+Independent supporter website built with React, Tailwind CSS and Vite. The production build prerenders clean-URL pages and hydrates them in the browser. Deploy at the domain root with clean-URL static hosting (configured for Vercel). Requires Node.js 22.12+ or 24.
 
 ## Run
 
 ```sh
 npm ci
 npm run dev
+npm run validate:data
+npm test
 npm run build
 npm run preview
 ```
 
-Publish the contents of `dist/` to a static host. No API keys or server required.
+Publish `dist/` to a root-level static host with clean URL resolution. No API keys, application database or backend server required. The build validates editorial JSON, runs tests and generates the sitemap. Account, tickets, store, votes, blog and scouting are frontend demonstrations only. See `docs/engineering/phase-1-baseline.md` for regression evidence and release procedure.
 
 ## Updating content
 

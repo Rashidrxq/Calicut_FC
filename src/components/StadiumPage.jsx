@@ -1,5 +1,6 @@
-import React,{useEffect,useRef,useState} from "react";
+import React, { useRef } from "react";
 import Crosshair from "./Crosshair";
+import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import {ArrowUpRight,ArrowDown,MapPin,Ticket,CalendarDays,Trophy} from "lucide-react";
 import matchPhoto from "../assets/match.webp";
 import champions from "../assets/champions.webp";
@@ -10,13 +11,7 @@ const maps="https://www.google.com/maps/search/?api=1&query=11.25644%2C75.78562"
 const directions="https://www.google.com/maps/dir/?api=1&destination=11.25644%2C75.78562";
 export function StadiumPage(){
  const heroRef=useRef(null);
- const [crosshairEnabled,setCrosshairEnabled]=useState(false);
- useEffect(()=>{
-  const media=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  const sync=()=>setCrosshairEnabled(media.matches&&typeof ResizeObserver==="function");
-  sync();media.addEventListener?.("change",sync);
-  return()=>media.removeEventListener?.("change",sync);
- },[]);
+ const crosshairEnabled=useCrosshairEnabled();
  return <div className="stadium-page">
   <section ref={heroRef} className="stadium-hero" aria-labelledby="stadium-title">
    <div className="stadium-hero-photo" aria-hidden="true"><img src={matchPhoto} alt="" fetchPriority="high"/></div><div className="stadium-hero-grid" aria-hidden="true"/>

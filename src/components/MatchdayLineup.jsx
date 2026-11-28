@@ -1,5 +1,5 @@
 import React,{useState} from "react";
-import {ArrowLeft,ArrowUpRight,Info,ChevronDown} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Info} from "lucide-react";
 import squad from "../../data/squad.json";
 import fixtures from "../../data/fixtures.json";
 import {availableLineup} from "./matchday-lineup-model";

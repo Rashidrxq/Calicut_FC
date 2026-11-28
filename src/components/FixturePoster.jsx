@@ -2,18 +2,13 @@ import React from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import "./fixture-poster.css";
 
-const teams = {
-  "Forca Kochi FC": ["kochi.webp", "FKC"],
-  "Kannur Warriors FC": ["opponents/kannur.webp", "KWF"],
-  "Thiruvananthapuram Kombans FC": ["opponents/kombans.webp", "TKF"],
-  "Thrissur Magic FC": ["opponents/thrissur.webp", "TMF"],
-  "Malappuram FC": ["opponents/malappuram.webp", "MFC"],
-};
+import { fixtureBadge } from "../lib/teams.js";
+
 const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const dayLabel = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 
 function Badge({ name }) {
-  const [file, initials] = teams[name] || [null, name.slice(0, 3)];
+  const [file, initials] = fixtureBadge(name);
   return file ? <img className="fp-badge" src={'/' + file} alt="" width="76" height="76" /> : <span className="fp-initials" aria-hidden="true">{initials}</span>;
 }
 

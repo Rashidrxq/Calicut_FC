@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 
 
-import { Header, Footer, pages } from "./components/Layout";
+import { Header, Footer } from "./components/Layout";
 import { Home, NewsPage } from "./components/Editorial";
 import { Squad, Fans } from "./components/Community";
 import { MatchdayLineup } from "./components/MatchdayLineup";
@@ -14,15 +14,6 @@ import { TicketPage } from "./components/TicketPage";
 import { MyTickets } from "./components/MyTickets";
 import { SupporterAccount } from "./components/SupporterAccount";
 import { FanRegistration } from "./components/FanRegistration";
-const routes = {
-  squad: Squad,
-};
-const titles = {
-  club: "The club",
-  squad: "First team",
-  news: "Club dispatch",
-  fans: "Fan zone",
-};
 export function App({ page = "home" }) {
   const main = useRef(null);
   const section = sections.find((item) => item.path === page);
@@ -47,7 +38,6 @@ export function App({ page = "home" }) {
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [page, player, section]);
-  const Page = Object.hasOwn(routes, page) ? routes[page] : null;
   return (
     <>
       <a
@@ -88,23 +78,6 @@ export function App({ page = "home" }) {
           <NewsPage />
         ) : page === "fixtures" ? (
           <MatchCentre />
-        ) : Page ? (
-          <>
-            <div className="pagehead">
-              <div className="wrap">
-                <span className="eyebrow">
-                  CALICUT FC / {pages[page].toUpperCase()}
-                </span>
-                <h1>
-                  {titles[page]}
-                  <em>.</em>
-                </h1>
-              </div>
-            </div>
-            <section className="wrap block">
-              <Page />
-            </section>
-          </>
         ) : (
           <div className="wrap block">
             <h1>Page unavailable</h1>

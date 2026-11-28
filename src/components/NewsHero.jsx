@@ -1,16 +1,15 @@
-import React,{useEffect,useRef,useState} from "react";
+import React, { useRef, useState } from "react";
 import {ArrowUpRight,ArrowDown,ArrowLeft,ArrowRight} from "lucide-react";
 import Crosshair from "./Crosshair";
+import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import "./news-hero.css";
 
-export const articleHref=article=>article.url.startsWith("#/")?article.url.slice(1):article.url;
-const dateLabel=date=>new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(date));
+import { articleHref, dateLabel } from "../lib/editorial-format.js";
 export function NewsHero({articles,images}){
  const stories=[...articles].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
  const [active,setActive]=useState(0);
- const [crosshairEnabled,setCrosshairEnabled]=useState(false);
  const ref=useRef(null);
- useEffect(()=>{const media=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");const sync=()=>setCrosshairEnabled(media.matches&&typeof ResizeObserver==="function");sync();media.addEventListener?.("change",sync);return()=>media.removeEventListener?.("change",sync);},[]);
+ const crosshairEnabled=useCrosshairEnabled();
  const story=stories[active]||stories[0];
  const move=delta=>{if(stories.length>1)setActive(i=>(i+delta+stories.length)%stories.length);};
  return <section className="news-hero" ref={ref} aria-labelledby="news-hero-title">

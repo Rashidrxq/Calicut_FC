@@ -2,14 +2,14 @@ import React,{useEffect,useState} from "react";
 import {ArrowUpRight,ArrowRight,CalendarDays,Clock,MapPin,Ticket,Users} from "lucide-react";
 import {nextFixture,kickoffCountdown} from "./next-fixture-model";
 import "./next-fixture.css";
-const marks={"Calicut FC":"crest.webp","Forca Kochi FC":"kochi.webp","Kannur Warriors FC":"opponents/kannur.webp","Thiruvananthapuram Kombans FC":"opponents/kombans.webp","Thrissur Magic FC":"opponents/thrissur.webp","Malappuram FC":"opponents/malappuram.webp"};
-const compact={"Calicut FC":"CFC","Forca Kochi FC":"FKC","Kannur Warriors FC":"KWF","Thiruvananthapuram Kombans FC":"TKF","Thrissur Magic FC":"TMF","Malappuram FC":"MFC"};
+import { teamIdentity } from "../lib/teams.js";
 const dateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
 const timeFormat=new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"});
 function Team({name,side}){
+ const team=teamIdentity(name);
  return <div className={"nf-team nf-team-"+side}>
-  <span className="nf-team-code" aria-hidden="true">{compact[name]||"TBC"}</span>
-  <div className="nf-crest-ring">{marks[name]?<img src={"/"+marks[name]} width="112" height="112" alt="" loading="lazy"/>:<span aria-hidden="true">?</span>}</div>
+  <span className="nf-team-code" aria-hidden="true">{team?.code||"TBC"}</span>
+  <div className="nf-crest-ring">{team?.crest?<img src={"/"+team.crest} width="112" height="112" alt="" loading="lazy"/>:<span aria-hidden="true">?</span>}</div>
   <span className="nf-team-name">{name||"Opponent TBC"}</span>
  </div>;
 }

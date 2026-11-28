@@ -1,24 +1,18 @@
 import React from "react";
 import fixtures from "../../data/fixtures.json";
+import { scoreboardCrest } from "../lib/teams.js";
+import { dateLabel } from "../lib/editorial-format.js";
 import "./scoreboard.css";
 import { FixturePoster } from "./FixturePoster";
 import { NextFixtureCard } from "./NextFixtureCard";
 export const results = [...fixtures.results].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
-export function dateLabel(date) {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Kolkata",
-  }).format(new Date(date));
-}
 export function NextFixture() {
   return <NextFixtureCard upcoming={fixtures.upcoming} season={fixtures.season} />;
 }
 function TeamMark({ name, side }) {
-  const file = {"Calicut FC":"crest.webp","Forca Kochi FC":"kochi.webp"}[name];
+  const file = scoreboardCrest(name);
   return <div className="board-team">{file && <img src={import.meta.env.BASE_URL + file} alt="" width="62" height="68"/>}
     <div><small>{side}</small><strong>{name}</strong></div></div>;
 }

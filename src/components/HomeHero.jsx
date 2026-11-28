@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Crosshair from "./Crosshair";
+import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import squad from "../../data/squad.json";
 import honours from "../../data/honours.json";
 import { crest } from "./Layout";
@@ -13,14 +14,7 @@ const shield = honours.find(honour => honour.year === 2026 && honour.season === 
 export function HomeHero() {
   const [active, setActive] = useState(0);
   const heroRef = useRef(null);
-  const [crosshairEnabled, setCrosshairEnabled] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const sync = () => setCrosshairEnabled(media.matches && typeof ResizeObserver === "function");
-    sync();
-    media.addEventListener?.("change", sync);
-    return () => media.removeEventListener?.("change", sync);
-  }, []);
+  const crosshairEnabled=useCrosshairEnabled();
   const player = featured[active] || featured[0];
   return <section ref={heroRef} className="match-poster" aria-labelledby="poster-title">
     <div className="poster-field" aria-hidden="true"><div className="pitch-markings"/></div>

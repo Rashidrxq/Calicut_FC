@@ -13,7 +13,6 @@ import shield from "../assets/shield.webp";
 import "./club-hub.css";
 
 const aiff = "https://www.the-aiff.com/club/16381";
-const league = "https://www.superleaguekerala.com/";
 function Identity() {
   return (
     <>
@@ -66,31 +65,6 @@ function Honours() {
     </>
   );
 }
-function Stadium() {
-  return (
-    <>
-      <h2>EMS Corporation Stadium</h2>
-      <p className="chapter-lead">
-        Kozhikode, Kerala. Calicut play their home SLK fixtures here, and it was
-        on this pitch that the club won its inaugural championship in November
-        2024.
-      </p>
-      <h3>Plan your matchday</h3>
-      <p>
-        Check the fixture listing for the opponent, confirmed kickoff and venue
-        before setting out. The league publishes ticket information for
-        individual matches.
-      </p>
-      <div className="chapter-links">
-        <a href="https://www.google.com/maps/search/?api=1&query=EMS+Corporation+Stadium+Kozhikode">
-          Open stadium map ↗
-        </a>
-        <a href="/fixtures">Fixtures & results →</a>
-        <a href={league}>SLK ticket information ↗</a>
-      </div>
-    </>
-  );
-}
 function Careers() {
   return (
     <>
@@ -118,7 +92,6 @@ function Careers() {
 const chapters = {
   "club/identity": Identity,
   "club/honours": Honours,
-  "club/stadium": Stadium,
   "club/careers": Careers,
 };
 export function ClubHub({ section }) {

@@ -4,14 +4,15 @@ import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
 import champions from "../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
-import { NewsHero, articleHref } from "./NewsHero";
+import { NewsHero } from "./NewsHero";
+import { articleHref, dateLabel } from "../lib/editorial-format.js";
 import { SupporterVoice } from "./SupporterAccount";
 import { MonthlyVote } from "./MonthlyVote";
 import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "./ClubStore";
 import { FanRegistration } from "./FanRegistration";
 import { MatchTickets } from "./MatchTickets";
-import { dateLabel, MatchCentre, NextFixture, results } from "./Matches";
+import { MatchCentre, NextFixture, results } from "./Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
   return (

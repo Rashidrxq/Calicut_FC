@@ -1,6 +1,7 @@
-import React,{useEffect,useRef,useState} from "react";
+import React, { useRef } from "react";
 import {ArrowUpRight,ArrowDown,Ticket,PenLine,UserRoundPlus,ShoppingBag} from "lucide-react";
 import Crosshair from "./Crosshair";
+import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import champions from "../assets/champions.webp";
 import "./fan-hero.css";
 
@@ -13,13 +14,7 @@ const actions=[
 
 export function FanHero(){
  const ref=useRef(null);
- const [enabled,setEnabled]=useState(false);
- useEffect(()=>{
-  const media=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  const sync=()=>setEnabled(media.matches&&typeof ResizeObserver==="function");
-  sync();media.addEventListener?.("change",sync);
-  return()=>media.removeEventListener?.("change",sync);
- },[]);
+ const enabled=useCrosshairEnabled();
  return <section ref={ref} className="fan-hero" aria-labelledby="fan-hero-title">
   <div className="fan-terrace-stage">
    <figure className="fan-terrace-photo">

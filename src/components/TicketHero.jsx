@@ -1,14 +1,15 @@
-import React,{useEffect,useRef,useState} from "react";
+import React, { useRef } from "react";
 import {ArrowDown,ArrowUpRight,ArrowLeft,Ticket,MapPin,Wallet,ScanLine} from "lucide-react";
 import Crosshair from "./Crosshair";
+import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import matchPhoto from "../assets/match.webp";
 import "./news-hero.css";
 import "./ticket-hero.css";
 
 const labels=["Choose your tickets","Enter your details","Review your order","View demo passes"];
 export function TicketHero({step=0}){
- const ref=useRef(null),[enabled,setEnabled]=useState(false);
- useEffect(()=>{const media=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");const sync=()=>setEnabled(media.matches&&typeof ResizeObserver==="function");sync();media.addEventListener?.("change",sync);return()=>media.removeEventListener?.("change",sync);},[]);
+ const ref=useRef(null);
+ const enabled=useCrosshairEnabled();
  return <section ref={ref} className="news-hero ticket-hero" aria-labelledby="ticket-hero-title">
   <div className="news-hero-field" aria-hidden="true"><div className="news-hero-pitch"/><span>MATCHDAY</span></div>
   <div className="news-hero-layout ticket-hero-layout">
