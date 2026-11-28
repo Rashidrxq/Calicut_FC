@@ -1,0 +1,36 @@
+name: Phase 1.1 production baseline
+on:
+  push:
+    branches: ["engineering/phase-1-stability"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.16.0"
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run unit tests and prerender build
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture production screenshots and verify workflows
+        env:
+          BASELINE_URL: https://calicut-fc.vercel.app
+        run: node scripts/capture-phase1-baseline.mjs
+      - name: Retain baseline evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-1-production-baseline
+          path: test-results/phase-1-baseline/
+          if-no-files-found: warn
+          retention-days: 90
