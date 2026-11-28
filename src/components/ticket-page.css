@@ -76,3 +76,6 @@ html[data-kit=away] .ticket-buy{background:#fafbf6}
 @media(max-width:1000px){.ticket-buy-selection{grid-template-columns:1fr}.ticket-buy-selection .ticket-classes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.ticket-buy-grid{grid-template-columns:1fr}.ticket-buy-summary{position:static;grid-row:2}.ticket-buy-mast-mark{display:none}.ticket-steps li{flex-direction:column;align-items:flex-start;font-size:.72rem}.ticket-demo-matches{grid-template-columns:1fr}}
 @media(max-width:380px){.ticket-buy-selection .ticket-classes{grid-template-columns:1fr}}
+
+/* Allow the additional Tickets navigation item to fit mid-size desktop headers. */
+@media(min-width:781px) and (max-width:1200px){.navrow nav{gap:clamp(.55rem,1.1vw,1rem)}.navrow nav>a,.navrow .club-disclosure>button{font-size:clamp(.88rem,1.4vw,1.08rem)}.navrow>.brand{flex-shrink:0}}

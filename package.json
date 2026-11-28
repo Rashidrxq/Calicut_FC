@@ -4,8 +4,9 @@
   "description": "The Fullstack website for Calicut Fc",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build.mjs",
-    "preview": "vite preview"
+    "build": "npm test && node scripts/build.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/ticket-checkout.test.js"
   },
   "repository": {
     "type": "git",
