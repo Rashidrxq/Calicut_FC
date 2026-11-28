@@ -11,6 +11,7 @@ import "./components/kit-theme.css";
 import { showClubIntro } from "./components/club-loader";
 import { App } from "./App";
 import { metadata } from "./route-meta";
+import "./posthog";
 const legacy = location.hash.startsWith("#/") ? location.hash.slice(2) : null;
 const path = location.pathname.replace(/^\/+|\/+$/g, "") || "home";
 const page = legacy && Object.hasOwn(metadata, legacy) ? legacy : path;

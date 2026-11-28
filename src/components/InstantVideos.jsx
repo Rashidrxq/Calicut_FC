@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X, ArrowUpRight } from "lucide-react";
 import videos from "../../data/instant-videos.json";
 import "./instant-videos.css";
+import posthog, { isPosthogConfigured } from "../posthog";
 
 const watchUrl = (id) => "https://www.youtube.com/watch?v=" + id;
 
@@ -52,6 +53,7 @@ export function InstantVideos({ items = videos }) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
         typeof dialog.current?.showModal !== "function") return;
     event.preventDefault();
+    if(isPosthogConfigured)posthog.capture("video_playback_started",{video_id:video.id,video_category:video.category});
     trigger.current = event.currentTarget;
     setActive(video);
   }

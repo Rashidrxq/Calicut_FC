@@ -3,6 +3,7 @@ import {Award,ArrowRight,ArrowUpRight,Check,CalendarDays,LockKeyhole,ShieldCheck
 import squad from "../../data/squad.json";
 import {resolveNominees,monthKey,nextMonthStart,readVote,castVote,votePrefix} from "./monthly-vote-model";
 import "./monthly-vote.css";
+import posthog,{isPosthogConfigured} from "../posthog";
 
 const nominees=resolveNominees(squad);
 const roles={FWD:"Forward",MID:"Midfielder",GK:"Goalkeeper",DEF:"Defender"};
@@ -72,7 +73,7 @@ export function MonthlyVote({homepage=false}){
   busy.current=true;
   try{
    const result=castVote(window.localStorage,month,selected);
-   if(result.vote){setVote(result.vote);setSelected("");setError("");}
+   if(result.vote){const nominee=nominees.find(player=>player.slug===result.vote);if(isPosthogConfigured)posthog.capture("monthly_vote_cast",{voting_month:month,nominee_position:nominee?.position});setVote(result.vote);setSelected("");setError("");}
    else if(result.reason==="expired"){const next=monthKey();current.current=next;setMonth(next);setSelected("");setVote(readVote(window.localStorage,next));setError("A new month has started. Select your nominee again.");}
    else {setError("Your vote could not be saved. Please try again.");}
   }catch{setError("Local storage is unavailable. Your vote has not been saved.");}

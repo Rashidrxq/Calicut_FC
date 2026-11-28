@@ -4,6 +4,7 @@ import { ProductArt } from "./ClubStore";
 import products from "../../data/store-products.json";
 import kitDetail from "../assets/home-kit.webp";
 import "./store-page.css";
+import posthog, { isPosthogConfigured } from "../posthog";
 
 const categories = ["All", "Kits", "Lifestyle", "Accessories"];
 const storageKey = "cfc-store-preview-v1";
@@ -55,6 +56,7 @@ export function StorePage() {
   function favorite(id) { setFavorites(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev,id]); }
   function add() {
     if (!selected?.sizes.includes(size)) return;
+    if(isPosthogConfigured)posthog.capture("store_preview_item_added",{product_id:selected.id,product_category:selected.category,selected_size:size});
     setBag(prev => {
       const existing = prev.find(l => l.id === selected.id && l.size === size);
       return existing ? prev.map(l => l === existing ? {...l,qty:Math.min(20,l.qty+1)} : l)

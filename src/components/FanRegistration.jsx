@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle, RotateCcw } from "lucide-react";
 import "./fan-registration.css";
+import posthog, { isPosthogConfigured } from "../posthog";
 
 const initial = { name: "", phone: "", email: "" };
 const phonePattern = "\\+?[0-9 ()-]{7,20}";
@@ -57,6 +58,7 @@ export function FanRegistration({ standalone = false }) {
       return;
     }
     // Preview only: do not persist, log, transmit, or claim registration success.
+    if(isPosthogConfigured)posthog.capture("fan_registration_preview_completed",{entry_point:standalone?"registration_page":"embedded_form"});
     setReviewed(true);
     setValues(initial);
     setConsent(false);

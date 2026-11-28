@@ -3,6 +3,7 @@ import {ArrowUpRight,ArrowDown,ArrowLeft,Target,Eye,ClipboardList,ShieldCheck,Ch
 import matchPhoto from "../assets/match.webp";
 import {scoutBlank,scoutPositions,scoutLevels,prepareScoutReport} from "./scout-preview-model";
 import "./scouts.css";
+import posthog,{isPosthogConfigured} from "../posthog";
 
 const stages=[
  {icon:Eye,title:"Discover",text:"Observe players in competitive matches, local leagues and development environments."},
@@ -13,7 +14,7 @@ const stages=[
 export function ScoutsPage(){
  const [draft,setDraft]=useState(scoutBlank),[errors,setErrors]=useState({}),[report,setReport]=useState(null);
  function update(k,v){setDraft(d=>({...d,[k]:v}));setErrors(e=>({...e,[k]:undefined}));setReport(null);}
- function submit(e){e.preventDefault();const {value,errors:next}=prepareScoutReport(draft);setErrors(next);if(Object.keys(next).length){e.currentTarget.querySelector("#scout-"+Object.keys(next)[0])?.focus();return;}setReport(value);}
+ function submit(e){e.preventDefault();const {value,errors:next}=prepareScoutReport(draft);setErrors(next);if(Object.keys(next).length){e.currentTarget.querySelector("#scout-"+Object.keys(next)[0])?.focus();return;}if(isPosthogConfigured)posthog.capture("scout_report_preview_created",{position:value.position,playing_level:value.level,preferred_foot:value.foot});setReport(value);}
  const options=(key,label,values)=><div className="scout-field"><label htmlFor={"scout-"+key}>{label}</label><select id={"scout-"+key} value={draft[key]} onChange={e=>update(key,e.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key]?"scout-error-"+key:undefined} required><option value="">Select an option</option>{values.map(v=><option key={v}>{v}</option>)}</select>{errors[key]&&<small id={"scout-error-"+key}>{errors[key]}</small>}</div>;
  return <div className="scouts-page">
   <section className="scout-hero" aria-labelledby="scout-title">
