@@ -1,4 +1,5 @@
 import { SponsorLogo } from "./SponsorLogo";
+import { Ticket } from "lucide-react";
 import { KitThemeSwitch } from "./KitThemeSwitch";
 import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
@@ -75,6 +76,7 @@ export function Header({ page }) {
           <span>KOZHIKODE, KERALA</span>
           <div className="kit-utility-actions">
             <a href="https://www.superleaguekerala.com/">SUPER LEAGUE KERALA ↗</a>
+            <a className="my-tickets-link" href="/account/tickets" aria-label="My Tickets" aria-current={page==="account/tickets"?"page":undefined}><Ticket size={15} aria-hidden="true"/> My Tickets</a>
             <KitThemeSwitch />
           </div>
         </div>
