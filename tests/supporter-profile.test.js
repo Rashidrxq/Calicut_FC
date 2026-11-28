@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {demoProfile,validateProfile,initials,validAvatar} from "../src/components/supporter-profile-model.js";
+test("sample profile valid and trimmed",()=>{const r=validateProfile({...demoProfile,name:"  Demo Fan ",phone:"+91 00000 00000"});assert.deepEqual(r.errors,{});assert.equal(r.value.name,"Demo Fan");assert.equal(initials(r.value.name),"DF");});
+test("invalid contact and preferences rejected",()=>{const r=validateProfile({...demoProfile,name:"x",email:"bad",phone:"abc",kit:"wrong"});assert.deepEqual(Object.keys(r.errors),["name","email","phone","kit"]);});
+test("avatar size and type validation",()=>{assert.equal(validAvatar({type:"image/png",size:100}),true);assert.equal(validAvatar({type:"image/svg+xml",size:100}),false);assert.equal(validAvatar({type:"image/jpeg",size:3*1024*1024}),false);});

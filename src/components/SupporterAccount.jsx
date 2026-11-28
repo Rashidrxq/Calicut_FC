@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState} from "react";
 import {ArrowRight,ArrowUpRight,UserRound,Ticket,ShoppingBag,PenLine,LogOut,Eye,EyeOff,ShieldCheck,Clock,FileText,LayoutDashboard} from "lucide-react";
 import {demoEmail,demoPassword,categories,validDemoLogin,preparePost} from "./supporter-preview-model";
 import {readWallet} from "./demo-ticket-wallet";
+import {SupporterProfile} from "./SupporterProfile";
+import {demoProfile} from "./supporter-profile-model";
 import matchPhoto from "../assets/match.webp";
 import "./supporter-account.css";
 
@@ -9,11 +11,12 @@ const sessionKey="cfc:account-preview:v1";
 const emptyPost={title:"",category:categories[0],body:""};
 export function SupporterAccount(){
   const [active,setActive]=useState(false),[mode,setMode]=useState("login"),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[show,setShow]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("overview"),[draft,setDraft]=useState(emptyPost),[posts,setPosts]=useState([]),[notice,setNotice]=useState(""),[passCount,setPassCount]=useState(0);
+  const [profile,setProfile]=useState(()=>({...demoProfile}));
   const heading=useRef(null);
   useEffect(()=>{try{setActive(sessionStorage.getItem(sessionKey)==="1");}catch{}try{setPassCount(readWallet(localStorage).length);}catch{}},[]);
   function enter(){try{sessionStorage.setItem(sessionKey,"1");}catch{}setActive(true);setEmail("");setPassword("");setShow(false);setError("");setTab("overview");}
   function authenticate(e){e.preventDefault();if(!validDemoLogin(email,password)){setError("Use the supplied sample credentials. Real accounts are not available yet.");setPassword("");return;}enter();}
-  function leave(){try{sessionStorage.removeItem(sessionKey);}catch{}setActive(false);setPosts([]);setDraft(emptyPost);setNotice("");setError("");setTab("overview");}
+  function leave(){try{sessionStorage.removeItem(sessionKey);}catch{}setActive(false);setProfile({...demoProfile});setPosts([]);setDraft(emptyPost);setNotice("");setError("");setTab("overview");}
   function changeTab(value){setTab(value);setNotice("");setError("");}
   function submit(e){e.preventDefault();if(!active)return;const p=preparePost(draft);if(!p){setError("Title must be 5–120 characters and article 50–5000 characters.");return;}setPosts(prev=>[{...p,id:Date.now()+"-"+prev.length},...prev]);setDraft(emptyPost);setError("");setNotice("Added to the simulated review queue. Nothing was sent or published.");}
   return <div className="supporter-account">
@@ -28,7 +31,7 @@ export function SupporterAccount(){
         </div>
         <aside className="supporter-welcome"><img src="/crest.webp" alt="" width="62" height="73"/><span>MEMBERSHIP / CONCEPT</span><h2>More than<br/>a match.</h2><p>Everything you love about Calicut, in one supporter space.</p><div><Ticket size={21}/> Matchday tickets</div><div><ShoppingBag size={21}/> Club merchandise</div><div><PenLine size={21}/> Your stories, your voice</div></aside>
       </div>:<>
-        <div className="supporter-dashboard-head"><div><span className="supporter-kicker">02 / YOUR SUPPORTER SPACE</span><h2 ref={heading}>Welcome, Beacon.</h2><p>Demo supporter · {demoEmail}</p></div><button type="button" className="supporter-outline" onClick={leave}><LogOut size={17}/> Exit preview</button></div>
+        <div className="supporter-dashboard-head"><div><span className="supporter-kicker">02 / YOUR SUPPORTER SPACE</span><h2 ref={heading}>Welcome, {profile.name==="Demo Beacon"?"Beacon":profile.name}.</h2><p>Demo supporter · {profile.email}</p></div><button type="button" className="supporter-outline" onClick={leave}><LogOut size={17}/> Exit preview</button></div>
         <div className="supporter-dashboard">
           <nav className="supporter-nav" aria-label="Supporter dashboard">{[[LayoutDashboard,"overview","Overview"],[Ticket,"tickets","My Tickets"],[ShoppingBag,"orders","Shop & orders"],[PenLine,"blog","Write a blog"],[FileText,"submissions","My submissions"],[UserRound,"profile","Profile"]].map(([Icon,id,label])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>changeTab(id)}><Icon size={18}/>{label}</button>)}</nav>
           <div className="supporter-panel">
@@ -37,7 +40,7 @@ export function SupporterAccount(){
           {tab==="orders"&&<><h3>Shop & orders</h3><p>Explore jerseys, scarves and club merchandise. Your preview bag and wishlist are available in the club store.</p><div className="supporter-empty"><ShoppingBag size={32}/><strong>No completed orders</strong><p>Real checkout and account order history are not connected.</p></div><a className="supporter-primary" href="/store">Visit club store <ArrowUpRight size={18}/></a></>}
           {tab==="blog"&&<form className="supporter-editor" onSubmit={submit}><h3>From the stands.</h3><p>Submit a fan story for simulated admin review. Use fictional or non-personal content.</p><label htmlFor="supporter-title">Article title</label><input id="supporter-title" required minLength={5} maxLength={120} value={draft.title} placeholder="Your headline" onChange={e=>setDraft(d=>({...d,title:e.target.value}))}/><label htmlFor="supporter-category">Category</label><select id="supporter-category" value={draft.category} onChange={e=>setDraft(d=>({...d,category:e.target.value}))}>{categories.map(c=><option key={c}>{c}</option>)}</select><label htmlFor="supporter-body">Your article</label><textarea id="supporter-body" rows={9} required minLength={50} maxLength={5000} value={draft.body} placeholder="Tell your story…" onChange={e=>setDraft(d=>({...d,body:e.target.value}))}/><small>{draft.body.length}/5000 · Plain text only</small><button className="supporter-primary" type="submit">Preview submission <ArrowRight size={18}/></button>{error&&<p role="alert" className="supporter-error">{error}</p>}{notice&&<p role="status" className="supporter-note">{notice} <button type="button" onClick={()=>changeTab("submissions")}>View submissions</button></p>}</form>}
           {tab==="submissions"&&<><h3>My submissions</h3><p>Articles stay in a temporary, simulated pending-review queue. Refreshing or leaving this page clears them.</p>{posts.length===0?<div className="supporter-empty"><FileText size={32}/><strong>No submissions yet</strong><button className="supporter-outline" type="button" onClick={()=>changeTab("blog")}>Write a story</button></div>:<div className="supporter-submissions">{posts.map(p=><article key={p.id}><div><small>{p.category}</small><h4>{p.title}</h4></div><span><Clock size={14}/> Pending review (demo)</span><details><summary>Read submission</summary><p>{p.body}</p></details><button type="button" className="supporter-remove" onClick={()=>setPosts(prev=>prev.filter(x=>x.id!==p.id))}>Remove preview</button></article>)}</div>}</>}
-          {tab==="profile"&&<><h3>Supporter profile</h3><div className="supporter-profile"><UserRound size={35}/><div><strong>Demo Beacon</strong><p>{demoEmail}</p></div></div><p>No personal profile has been created. Profile editing, password changes and recovery will be connected later.</p><button type="button" className="supporter-outline" onClick={leave}><LogOut size={17}/> Exit preview</button></>}
+          {tab==="profile"&&<SupporterProfile profile={profile} onSave={setProfile}/>}
           </div>
         </div>
       </>}
