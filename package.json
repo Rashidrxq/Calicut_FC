@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "npm test && node scripts/build.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/ticket-checkout.test.js tests/demo-ticket-wallet.test.js tests/supporter-preview.test.js tests/supporter-profile.test.js"
+    "test": "node --test tests/ticket-checkout.test.js tests/demo-ticket-wallet.test.js tests/supporter-preview.test.js tests/supporter-profile.test.js tests/blog-images.test.js"
   },
   "repository": {
     "type": "git",

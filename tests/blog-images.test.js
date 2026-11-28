@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {validBlogImage,selectBlogImages,validAttachments,MAX_IMAGE_BYTES} from "../src/components/blog-image-model.js";
+const image={name:"match.webp",type:"image/webp",size:100};
+test("allowed image type and size",()=>{assert.equal(validBlogImage(image),true);assert.equal(validBlogImage({...image,type:"image/svg+xml"}),false);assert.equal(validBlogImage({...image,size:MAX_IMAGE_BYTES+1}),false);assert.equal(validBlogImage({...image,size:0}),false);});
+test("gallery limits and invalid file handling",()=>{const r=selectBlogImages([], [image,image,image,image,image,{type:"text/plain",size:3}]);assert.equal(r.images.length,4);assert.equal(r.overflow,1);assert.equal(r.rejected,1);});
+test("image descriptions required and images optional",()=>{assert.equal(validAttachments(null,[]),true);assert.equal(validAttachments({file:image,alt:""},[]),false);assert.equal(validAttachments({file:image,alt:"Stadium crowd"},[{file:image,alt:"Players"}]),true);});
