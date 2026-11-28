@@ -16,6 +16,7 @@ const images = { shield, match, champions };
 export function NewsGrid() {
   return (
     <div className="newsgrid">
+      {!news.length && <p role="status">Club stories awaiting updates.</p>}
       {news.map((n) => (
         <a className="story" key={n.title} href={articleHref(n)}>
           <img src={images[n.image]} alt="" loading="lazy" />
@@ -43,7 +44,7 @@ function Counter({ value, label }) {
   const ref = useRef(null),
     [n, set] = useState(value);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") return;
     let frame;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;

@@ -12,7 +12,7 @@ export function NewsHero({articles,images}){
  const ref=useRef(null);
  useEffect(()=>{const media=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");const sync=()=>setCrosshairEnabled(media.matches&&typeof ResizeObserver==="function");sync();media.addEventListener?.("change",sync);return()=>media.removeEventListener?.("change",sync);},[]);
  const story=stories[active]||stories[0];
- const move=delta=>setActive(i=>(i+delta+stories.length)%stories.length);
+ const move=delta=>{if(stories.length>1)setActive(i=>(i+delta+stories.length)%stories.length);};
  return <section className="news-hero" ref={ref} aria-labelledby="news-hero-title">
   <div className="news-hero-field" aria-hidden="true"><div className="news-hero-pitch"/><span>NEWSROOM</span></div>
   <div className="news-hero-layout">
@@ -24,7 +24,7 @@ export function NewsHero({articles,images}){
    </div>}
    <aside className="news-hero-rail" aria-label="Featured stories">
      <div className="news-hero-rail-top"><img src="/crest.webp" width="32" height="38" alt=""/><span>CALICUT FC<br/>CLUB DISPATCH</span></div>
-     <h2>In focus<span>.</span></h2>
+     <h2>In focus<span>.</span></h2>{!stories.length&&<p role="status">Club stories awaiting updates.</p>}
      {stories.length>0&&<><div className="news-hero-stories" role="group" aria-label="Select a featured story">{stories.map((item,index)=><button type="button" key={item.title} aria-pressed={index===active} onClick={()=>setActive(index)}><span>{String(index+1).padStart(2,"0")}</span><div><small>{item.category}</small><strong>{item.title}</strong></div></button>)}</div><div className="news-hero-controls"><span>{String(active+1).padStart(2,"0")} / {String(stories.length).padStart(2,"0")}</span><button type="button" aria-label="Previous featured story" onClick={()=>move(-1)}><ArrowLeft size={18}/></button><button type="button" aria-label="Next featured story" onClick={()=>move(1)}><ArrowRight size={18}/></button></div></>}
    </aside>
   </div>

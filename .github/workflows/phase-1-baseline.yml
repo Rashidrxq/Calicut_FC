@@ -1,7 +1,7 @@
-name: Phase 1.2 candidate verification
+name: Phase 1.3 data validation and candidate verification
 on:
   push:
-    branches: ["engineering/phase-1-stability"]
+    branches: ["engineering/phase-1-3-data-validation"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,6 +47,8 @@ jobs:
       - name: Compare candidate to original baseline
         if: always()
         run: node scripts/compare-phase1-screenshots.mjs
+      - name: Verify empty-data production prerender and fallback UI
+        run: node scripts/test-phase13-empty-data.mjs
       - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

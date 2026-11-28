@@ -17,7 +17,7 @@ export function nextMonthStart(month){
 export function readVote(storage,month){
  const value=storage.getItem(votePrefix+month);
  if(value===null)return null;
- if(!nomineeSlugs.includes(value))throw Error("Unrecognized saved vote");
+ if(!nomineeSlugs.includes(value))throw new InvalidSavedVoteError("Unrecognized saved vote");
  return value;
 }
 export function castVote(storage,month,slug,now=Date.now()){
@@ -31,3 +31,7 @@ export function castVote(storage,month,slug,now=Date.now()){
   return {ok:true,vote:slug};
  }catch{return {ok:false,reason:"storage"};}
 }
+
+// Keep strict resolution available for tests; an incomplete configured shortlist closes the demo ballot.
+export function availableNominees(roster){try{return resolveNominees(roster);}catch{return [];}}
+export class InvalidSavedVoteError extends Error{}

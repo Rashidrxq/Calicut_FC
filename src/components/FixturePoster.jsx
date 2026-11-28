@@ -55,7 +55,7 @@ export function FixturePoster({ season, results, upcoming }) {
         </article>) : <p>Awaiting the next fixture announcement.</p>}
       </section>
       <section className="fp-results"><header><h2>Results</h2><a href="https://www.superleaguekerala.com/standings">SLK standings <ArrowUpRight size={16} aria-hidden="true" /></a></header>
-        {Array.from(months, ([key, games]) => <section className="fp-month" key={key}><h3>{monthLabel.format(new Date(games[0].date))}</h3><div className="fp-grid">{games.map(m => <ResultCard key={m.date + m.home + m.away} match={m} />)}</div></section>)}
+        {!results.length && <p role="status">Match results awaiting updates.</p>}{Array.from(months, ([key, games]) => <section className="fp-month" key={key}><h3>{monthLabel.format(new Date(games[0].date))}</h3><div className="fp-grid">{games.map(m => <ResultCard key={m.date + m.home + m.away} match={m} />)}</div></section>)}
       </section>
     </div>
   </div>;

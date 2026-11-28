@@ -20,3 +20,6 @@ export function resolveLineup(roster){
  const bench=benchSlugs.map(slug=>{const p=map.get(slug);if(!p||seen.has(slug))throw Error("Invalid bench player: "+slug);seen.add(slug);return p;});
  return {starters,bench};
 }
+
+// Missing or transferred players make the illustrative lineup unavailable, not invalid site data.
+export function availableLineup(roster){try{return resolveLineup(roster);}catch{return null;}}

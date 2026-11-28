@@ -25,6 +25,7 @@ function TeamMark({ name, side }) {
 
 export function MatchCentre({ compact = false }) {
   const m = results[0];
+  if (compact && !m) return <section className="last-board" aria-labelledby="last-score-heading"><header><h2 id="last-score-heading">Latest result</h2><span>Super League Kerala</span></header><div className="board-base"><p role="status">Match results awaiting updates.</p><a href="/fixtures">Match centre →</a></div></section>;
   if (compact)
     return (
       <section className="last-board" aria-labelledby="last-score-heading">

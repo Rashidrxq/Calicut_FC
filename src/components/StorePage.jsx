@@ -4,10 +4,10 @@ import { ProductArt } from "./ClubStore";
 import products from "../../data/store-products.json";
 import kitDetail from "../assets/home-kit.webp";
 import "./store-page.css";
+import {readStorePreview} from "./store-preview-model";
 
 const categories = ["All", "Kits", "Lifestyle", "Accessories"];
 const storageKey = "cfc-store-preview-v1";
-const validLine = (line) => products.some(p => p.id === line?.id && p.sizes.includes(line.size)) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 20;
 
 export function StorePage() {
   const [category, setCategory] = useState("All");
@@ -24,9 +24,8 @@ export function StorePage() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-      if (Array.isArray(saved.bag)) setBag(saved.bag.filter(validLine));
-      if (Array.isArray(saved.favorites)) setFavorites(saved.favorites.filter(id => products.some(p => p.id === id)));
+      const saved = readStorePreview(localStorage,storageKey,products);
+      setBag(saved.bag);setFavorites(saved.favorites);
     } catch {}
     setReady(true);
   }, []);

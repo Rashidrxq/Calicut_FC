@@ -28,11 +28,11 @@ export function App({ page = "home" }) {
   const section = sections.find((item) => item.path === page);
   const player = playerForRoute(page);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver((entries) => {
       for (const e of entries)
         if (e.isIntersecting) {
-          e.target.animate(
+          e.target.animate?.(
             [
               { transform: "translateY(12px)", opacity: 0.85 },
               { transform: "none", opacity: 1 },

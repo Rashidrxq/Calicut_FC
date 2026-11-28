@@ -11,8 +11,9 @@ import "./about-club.css";
 const archiveImages = { 2024: champions, 2026: shield };
 
 function HonoursArchive() {
-  const [year, setYear] = useState(honours.at(-1).year);
+  const [year, setYear] = useState(honours.at(-1)?.year);
   const entry = honours.find((item) => item.year === year);
+  if (!entry) return <section className="ac-archive"><div className="wrap"><h2>Honours archive</h2><p role="status">Honours records awaiting updates.</p></div></section>;
   return (
     <section className="ac-archive">
       <div className="wrap">
@@ -35,7 +36,7 @@ function HonoursArchive() {
           </div>
         </div>
         <div className="ac-record" aria-live="polite">
-          <img
+          {archiveImages[year] && <img
             src={archiveImages[year]}
             alt={
               year === 2024
@@ -43,7 +44,7 @@ function HonoursArchive() {
                 : "Maximiliano Urruti celebrating against Kannur"
             }
             loading="lazy"
-          />
+          />}
           <div>
             <small>SEASON {String(entry.season).padStart(2, "0")}</small>
             <h3>{entry.honour}</h3>

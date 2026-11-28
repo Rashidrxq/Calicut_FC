@@ -1,8 +1,11 @@
 import { build } from "vite";
+import { validateRepository } from "./data-validation.mjs";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 const base = "https://calicut-fc.vercel.app";
+const errors=validateRepository(resolve("."));
+if(errors.length)throw new Error("Editorial validation failed:\n"+errors.join("\n"));
 process.env.VITE_BUILD_TIME = String(Date.now());
 await build();
 await build({ build: { copyPublicDir: false, ssr: "src/entry-server.jsx", outDir: ".prerender", emptyOutDir: true } });

@@ -6,7 +6,7 @@ import { crest } from "./Layout";
 import "./home-hero.css";
 
 const featured = ["maximiliano-urruti", "emil-benny", "mirshad-michu"]
-  .map(slug => squad.find(player => player.slug === slug));
+  .map(slug => squad.find(player => player.slug === slug)).filter(Boolean);
 const roles = { FWD: "Forward", MID: "Midfielder", GK: "Goalkeeper" };
 const shield = honours.find(honour => honour.year === 2026 && honour.season === 3);
 
@@ -21,7 +21,7 @@ export function HomeHero() {
     media.addEventListener?.("change", sync);
     return () => media.removeEventListener?.("change", sync);
   }, []);
-  const player = featured[active];
+  const player = featured[active] || featured[0];
   return <section ref={heroRef} className="match-poster" aria-labelledby="poster-title">
     <div className="poster-field" aria-hidden="true"><div className="pitch-markings"/></div>
     <div className="poster-layout">
@@ -31,19 +31,19 @@ export function HomeHero() {
         <p className="poster-motto">Kerala’s passion.<br/>One league. One vision.</p>
         <a className="poster-button" href="/club">Discover the club <span aria-hidden="true">↗</span></a>
       </div>
-      <div className="poster-athlete">
+      <div className="poster-athlete">{player ? <>
         <div className="poster-shirt-number" aria-hidden="true">{player.number}</div>
         <img key={player.slug} className="poster-portrait" src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined} alt={player.name+" in Calicut FC colours"} fetchPriority="high"/>
         <a href={"/squad/"+player.slug} className="poster-name" aria-label={"View "+player.name+"’s profile"}>
           <span>NO. {player.number} / {roles[player.position]}</span>
           <strong>{player.name} <i aria-hidden="true">↗</i></strong>
         </a>
-      </div>
+      </> : <p role="status">Player spotlight awaiting roster updates. <a href="/squad">Explore the squad ↗</a></p>}</div>
       <div className="poster-rail">
         <aside className="honour-ticket" aria-label="Season three league shield">
           <div className="ticket-top"><img src={crest} alt="" width="31" height="39"/><span>SUPER LEAGUE KERALA<br/>SEASON 03</span></div>
-          <h2>League shield<br/><em>winners.</em></h2>
-          <div className="ticket-result"><span>Calicut FC</span><b>{shield.score.join("–")}</b><span>{shield.opponent}</span></div>
+          <h2>{shield ? <>League shield<br/><em>winners.</em></> : <>Honours<br/><em>archive.</em></>}</h2>
+          {shield ? <div className="ticket-result"><span>Calicut FC</span><b>{shield.score.join("–")}</b><span>{shield.opponent}</span></div> : <p>Honours record awaiting updates.</p>}
           <a href="/club">Honours archive <span aria-hidden="true">↗</span></a>
         </aside>
         <div className="poster-picker" role="group" aria-label="Choose a featured player">
