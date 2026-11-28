@@ -1,5 +1,5 @@
 // A non-blocking brand intro, not a simulated network progress indicator.
-const SESSION_KEY = "cfc:intro:v1";
+const SESSION_KEY = "cfc:intro:v2";
 export function showClubIntro() {
   if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // Full page links are intentional; do not replay the intro on every navigation.
@@ -62,6 +62,6 @@ export function showClubIntro() {
   document.addEventListener("visibilitychange", onVisibility);
   media.addEventListener?.("change", onMotion);
   // Independent fail-safe; neither assets nor page load can trap visitors.
-  timer = window.setTimeout(dismiss, 2200);
+  timer = window.setTimeout(dismiss, 1900);
   document.body.append(overlay);
 }
