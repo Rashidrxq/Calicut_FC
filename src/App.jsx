@@ -16,7 +16,6 @@ import { SupporterAccount } from "./components/SupporterAccount";
 import { FanRegistration } from "./components/FanRegistration";
 const routes = {
   squad: Squad,
-  fans: Fans,
 };
 const titles = {
   club: "The club",
@@ -83,6 +82,8 @@ export function App({ page = "home" }) {
           <MatchdayLineup />
         ) : page === "squad" ? (
           <Squad />
+        ) : page === "fans" ? (
+          <Fans />
         ) : page === "news" ? (
           <NewsPage />
         ) : page === "fixtures" ? (

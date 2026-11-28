@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import squad from "../../data/squad.json";
 import { Socials, socials } from "./Layout";
 import { DirectoryCard } from "./Players";
+import { FanHero } from "./FanHero";
 import "./squad.css";
 const positions = {
   All: "All positions",
@@ -119,17 +120,9 @@ export function Fans() {
   const [feed, setFeed] = useState(null);
   return (
     <>
-      <section className="fanbanner">
-        <span className="kicker">THE SUPPORTERS’ END</span>
-        <h2>
-          The Beacons<span>.</span>
-        </h2>
-        <p>
-          From the terraces at EMS to supporters following from afar, the
-          Beacons bring Kozhikode together on matchday.
-        </p>
-      </section>
-      <h2>From the stands</h2>
+      <FanHero />
+      <section className="wrap block fan-zone-content" id="from-the-stands" aria-labelledby="fan-stands-title">
+      <div className="sectionhead"><div><span className="kicker">THE SUPPORTERS’ END / COMMUNITY</span><h2 id="fan-stands-title">From the stands<span>.</span></h2></div><a href="/account">WRITE A FAN STORY ↗</a></div>
       <p>
         Choose a network to load its feed, or visit the club profile directly.
       </p>
@@ -172,8 +165,10 @@ export function Fans() {
         <div>
           <h3>Merchandise</h3>
           <p>Shop announcements will appear on the club’s official channels.</p>
+          <a className="button" href="/store">EXPLORE CLUB STORE ↗</a>
         </div>
       </div>
+      </section>
     </>
   );
 }
