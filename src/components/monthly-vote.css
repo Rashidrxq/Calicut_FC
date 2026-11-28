@@ -29,7 +29,7 @@
 
 /* Homepage ballot — white grid paper, luminous teal and the home hero's display type. */
 .potm-home{scroll-margin-top:24px;padding-block:clamp(16px,2.5vw,34px);max-width:1160px}
-.potm-home .potm{position:relative;isolation:isolate;color:#062c42;border:1px solid #062c4224;padding:clamp(14px,2.1vw,26px);color-scheme:light;--pv-rule:#062c4224;--pv-muted:#45636e;--pv-accent:#006e70;background-color:#fff;background-image:radial-gradient(ellipse at 14% 8%,#00b4b629,transparent 43%),radial-gradient(ellipse at 89% 42%,#00b4b61a,transparent 46%),linear-gradient(#062c4212 1px,transparent 1px),linear-gradient(90deg,#062c4212 1px,transparent 1px);background-size:100% 100%,100% 100%,28px 28px,28px 28px}
+.potm-home .potm{position:relative;isolation:isolate;color:#062c42;border:1px solid #062c4224;padding:clamp(14px,2.1vw,26px);color-scheme:light;--pv-rule:#062c4224;--pv-muted:#45636e;--pv-accent:#006e70;background-color:#fff;background-image:radial-gradient(ellipse at 14% 8%,#00b4b629,transparent 43%),radial-gradient(ellipse at 89% 42%,#00b4b61a,transparent 46%),linear-gradient(#062c4212 1px,transparent 1px),linear-gradient(90deg,#062c4212 1px,transparent 1px);background-size:100% 100%,100% 100%,84px 84px,84px 84px}
 .potm-compact .potm-heading-group{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;border-bottom:1px solid var(--pv-rule);padding-bottom:12px;margin-bottom:10px}
 .potm-compact .potm-mast{background:none;padding:0;overflow:visible;color:#062c42;justify-content:flex-start}
 .potm-compact .potm-mast::before{display:none}
