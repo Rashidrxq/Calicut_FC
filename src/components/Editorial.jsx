@@ -7,6 +7,7 @@ import { HomeHero } from "./HomeHero";
 import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "./ClubStore";
 import { FanRegistration } from "./FanRegistration";
+import { MatchTickets } from "./MatchTickets";
 import { dateLabel, MatchCentre, NextFixture, results } from "./Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
@@ -62,6 +63,7 @@ export function Home() {
     <>
       <HomeHero />
       <MatchCentre compact />
+      <MatchTickets />
       <section className="wrap block">
         <div className="sectionhead">
           <div>
