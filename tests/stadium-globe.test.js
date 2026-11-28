@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {stadium,project,rotateView,initialView} from "../src/components/stadium-globe-model.js";
+test("stadium marker centres on locate and is visible in initial view",()=>{const p=project(stadium.lat,stadium.lon,stadium);assert.ok(Math.abs(p.x-200)<1e-8&&Math.abs(p.y-200)<1e-8);assert.equal(p.visible,true);assert.equal(project(stadium.lat,stadium.lon,initialView).visible,true);});
+test("opposite hemisphere hidden and rotation clamped",()=>{assert.equal(project(0,180,{lat:0,lon:0}).visible,false);assert.deepEqual(rotateView({lat:70,lon:175},20,20),{lat:80,lon:-165});});

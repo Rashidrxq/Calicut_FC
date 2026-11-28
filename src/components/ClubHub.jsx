@@ -1,3 +1,4 @@
+import { StadiumPage } from "./StadiumPage";
 import { ScoutsPage } from "./ScoutsPage";
 import { PartnersPage } from "./PartnersPage";
 import { ManagementPage } from "./ManagementPage";
@@ -121,6 +122,7 @@ const chapters = {
   "club/careers": Careers,
 };
 export function ClubHub({ section }) {
+  if (section.path === "club/stadium") return <StadiumPage />;
   if (section.path === "club/scouts") return <ScoutsPage />;
   if (section.path === "club") return <AboutClub />;
   if (section.path === "club/management") return <ManagementPage />;

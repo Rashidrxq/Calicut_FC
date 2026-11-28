@@ -65,8 +65,8 @@ export const metadata = {
     "Explore honours on the independent Calicut FC supporter website."
   ],
   "club/stadium": [
-    "Our stadium | Calicut FC",
-    "Explore our stadium on the independent Calicut FC supporter website."
+    "EMS Corporation Stadium, Kozhikode | Calicut FC",
+    "Discover the home of Calicut FC, explore an interactive globe marking EMS Corporation Stadium in Kozhikode, and find matchday information and directions."
   ],
   "club/scouts": [
     "Scouts & Talent Identification | Calicut FC",
