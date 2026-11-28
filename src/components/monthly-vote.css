@@ -75,3 +75,14 @@
 .potm-compact :focus-visible{outline:3px solid var(--pv-accent);outline-offset:3px}
 @media(max-width:760px){.potm-compact .potm-heading-group{grid-template-columns:1fr;gap:10px}.potm-compact .potm-period{border-left:0;padding:8px 0 0;border-top:1px solid var(--pv-rule);display:flex;align-items:center;justify-content:space-between}.potm-compact .potm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.potm-compact .potm-mast h2{font-size:clamp(2rem,6vw,3.5rem)}}
 @media(max-width:450px){.potm-compact .potm-player-meta{padding:7px 8px 8px}.potm-compact .potm-player-meta strong{font-size:1.2rem}.potm-compact .potm-portrait{aspect-ratio:1.35;max-height:140px}.potm-compact .potm-portrait img{max-height:140px}.potm-compact .potm-confirm button{width:100%}}
+
+/* Local cursor spotlight: paint behind the ballot, never intercept input. */
+.potm-home .potm-compact::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+ background:radial-gradient(circle 240px at var(--potm-glow-x,50%) var(--potm-glow-y,50%),#00b4b64d 0%,#49dfcf25 37%,transparent 100%);
+ transition:opacity .24s ease-out;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .potm-home .potm-compact[data-cursor-glow]::before{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.potm-home .potm-compact::before{display:none;transition:none}}

@@ -17,6 +17,45 @@ export function MonthlyVote({homepage=false}){
  const Heading=homepage?"h2":"h3";
  const [month,setMonth]=useState(""),[vote,setVote]=useState(null),[selected,setSelected]=useState(""),[ready,setReady]=useState(false),[error,setError]=useState("");
  const busy=useRef(false),current=useRef("");
+ const glowRef=useRef(null);
+ useEffect(()=>{
+  const el=glowRef.current;
+  if(!homepage||!el)return;
+  const media=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let frame=0,point=null;
+  function paint(){
+   frame=0;
+   if(!point||!media.matches)return;
+   const rect=el.getBoundingClientRect();
+   if(point.x<rect.left||point.x>rect.right||point.y<rect.top||point.y>rect.bottom){hide();return;}
+   el.style.setProperty("--potm-glow-x",(point.x-rect.left-el.clientLeft)+"px");
+   el.style.setProperty("--potm-glow-y",(point.y-rect.top-el.clientTop)+"px");
+   el.setAttribute("data-cursor-glow","");
+  }
+  function schedule(){if(!frame&&point)frame=window.requestAnimationFrame(paint);}
+  function move(e){
+   if(!media.matches||e.pointerType==="touch"){hide();return;}
+   point={x:e.clientX,y:e.clientY};schedule();
+  }
+  function hide(){
+   point=null;if(frame)window.cancelAnimationFrame(frame);frame=0;
+   el.removeAttribute("data-cursor-glow");
+  }
+  function preference(){if(!media.matches)hide();}
+  el.addEventListener("pointermove",move,{passive:true});
+  el.addEventListener("pointerleave",hide);
+  el.addEventListener("pointercancel",hide);
+  window.addEventListener("blur",hide);
+  window.addEventListener("scroll",schedule,{passive:true,capture:true});
+  window.addEventListener("resize",schedule,{passive:true});
+  media.addEventListener?.("change",preference);
+  return()=>{
+   hide();el.removeEventListener("pointermove",move);el.removeEventListener("pointerleave",hide);el.removeEventListener("pointercancel",hide);
+   window.removeEventListener("blur",hide);window.removeEventListener("scroll",schedule,true);window.removeEventListener("resize",schedule);media.removeEventListener?.("change",preference);
+   el.style.removeProperty("--potm-glow-x");el.style.removeProperty("--potm-glow-y");
+  };
+ },[homepage]);
+
  useEffect(()=>{
   function sync(){
    const next=monthKey();
@@ -40,7 +79,7 @@ export function MonthlyVote({homepage=false}){
   finally{busy.current=false;}
  }
  const winner=nominees.find(p=>p.slug===vote);
- return <section className={"potm"+(homepage?" potm-compact":"")} aria-labelledby="potm-title">
+ return <section ref={glowRef} className={"potm"+(homepage?" potm-compact":"")} aria-labelledby="potm-title">
   <div className="potm-heading-group"><div className="potm-mast"><div className="potm-mast-copy"><span>THE BEACONS / FAN AWARDS</span><Heading id="potm-title">Player of{homepage?" ":<br/>}the <em>month.</em></Heading><p>{homepage?"Four nominees. One vote. Your choice.":"Your voice. Your choice. Celebrate the player who stood out."}</p></div>{!homepage&&<div className="potm-medallion" aria-hidden="true"><Award size={68} strokeWidth={1.25}/><span>FAN'S<br/>CHOICE</span></div>}</div>
   <div className="potm-period"><div><CalendarDays size={19} aria-hidden="true"/><div><strong>{month?monthLabel(month):"Monthly voting"}</strong><small>{month?"Closes "+endLabel(month)+", 23:59 IST":"Loading voting period…"}</small></div></div><span className="potm-period-state">{winner?<Check size={16}/>:<LockKeyhole size={16}/>} {winner?"Vote recorded":ready?"Demo voting open":"Checking availability"}</span></div></div>
   {!homepage&&<p className="potm-notice">Demo shortlist — four illustrative nominees from the existing squad, not an official award shortlist. One vote per calendar month on this browser. No real poll or public results.</p>}
