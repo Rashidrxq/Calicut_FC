@@ -1,0 +1,47 @@
+name: Phase 1.5 cross-browser and accessibility
+on:
+  push:
+    branches: ["engineering/phase-1-5-regression"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browsers:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.16.0"
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Install pinned test-only accessibility engine
+        if: matrix.browser == 'chromium'
+        run: npm install --prefix "$RUNNER_TEMP/phase15-axe" --no-package-lock --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+      - name: Start candidate static server
+        run: |
+          node scripts/serve-phase1-candidate.mjs >/tmp/phase15-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ -o /dev/null && exit 0; sleep 1; done
+          cat /tmp/phase15-server.log
+          exit 1
+      - name: Run both themes, responsive routes, form and keyboard checks
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
+          AXE_SCRIPT: ${{ runner.temp }}/phase15-axe/node_modules/axe-core/axe.min.js
+        run: node scripts/phase15-regression.mjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase15-${{ matrix.browser }}
+          path: test-results/phase-1-5/
+          if-no-files-found: error
+          retention-days: 90
