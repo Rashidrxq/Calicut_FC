@@ -1,0 +1,73 @@
+/* Home is the original site. Away is an alternate kit-inspired editorial palette. */
+.kit-utility-row,.kit-utility-actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kit-switch-group{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.kit-switch-label{font:600 .66rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.kit-switch{position:relative;display:inline-grid;place-items:center;width:56px;min-height:32px;touch-action:pan-y;user-select:none;border:0;background:transparent;--kit-thumb-x:0px}
+.kit-switch[data-on]{--kit-thumb-x:26px}
+.kit-switch-track{display:block;position:relative;width:56px;height:30px;border-radius:99px;background:#164a58;border:1px solid #75d3cc;transition:background-color .25s,border-color .25s}
+.kit-switch-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#062c42;background:#89ffeb;transform:translateX(var(--kit-thumb-x));transition:transform .28s cubic-bezier(.2,1.55,.5,1),background-color .25s,color .25s}
+.kit-switch-thumb svg{width:15px;height:15px}
+.kit-switch[data-on] .kit-switch-track{background:#e5eee7;border-color:#086b70}
+.kit-switch[data-on] .kit-switch-thumb{background:#062c42;color:#f3fafb}
+.kit-switch:active .kit-switch-thumb,.kit-switch[data-dragging] .kit-switch-thumb{transform:translateX(var(--kit-thumb-x)) scaleX(1.13) scaleY(.89)}
+.kit-switch[data-dragging] .kit-switch-thumb{transition:none}
+.kit-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:99px}
+@media(max-width:480px){.kit-utility-row,.kit-utility-actions{gap:8px}.kit-utility-actions>a{font-size:.55rem;letter-spacing:.04em}.kit-switch-label{font-size:.58rem}.kit-utility-row>span{font-size:.54rem;letter-spacing:.04em}.kit-switch-group{gap:5px}}
+@media(max-width:360px){.kit-utility-actions>a{max-width:68px;line-height:1.2}.kit-switch-label{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){.kit-switch-track,.kit-switch-thumb{transition:none}.kit-switch:active .kit-switch-thumb,.kit-switch[data-dragging] .kit-switch-thumb{transform:translateX(var(--kit-thumb-x))}}
+html[data-kit="away"]{color-scheme:light;--night:#f3f6ed;--white:#092d3b;--deep-navy:#dfece7;--aqua:#006e70;--teal:#007b78;--muted:#3b5c61;--line:#b6ceca}
+html[data-kit="away"] body{background:var(--night);color:var(--white)}
+html[data-kit="away"] .utility{background:#dcebe5;color:#153e45}
+html[data-kit="away"] .utility a:hover{color:#00635f}
+html[data-kit="away"] .club-disclosure ul,html[data-kit="away"] nav.open{background:#f3f6ed;color:#092d3b;box-shadow:0 10px 26px #062c4226}
+html[data-kit="away"] .club-disclosure ul a:hover,html[data-kit="away"] .club-disclosure ul a[aria-current]{background:#dcebe5;color:#005c5c}
+html[data-kit="away"] .button,html[data-kit="away"] .scoreteams b{background:#006e70;color:#fff}
+html[data-kit="away"] .button:hover{background:#092d3b;color:#fff}
+html[data-kit="away"] .pagehead{background:repeating-linear-gradient(115deg,transparent 0 80px,#006e7009 81px 83px),#dcebe5}
+html[data-kit="away"] .archive,html[data-kit="away"] .fanbanner,html[data-kit="away"] .nextgrid,html[data-kit="away"] .upcoming{background:#e0ebe5;color:#092d3b}
+html[data-kit="away"] .fanbanner::before{background:repeating-linear-gradient(117deg,transparent 0 65px,#006e700b 66px 67px,transparent 68px 79px)}
+html[data-kit="away"] .matchbar,html[data-kit="away"] .last-board,html[data-kit="away"] .last-board>header,html[data-kit="away"] .board-base{background:#e5eee8;border-color:#b6ceca;color:#092d3b}
+html[data-kit="away"] .board-pitch{background:linear-gradient(108deg,#f8faf5,#dcebe5 50%,#f8faf5)}
+html[data-kit="away"] .board-team strong,html[data-kit="away"] .board-tally b{color:#092d3b}
+html[data-kit="away"] .last-board header span,html[data-kit="away"] .last-board small,html[data-kit="away"] .board-base>div span{color:#3b5c61}
+html[data-kit="away"] .board-tally i,html[data-kit="away"] .board-tally small,html[data-kit="away"] .board-base a{color:#006e70}
+html[data-kit="away"] .match-poster{background:#dcebe5;color:#092d3b}
+html[data-kit="away"] .poster-field{background:linear-gradient(104deg,#f9fbf6 0%,#e4eee7 33%,#c1dbd4 63%,#90c9c1 100%)}
+html[data-kit="away"] .poster-field::before{opacity:.10}
+html[data-kit="away"] .poster-field::after{background:linear-gradient(90deg,#f9fbf6aa,transparent 52%)}
+html[data-kit="away"] .pitch-markings,html[data-kit="away"] .pitch-markings::before,html[data-kit="away"] .pitch-markings::after{border-color:#006e7033}
+html[data-kit="away"] .poster-city,html[data-kit="away"] .poster-intro h1 em,html[data-kit="away"] .poster-intro h1>span{color:#006e70}
+html[data-kit="away"] .poster-city span{background:#006e70}
+html[data-kit="away"] .poster-motto{color:#244953}
+html[data-kit="away"] .poster-button{background:#092d3b;color:white}
+html[data-kit="away"] .poster-button:hover{background:#006e70;color:white}
+html[data-kit="away"] .poster-shirt-number{-webkit-text-stroke:1.5px #006e7055}
+html[data-kit="away"] .poster-picker>span{color:#092d3b}
+html[data-kit="away"] .honour-ticket{background:#fff;color:#092d3b}
+html[data-kit="away"] .instant-video-card,html[data-kit="away"] .roster-card{background:#e1ece6;color:#092d3b;border-color:#b6ceca}
+html[data-kit="away"] .instant-video-poster,html[data-kit="away"] .instant-video-placeholder .instant-video-poster{background:repeating-linear-gradient(125deg,transparent 0 44px,#006e7012 45px 46px,transparent 47px 64px),linear-gradient(135deg,#f8faf5,#b7d8d0)}
+html[data-kit="away"] .instant-video-category{color:#fff;background:#006e70}
+html[data-kit="away"] .instant-placeholder-index{color:#006e701c}
+html[data-kit="away"] .instant-placeholder-mark{border-color:#006e7066}
+html[data-kit="away"] .instant-video-duration{color:#fff}
+html[data-kit="away"] .fp-mast::before{background:linear-gradient(114deg,transparent 53%,#bfdcd4 53% 63%,transparent 63% 67%,#d0e4de 67% 82%,transparent 82%)}
+html[data-kit="away"] .fp-next,html[data-kit="away"] .fp-card,html[data-kit="away"] .fp-venue{background:#e0ebe5;color:#092d3b}
+html[data-kit="away"] .fp-face small,html[data-kit="away"] .fp-score-label{color:#3b5c61}
+html[data-kit="away"] .fp-venue{border-top:1px solid #b6ceca}
+html[data-kit="away"] .profile-cover{background:linear-gradient(112deg,#f3f6ed 36%,#c2ded5);color:#092d3b}
+html[data-kit="away"] .profile-meta{color:#092d3b}
+html[data-kit="away"] .profile-meta b{color:#fff}
+html[data-kit="away"] .roster-art,html[data-kit="away"] .portrait-stage{background:linear-gradient(138deg,#dbeae3,#a7ccc4)}
+/* Keep dark artwork areas readable with local original contrast tokens. */
+html[data-kit="away"] :is(.club-mast,.ac-cover,.ac-archive,.mg-cover,.pe-hero,.team-banner,.team-toolbar,.hero,.club-intro-loader,.partner-wall,.fan-pass-stage,.shop-campaign,.shop-story){
+  --night:#061725;--white:#f3fafb;--deep-navy:#062c42;--aqua:#49dfcf;--muted:#b9d1d8;--line:#284b59;color-scheme:dark
+}
+html[data-kit="away"] .partner-wall{background:#0b454b;color:#f3fafb}
+html[data-kit="away"] .partner-wall ul{background:#fafbf6}
+html[data-kit="away"] .club-footer{background:#dcebe5;color:#092d3b}
+html[data-kit="away"] .club-intro-loader{background:#f3f6ed;color:#092d3b;--aqua:#006e70}
+html[data-kit="away"] .club-intro-word-1{color:#092d3b}
+html[data-kit="away"] .club-store{--store-paper:#fff;--store-ink:#092d3b}
+html[data-kit="away"] .fan-registration{background:#fff}
+html[data-kit="away"] .cfc-shop{--shop-paper:#fff}
+@media(max-width:690px){html[data-kit="away"] .poster-rail{background:#dcebe5}}

@@ -7,6 +7,7 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-800.css";
 import "./style.css";
 import "./components/club-loader.css";
+import "./components/kit-theme.css";
 import { showClubIntro } from "./components/club-loader";
 import { App } from "./App";
 import { metadata } from "./route-meta";

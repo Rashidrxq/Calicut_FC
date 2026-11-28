@@ -1,4 +1,5 @@
 import { SponsorLogo } from "./SponsorLogo";
+import { KitThemeSwitch } from "./KitThemeSwitch";
 import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -69,9 +70,12 @@ export function Header({ page }) {
       }}
     >
       <div className="utility">
-        <div className="wrap flex justify-between">
+        <div className="wrap kit-utility-row">
           <span>KOZHIKODE, KERALA</span>
-          <a href="https://www.superleaguekerala.com/">SUPER LEAGUE KERALA ↗</a>
+          <div className="kit-utility-actions">
+            <a href="https://www.superleaguekerala.com/">SUPER LEAGUE KERALA ↗</a>
+            <KitThemeSwitch />
+          </div>
         </div>
       </div>
       <div className="wrap navrow">
