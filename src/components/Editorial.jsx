@@ -118,17 +118,7 @@ export function Home() {
         <InstantVideos />
         <ClubStore />
         <FanRegistration />
-        <div className="nextgrid">
-          <div>
-            <span className="kicker">NEXT FIXTURE</span>
-            <NextFixture />
-          </div>
-          <div className="quicklinks">
-            <a href="/squad">Meet the squad ↗</a>
-            <a href="/fixtures">Fixtures & results ↗</a>
-            <a href="/fans">The Beacons ↗</a>
-          </div>
-        </div>
+        <NextFixture />
       </div>
     </>
   );

@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {nextFixture,kickoffCountdown} from "../src/components/next-fixture-model.js";
+const now=Date.parse("2026-11-28T12:00:00Z");
+test("next fixture prefers nearest future confirmed kickoff",()=>{const unknown={kickoff:null},past={kickoff:"2026-11-27T12:00:00Z"},late={kickoff:"2026-12-05T12:00:00Z"},soon={kickoff:"2026-11-29T12:00:00Z"};assert.equal(nextFixture([unknown,past,late,soon],now),soon);assert.equal(nextFixture([past,unknown],now),unknown);assert.equal(nextFixture([past],now),null);});
+test("countdown only for valid future kickoffs",()=>{assert.deepEqual(kickoffCountdown("2026-11-29T13:15:00Z",now),{days:1,hours:1,minutes:15});assert.equal(kickoffCountdown(null,now),null);assert.equal(kickoffCountdown("invalid",now),null);assert.equal(kickoffCountdown("2026-11-27T12:00:00Z",now),null);});
