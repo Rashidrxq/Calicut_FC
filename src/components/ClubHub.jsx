@@ -1,3 +1,4 @@
+import { ScoutsPage } from "./ScoutsPage";
 import { PartnersPage } from "./PartnersPage";
 import { ManagementPage } from "./ManagementPage";
 import React from "react";
@@ -120,6 +121,7 @@ const chapters = {
   "club/careers": Careers,
 };
 export function ClubHub({ section }) {
+  if (section.path === "club/scouts") return <ScoutsPage />;
   if (section.path === "club") return <AboutClub />;
   if (section.path === "club/management") return <ManagementPage />;
   if (section.path === "club/partners") return <PartnersPage />;

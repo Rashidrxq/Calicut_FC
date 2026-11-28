@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {prepareScoutReport,scoutBlank} from "../src/components/scout-preview-model.js";
+test("valid fictional scouting report",()=>{const {value,errors}=prepareScoutReport({alias:" Sample Player ",position:"Winger",level:"Local league",region:"Malabar",foot:"Left",notes:"Good movement and decision making in the final third."});assert.deepEqual(errors,{});assert.equal(value.alias,"Sample Player");});
+test("empty and invalid fields rejected",()=>{assert.equal(Object.keys(prepareScoutReport(scoutBlank).errors).length,6);assert.ok(prepareScoutReport({...scoutBlank,position:"invalid"}).errors.position);});

@@ -68,6 +68,10 @@ export const metadata = {
     "Our stadium | Calicut FC",
     "Explore our stadium on the independent Calicut FC supporter website."
   ],
+  "club/scouts": [
+    "Scouts & Talent Identification | Calicut FC",
+    "Explore a proposed football scouting and player recommendation experience on the independent Calicut FC supporter website. No official trials or recruitment are offered."
+  ],
   "club/careers": [
     "Careers | Calicut FC",
     "Explore careers on the independent Calicut FC supporter website."

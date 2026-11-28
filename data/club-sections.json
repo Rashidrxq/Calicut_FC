@@ -30,6 +30,11 @@
     "description": "Find the home of Calicut FC in Kozhikode."
   },
   {
+    "path": "club/scouts",
+    "label": "Scouts",
+    "description": "Explore talent identification and a sample player recommendation workflow."
+  },
+  {
     "path": "club/careers",
     "label": "Careers",
     "description": "Opportunities and enquiries about working with the club."
