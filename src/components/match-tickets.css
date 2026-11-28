@@ -72,3 +72,5 @@ html[data-kit="away"] .match-tickets{background:linear-gradient(120deg,#e0ebe5,#
 @media(max-width:1060px){.ticket-workspace{grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr)}.ticket-summary{grid-column:1/-1}.ticket-summary dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.ticket-map-card{justify-content:start}}
 @media(max-width:650px){.match-tickets{width:100%;border-radius:0}.ticket-heading,.ticket-workspace{grid-template-columns:minmax(0,1fr)}.ticket-heading h2{font-size:clamp(3.5rem,12vw,5rem)}.ticket-options{grid-template-columns:1fr 1fr}.ticket-option-card:first-child{grid-column:1/-1}.ticket-classes{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket-summary dl{grid-template-columns:1fr}.ticket-card-head{font-size:.76rem}.ticket-map-card{padding:10px}.ticket-footer{font-size:.58rem}}
 @media(max-width:350px){.ticket-options{grid-template-columns:1fr}.ticket-option-card:first-child{grid-column:auto}}
+
+.ticket-summary .ticket-open-link{background:#c7e1da;color:#183c3d;cursor:pointer;display:flex;justify-content:space-between;margin-top:13px}.ticket-summary .ticket-open-link:hover{background:#49dfcf;color:#063538}

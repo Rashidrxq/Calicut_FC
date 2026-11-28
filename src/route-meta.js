@@ -24,6 +24,10 @@ export const metadata = {
     "Fan & volunteer registration | Calicut FC",
     "Explore the fan and volunteer registration preview for the independent Calicut FC supporter project."
   ],
+  "tickets": [
+    "Match Tickets | Calicut FC Ticketing Preview",
+    "Explore the independent Calicut FC match ticketing preview with EMS Stadium schematic, sample prices and simulated checkout. Real sales are not open."
+  ],
   "store": [
     "Calicut FC Store | Jersey & Merchandise Collection Preview",
     "Explore Calicut FC-inspired jersey, supporter scarf and club cap concepts. Independent supporter project; ordering is not yet available."

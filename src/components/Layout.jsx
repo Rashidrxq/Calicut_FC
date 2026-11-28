@@ -11,6 +11,7 @@ export const pages = {
   fixtures: "Fixtures & results",
   news: "News",
   fans: "Fan zone",
+  tickets: "Tickets",
   store: "Store",
 };
 export const socials = {

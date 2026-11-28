@@ -4,7 +4,7 @@ import { classes, zones, zonePath, zoneLabel, clampQuantity } from "./ticket-mod
 import "./match-tickets.css";
 
 const classFor = id => classes.find(item => item.id === id);
-function StadiumPlan({ selected, select }) {
+export function StadiumPlan({ selected, select }) {
   const [zoom, setZoom] = useState(1);
   return <div className="ticket-map-card">
     <div className="ticket-card-head"><span><MapPin size={17} aria-hidden="true"/> EMS Corporation Stadium</span><div className="ticket-zoom">
@@ -58,7 +58,7 @@ export function MatchTickets() {
         <aside className="ticket-summary" aria-labelledby="ticket-summary-title"><span className="ticket-summary-kicker">MATCHDAY / PREVIEW</span><h3 id="ticket-summary-title">Your selection</h3><div className="ticket-summary-match"><img src="/crest.webp" alt="" width="39" height="45" loading="lazy"/><div><strong>Calicut FC vs TBC</strong><small>EMS Stadium · Kozhikode</small></div></div>
           <dl aria-live="polite"><div><dt>Ticket class</dt><dd>{category.name}</dd></div><div><dt>Section</dt><dd>{zone.id}</dd></div><div><dt>Quantity</dt><dd>{quantity}</dd></div><div><dt>Price</dt><dd>Not announced</dd></div></dl>
           <div className="ticket-total"><span>Total</span><strong>—</strong></div>
-          <button className="ticket-checkout" type="button" disabled>Booking not open <Ticket size={17} aria-hidden="true"/></button>
+          <a className="ticket-checkout ticket-open-link" href={"/tickets?section="+encodeURIComponent(selected)+"&quantity="+quantity}>Explore ticket booking <Ticket size={17} aria-hidden="true"/></a>
           <p>No seats are reserved. Ticket purchases will be enabled only after official booking integration.</p><a href="/fixtures">View fixtures <ArrowUpRight size={15} aria-hidden="true"/></a>
         </aside>
       </div>
