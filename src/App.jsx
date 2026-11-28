@@ -9,6 +9,7 @@ import { PlayerProfile, playerForRoute } from "./components/Players";
 import sections from "../data/club-sections.json";
 import { ClubHub } from "./components/ClubHub";
 import { StorePage } from "./components/StorePage";
+import { FanRegistration } from "./components/FanRegistration";
 const routes = {
   news: NewsGrid,
   squad: Squad,
@@ -57,12 +58,14 @@ export function App({ page = "home" }) {
       >
         Skip to content
       </a>
-      <Header page={player ? "squad" : page} />
+      <Header page={player ? "squad" : page === "fans/register" ? "fans" : page} />
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
         ) : page === "store" ? (
           <StorePage />
+        ) : page === "fans/register" ? (
+          <div className="wrap block"><FanRegistration standalone /></div>
         ) : section ? (
           <ClubHub section={section} />
         ) : player ? (

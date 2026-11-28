@@ -6,6 +6,7 @@ import champions from "../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
 import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "./ClubStore";
+import { FanRegistration } from "./FanRegistration";
 import { dateLabel, MatchCentre, NextFixture, results } from "./Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
@@ -112,6 +113,7 @@ export function Home() {
         </div>
         <InstantVideos />
         <ClubStore />
+        <FanRegistration />
         <div className="nextgrid">
           <div>
             <span className="kicker">NEXT FIXTURE</span>

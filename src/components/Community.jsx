@@ -165,7 +165,8 @@ export function Fans() {
       <div className="nextgrid">
         <div>
           <h3>Membership</h3>
-          <p>Membership details coming soon.</p>
+          <p>Interested in supporting matchdays and the fan community?</p>
+          <a className="button" href="/fans/register">FAN & VOLUNTEER REGISTRATION ↗</a>
         </div>
         <div>
           <h3>Merchandise</h3>
