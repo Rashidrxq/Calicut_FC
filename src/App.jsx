@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 
 
 import { Header, Footer, pages } from "./components/Layout";
-import { Home, NewsGrid } from "./components/Editorial";
+import { Home, NewsPage } from "./components/Editorial";
 import { Squad, Fans } from "./components/Community";
 import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";
@@ -15,7 +15,6 @@ import { MyTickets } from "./components/MyTickets";
 import { SupporterAccount } from "./components/SupporterAccount";
 import { FanRegistration } from "./components/FanRegistration";
 const routes = {
-  news: NewsGrid,
   squad: Squad,
   fans: Fans,
 };
@@ -84,6 +83,8 @@ export function App({ page = "home" }) {
           <MatchdayLineup />
         ) : page === "squad" ? (
           <Squad />
+        ) : page === "news" ? (
+          <NewsPage />
         ) : page === "fixtures" ? (
           <MatchCentre />
         ) : Page ? (

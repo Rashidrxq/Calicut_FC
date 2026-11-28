@@ -4,6 +4,7 @@ import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
 import champions from "../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
+import { NewsHero, articleHref } from "./NewsHero";
 import { SupporterVoice } from "./SupporterAccount";
 import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "./ClubStore";
@@ -15,7 +16,7 @@ export function NewsGrid() {
   return (
     <div className="newsgrid">
       {news.map((n) => (
-        <a className="story" key={n.title} href={n.url}>
+        <a className="story" key={n.title} href={articleHref(n)}>
           <img src={images[n.image]} alt="" loading="lazy" />
           <div className="metadata">
             {n.category} <span> / </span> {dateLabel(n.date)}
@@ -27,6 +28,15 @@ export function NewsGrid() {
       ))}
     </div>
   );
+}
+export function NewsPage() {
+  return <>
+    <NewsHero articles={news} images={images} />
+    <section className="wrap block" id="all-news" aria-labelledby="all-news-title">
+      <div className="sectionhead"><div><span className="kicker">CALICUT FC / THE NEWSROOM</span><h2 id="all-news-title">All stories<span>.</span></h2></div><span className="kicker">{news.length} STORIES</span></div>
+      <NewsGrid />
+    </section>
+  </>;
 }
 function Counter({ value, label }) {
   const ref = useRef(null),
