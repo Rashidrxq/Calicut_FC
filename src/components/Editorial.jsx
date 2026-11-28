@@ -6,6 +6,7 @@ import champions from "../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
 import { NewsHero, articleHref } from "./NewsHero";
 import { SupporterVoice } from "./SupporterAccount";
+import { MonthlyVote } from "./MonthlyVote";
 import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "./ClubStore";
 import { FanRegistration } from "./FanRegistration";
@@ -86,6 +87,9 @@ export function Home() {
           <a href="/news">ALL NEWS ↗</a>
         </div>
         <NewsGrid />
+      </section>
+      <section className="wrap block potm-home" id="player-of-the-month">
+        <MonthlyVote homepage />
       </section>
       <SupporterVoice />
       <section className="archive">

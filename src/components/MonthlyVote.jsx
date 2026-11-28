@@ -13,7 +13,8 @@ function NomineePortrait({player}){
  const [failed,setFailed]=useState(false);
  return <div className="potm-portrait"><span aria-hidden="true">{String(player.number).padStart(2,"0")}</span>{player.photo&&!failed?<img src={"/"+player.photo.replace(/^\//,"")} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<UserRound className="potm-fallback" size={64} aria-hidden="true"/>}</div>;
 }
-export function MonthlyVote(){
+export function MonthlyVote({homepage=false}){
+ const Heading=homepage?"h2":"h3";
  const [month,setMonth]=useState(""),[vote,setVote]=useState(null),[selected,setSelected]=useState(""),[ready,setReady]=useState(false),[error,setError]=useState("");
  const busy=useRef(false),current=useRef("");
  useEffect(()=>{
@@ -40,7 +41,7 @@ export function MonthlyVote(){
  }
  const winner=nominees.find(p=>p.slug===vote);
  return <section className="potm" aria-labelledby="potm-title">
-  <div className="potm-mast"><div className="potm-mast-copy"><span>THE BEACONS / FAN AWARDS</span><h3 id="potm-title">Player of<br/>the <em>month.</em></h3><p>Your voice. Your choice. Celebrate the player who stood out.</p></div><div className="potm-medallion" aria-hidden="true"><Award size={68} strokeWidth={1.25}/><span>FAN'S<br/>CHOICE</span></div></div>
+  <div className="potm-mast"><div className="potm-mast-copy"><span>THE BEACONS / FAN AWARDS</span><Heading id="potm-title">Player of<br/>the <em>month.</em></Heading><p>Your voice. Your choice. Celebrate the player who stood out.</p></div><div className="potm-medallion" aria-hidden="true"><Award size={68} strokeWidth={1.25}/><span>FAN'S<br/>CHOICE</span></div></div>
   <div className="potm-period"><div><CalendarDays size={19} aria-hidden="true"/><div><strong>{month?monthLabel(month):"Monthly voting"}</strong><small>{month?"Closes "+endLabel(month)+", 23:59 IST":"Loading voting period…"}</small></div></div><span className="potm-period-state">{winner?<Check size={16}/>:<LockKeyhole size={16}/>} {winner?"Vote recorded":ready?"Demo voting open":"Checking availability"}</span></div>
   <p className="potm-notice">Demo shortlist — four illustrative nominees from the existing squad, not an official award shortlist. One vote per calendar month on this browser. No real poll or public results.</p>
   <form onSubmit={confirm}>
@@ -55,6 +56,7 @@ export function MonthlyVote(){
    {winner?<div className="potm-receipt" role="status"><Check size={25} aria-hidden="true"/><div><strong>Thank you, Beacon!</strong><p>Your demo vote for {winner.name} is saved for {monthLabel(month)}. You can vote again next month.</p><a href={"/squad/"+winner.slug}>View player profile <ArrowUpRight size={15}/></a></div></div>:<div className="potm-confirm"><span>{selected?"Selected: "+nominees.find(p=>p.slug===selected)?.name:"Select one of the four nominees."}</span><button type="submit" disabled={!ready||!selected||!!vote}>Confirm vote <ArrowRight size={19}/></button></div>}
    {error&&<p className="supporter-error" role="alert">{error}</p>}
   </form>
+  {homepage&&<a className="potm-account-link" href="/account">Supporter dashboard <ArrowUpRight size={16} aria-hidden="true"/></a>}
   <div className="potm-privacy"><ShieldCheck size={17} aria-hidden="true"/><span>Only the selected player and month are stored locally. No account data is saved. Browser storage can be cleared or edited; real account-level vote enforcement will require a backend. The demo shortlist repeats each month until configured.</span></div>
  </section>;
 }
