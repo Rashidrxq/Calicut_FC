@@ -763,3 +763,23 @@ footer {
 @media(max-width:480px){.footer-directory{gap:22px 14px}.footer-links{grid-template-columns:1fr}.partner-heading>span:first-child{display:none}.partner-heading h2{font-size:2rem}}
 
 .partner-wall .sponsor-logo { display: block; width: min(100%, 140px); height: 44px; margin: 0 auto 12px; object-fit: contain; }
+
+
+/* Footer sponsor hover: animate only the artwork, keeping the hit area and layout fixed. */
+@keyframes cfc-sponsor-zigzag {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(-5px, -6px, 0); }
+  44% { transform: translate3d(5px, 2px, 0); }
+  66% { transform: translate3d(-3px, -4px, 0); }
+  82% { transform: translate3d(2px, 1px, 0); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .partner-wall li:hover .sponsor-logo {
+    animation: cfc-sponsor-zigzag 520ms ease-in-out both;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .partner-wall li:focus-within .sponsor-logo {
+    animation: cfc-sponsor-zigzag 520ms ease-in-out both;
+  }
+}
