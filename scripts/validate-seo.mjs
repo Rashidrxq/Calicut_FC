@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { auditLinks } from "./link-graph.mjs";
+import { readFileSync, readdirSync } from "node:fs";
+import { createMetadata } from "../src/seo/metadata.mjs";
+import { canonical, sitemapXml, robotsDirective } from "../src/seo/routes.mjs";
+import { readContentDates } from "./content-dates.mjs";
+const squad=JSON.parse(readFileSync("data/squad.json","utf8"));
+const metadata=createMetadata(squad);
+const expected=Object.keys(metadata);
+const read=p=>readFileSync("dist/"+p,"utf8");
+const file=p=>p==="home"?"index.html":p+".html";
+assert.equal(read("sitemap.xml"),sitemapXml(metadata,readContentDates(metadata,squad)));
+assert.equal(read("sitemap.xml"),readFileSync("public/sitemap.xml","utf8"),"Checked-in sitemap out of sync");
+const titles=new Set(), descriptions=new Set();
+for(const p of expected){
+ const html=read(file(p));
+ const links=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+ assert.equal(links.length,1,p+" canonical count");
+ assert.equal(links[0][1],canonical(p),p);
+ assert.ok(html.includes('property="og:url" content="'+canonical(p)+'"'),p);
+ assert.ok(html.includes('data-page="'+p+'"')&&html.includes("<h1"),p);
+ assert.ok(html.includes('name="robots" content="'+robotsDirective(process.env.VERCEL_ENV)+'"'),p);
+ const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+ const description=html.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1];
+ assert.ok(title&&description,p);
+ assert.ok(!titles.has(title)&&!descriptions.has(description),p+" duplicate metadata");
+ titles.add(title);descriptions.add(description);
+ const ld=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+ assert.ok(ld,p);assert.ok(JSON.parse(ld[1])["@graph"].some(x=>x.url===canonical(p)),p);
+}
+const preload=read("index.html").match(/<link rel="preload" as="image" href="(\/assets\/home-kit-[^"]+\.webp)" fetchpriority="high"/);
+assert.ok(preload,"Homepage LCP background preload missing");
+assert.ok(readFileSync("dist"+preload[1]).length>0,"Preloaded asset missing");
+const notFound=read("404.html");
+assert.ok(notFound.includes('name="robots" content="noindex, follow"'));
+assert.ok(!notFound.includes('rel="canonical"')&&!notFound.includes('application/ld+json'));
+assert.match(read("robots.txt"),/Allow: \/\s/);
+assert.match(read("google46556ef5a2f9f247.html"),/google-site-verification:/);
+console.log("Validated "+expected.length+" static routes, sitemap, robots and 404 metadata");
+
+const audit=auditLinks(Object.fromEntries(expected.map(p=>[p,read(file(p))])),metadata);
+console.log(JSON.stringify(audit,null,2));
+for(const key of ["broken","noncanonical","empty","orphans","unreachable"])assert.equal(audit[key].length,0,key+" link audit failures");
+assert.ok(audit.maxDepth<=3,"Internal crawl depth exceeds three clicks");
+console.log("Internal link graph validated for "+audit.routes+" routes; external HTTP statuses not checked");

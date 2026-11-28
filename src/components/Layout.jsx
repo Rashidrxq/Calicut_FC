@@ -20,7 +20,7 @@ export function Brand() {
     <a
       className="brand flex items-center gap-3"
       href="/"
-      aria-label="Calicut Football Club home"
+      aria-label="Calicut FC supporter website home"
     >
       <img src={crest} alt="" width="40" height="47" />
       <b>

@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:seo": "node --test scripts/*.test.mjs",
+    "validate:seo": "node scripts/validate-seo.mjs",
+    "sitemap:sync": "node scripts/sync-sitemap.mjs"
   },
   "repository": {
     "type": "git",

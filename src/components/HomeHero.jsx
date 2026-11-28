@@ -1,3 +1,4 @@
+import imageDimensions from "virtual:image-dimensions";
 import React, { useState } from "react";
 import squad from "../../data/squad.json";
 import honours from "../../data/honours.json";
@@ -23,7 +24,7 @@ export function HomeHero() {
       </div>
       <div className="poster-athlete">
         <div className="poster-shirt-number" aria-hidden="true">{player.number}</div>
-        <img key={player.slug} className="poster-portrait" src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined} alt={player.name+" in Calicut FC colours"} fetchPriority="high"/>
+        <img key={player.slug} className="poster-portrait" src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined} alt={player.name+" in Calicut FC colours"} {...imageDimensions[player.photo]} loading="eager" fetchPriority="high"/>
         <a href={"/squad/"+player.slug} className="poster-name" aria-label={"View "+player.name+"’s profile"}>
           <span>NO. {player.number} / {roles[player.position]}</span>
           <strong>{player.name} <i aria-hidden="true">↗</i></strong>
@@ -34,11 +35,11 @@ export function HomeHero() {
           <div className="ticket-top"><img src={crest} alt="" width="31" height="39"/><span>SUPER LEAGUE KERALA<br/>SEASON 03</span></div>
           <h2>League shield<br/><em>winners.</em></h2>
           <div className="ticket-result"><span>Calicut FC</span><b>{shield.score.join("–")}</b><span>{shield.opponent}</span></div>
-          <a href="/club">Honours archive <span aria-hidden="true">↗</span></a>
+          <a href="/club/honours">Honours archive <span aria-hidden="true">↗</span></a>
         </aside>
         <div className="poster-picker" role="group" aria-label="Choose a featured player">
           <span>PLAYER SPOTLIGHT</span>
-          <div>{featured.map((p,index)=><button key={p.slug} aria-label={"Feature "+p.name} aria-pressed={index===active} title={p.name} onClick={()=>setActive(index)}><img src={p.photo ? "/" + p.photo.replace(/^\//, "") : undefined} alt=""/><b>{p.number}</b></button>)}</div>
+          <div>{featured.map((p,index)=><button key={p.slug} aria-label={"Feature "+p.name} aria-pressed={index===active} title={p.name} onClick={()=>setActive(index)}><img src={p.photo ? "/" + p.photo.replace(/^\//, "") : undefined} alt="" {...imageDimensions[p.photo]} decoding="async" fetchPriority={index===active?"auto":"low"}/><b>{p.number}</b></button>)}</div>
         </div>
       </div>
     </div>

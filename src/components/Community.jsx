@@ -55,7 +55,7 @@ export function Squad() {
           <div className="team-lineup" aria-hidden="true">
             {["emil-benny", "maximiliano-urruti", "mirshad-michu"].map(
               (slug) => (
-                <img key={slug} src={"players/" + slug + ".webp"} alt="" />
+                <img key={slug} src={"/players/" + slug + ".webp"} alt="" />
               ),
             )}
           </div>

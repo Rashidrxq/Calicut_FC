@@ -7,12 +7,12 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import "./style.css";
 import { App } from "./App";
 import { metadata } from "./route-meta";
-const legacy = location.hash.startsWith("#/") ? location.hash.slice(2) : null;
-const path = location.pathname.replace(/^\/+|\/+$/g, "") || "home";
-const page = legacy && Object.hasOwn(metadata, legacy) ? legacy : path;
+import { legacyDestination, pageForPath } from "./seo/routes.mjs";
+const destination = legacyDestination(location.hash, location.search, metadata);
+const page = pageForPath(location.pathname, metadata) || "not-found";
 const root = document.getElementById("root");
-if (legacy && Object.hasOwn(metadata, legacy)) {
-  location.replace((legacy === "home" ? "/" : "/" + legacy) + location.search);
+if (destination) {
+  location.replace(destination);
 } else if (root.dataset.page === page && root.hasChildNodes()) {
   hydrateRoot(root, <App page={page} />);
 } else {

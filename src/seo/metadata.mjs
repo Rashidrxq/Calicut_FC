@@ -1,0 +1,56 @@
+import { playerMetadata } from "./player-seo.mjs";
+export function createMetadata(squad) {
+const metadata = {
+  "home": [
+    "Calicut FC | Calicut Football Club, Kozhikode",
+    "Independent supporter website covering Calicut FC fixtures, results, players and club history."
+  ],
+  "squad": [
+    "First team squad | Calicut FC",
+    "Explore the Calicut FC first team and individual player profiles."
+  ],
+  "fixtures": [
+    "Fixtures & results | Calicut FC",
+    "Calicut FC match results, upcoming fixtures and Super League Kerala updates."
+  ],
+  "news": [
+    "Club news | Calicut FC",
+    "Read Calicut FC news and match reports from the club dispatch."
+  ],
+  "fans": [
+    "Fan zone | Calicut FC",
+    "Explore the Beacons supporters’ community and club social channels."
+  ],
+  "club": [
+    "About Calicut FC | Calicut FC",
+    "Explore about calicut fc on the independent Calicut FC supporter website."
+  ],
+  "club/identity": [
+    "Club identity | Calicut FC",
+    "Explore club identity on the independent Calicut FC supporter website."
+  ],
+  "club/management": [
+    "Management & organisers | Calicut FC",
+    "Explore management & organisers on the independent Calicut FC supporter website."
+  ],
+  "club/partners": [
+    "Partners & sponsors | Calicut FC",
+    "Explore partners & sponsors on the independent Calicut FC supporter website."
+  ],
+  "club/honours": [
+    "Honours | Calicut FC",
+    "Explore honours on the independent Calicut FC supporter website."
+  ],
+  "club/stadium": [
+    "Our stadium | Calicut FC",
+    "Explore our stadium on the independent Calicut FC supporter website."
+  ],
+  "club/careers": [
+    "Careers | Calicut FC",
+    "Explore careers on the independent Calicut FC supporter website."
+  ]
+};
+for (const p of squad) metadata["squad/"+p.slug] = playerMetadata(p);
+
+return metadata;
+}

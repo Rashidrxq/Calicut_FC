@@ -1,3 +1,4 @@
+import imageDimensions from "virtual:image-dimensions";
 import React, { useEffect, useRef, useState } from "react";
 import news from "../../data/news.json";
 import shield from "../assets/shield.webp";
@@ -11,7 +12,7 @@ export function NewsGrid() {
     <div className="newsgrid">
       {news.map((n) => (
         <a className="story" key={n.title} href={n.url}>
-          <img src={images[n.image]} alt="" loading="lazy" />
+          <img src={images[n.image]} alt="" {...imageDimensions[n.image+".webp"]} loading="lazy" decoding="async" />
           <div className="metadata">
             {n.category} <span> / </span> {dateLabel(n.date)}
           </div>
@@ -75,7 +76,9 @@ export function Home() {
         <div className="wrap archivegrid">
           <img
             src={champions}
+            {...imageDimensions["champions.webp"]}
             loading="lazy"
+            decoding="async"
             alt="Calicut’s inaugural Super League Kerala championship celebration"
           />
           <div>

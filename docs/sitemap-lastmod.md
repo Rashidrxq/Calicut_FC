@@ -1,0 +1,7 @@
+# Sitemap content dates
+
+Dates are UTC calendar dates from meaningful repository content changes, not the build clock. Initial section dates (2026-11-28) reflect the actual section, route, and structured-data changes in commits 74886cde, f1d8a2b, 7eff8a9, dd7c25f, 688fc9c and 4192eed. Player record dates (2026-11-27) reflect the verified squad history (ad829e5 and 83451b8); the record data is unchanged since that date. Shared profile template/SEO changes are not treated as individual record changes.
+
+After committing meaningful squad changes, run `npm run sitemap:sync` in a full Git checkout. It compares each changed player's record across Git history, preserving unrelated dates. For significant section copy/data/structured-data/link updates, pass reviewed UTC dates, e.g. `npm run sitemap:sync -- fixtures=YYYY-MM-DD news=YYYY-MM-DD` (replace placeholders). Review and commit the manifest and public sitemap together. Update section dates only when meaningful content changes, never for cosmetic changes or deployment timestamps. A stale player fingerprint fails the build rather than silently publishing a false date. The lightweight fingerprint is for change detection, not security.
+
+Builds use the checked-in manifest, including on shallow Vercel clones. CI checks generated and public sitemap equality. Preview deployments remain noindex; the sitemap always describes canonical production URLs.

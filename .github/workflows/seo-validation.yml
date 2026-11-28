@@ -1,0 +1,53 @@
+name: SEO quality gates
+on:
+  push:
+    branches: ['seo/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:seo
+      - run: npm run build
+        env:
+          VERCEL_ENV: production
+      - run: npm run validate:seo
+        env:
+          VERCEL_ENV: production
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config playwright.seo.config.mjs
+      - name: Lighthouse mobile audit
+        run: |
+          node scripts/serve-dist.mjs &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          mkdir -p lighthouse-reports
+          for run in 1 2 3; do
+            npx --yes lighthouse@13.6.0 http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path="lighthouse-reports/home-$run.json"
+          done
+          node scripts/check-lighthouse.mjs lighthouse-reports/home-*.json
+      - name: Preview noindex build
+        if: always()
+        run: npm run build && npm run validate:seo
+        env:
+          VERCEL_ENV: preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-quality-reports
+          path: |
+            playwright-report/
+            test-results/
+            lighthouse-reports/

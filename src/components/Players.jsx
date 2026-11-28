@@ -1,5 +1,7 @@
+import imageDimensions from "virtual:image-dimensions";
 import React, { useState } from "react";
 import squad from "../../data/squad.json";
+import { relatedPlayers } from "../seo/related-players.mjs";
 import { crest } from "./Layout";
 import "./players.css";
 
@@ -23,8 +25,11 @@ function PlayerImage({ player, priority = false }) {
       <img
         className="player-photo"
         src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined}
-        alt=""
+        alt={priority ? player.name + " portrait" : ""}
+        {...imageDimensions[player.photo]}
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding={priority ? "auto" : "async"}
         onError={() => setFailed(true)}
       />
     );
@@ -128,17 +133,13 @@ const statLabels = {
 export function PlayerProfile({ player }) {
   const parts = player.name.split(" ");
   const surname = parts.pop();
-  const others = squad.filter((p) => p !== player);
-  const teammates = [
-    ...others.filter((p) => p.position === player.position),
-    ...others.filter((p) => p.position !== player.position),
-  ].slice(0, 4);
+  const teammates = relatedPlayers(player, squad);
   return (
     <>
       <section className="profile-cover">
         <div className="wrap profile-frame">
           <div className="profile-copy">
-            <a href="/squad" className="profile-back">
+            <a href="/squad" className="profile-back" aria-label="Back to Calicut FC first team">
               ← First team
             </a>
             <p className="player-label">SLK / 2026–27</p>
@@ -216,7 +217,7 @@ export function PlayerProfile({ player }) {
       <section className="wrap block">
         <div className="sectionhead">
           <h2>More first team</h2>
-          <a href="/squad">FULL SQUAD ↗</a>
+          <a href="/squad" aria-label="View the full Calicut FC squad">FULL SQUAD ↗</a>
         </div>
         <div className="roster-list">
           {teammates.map((p) => (
