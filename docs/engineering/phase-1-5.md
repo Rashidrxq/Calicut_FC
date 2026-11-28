@@ -12,3 +12,7 @@ Base production commit b397fb4c7d5d8e72f9567ced29b39b89d09eae3d, verified READY.
 ## Local run
 
 Build and start `node scripts/serve-phase1-candidate.mjs`, install Playwright browsers. For Chromium provide AXE_SCRIPT as the absolute path to the pinned axe.min.js from a separate test-only installation. Run `TEST_BROWSER=chromium node scripts/phase15-regression.mjs` (or firefox/webkit). On Windows use PowerShell environment syntax. Production smoke uses TEST_ORIGIN=https://calicut-fc.vercel.app and PRODUCTION_SMOKE=1. Reports are under test-results/phase-1-5/.
+
+## Accessibility remediation — first candidate
+
+Initial run 46146546764: Chromium 122/127, Firefox and WebKit 127/127 each; 100 axe audits; serious definition-list/dlitem on homepage, contrast and target-size on lineup, contrast on Away scouts. Live smoke 53/53. Original comparison run 46146546627: 149/150 exact, mobile home 485 pixels changed, bounds [245,507,261,545], maximum channel delta 9. No application changes in initial candidate; cause not established. New candidate corrects fixture dt/dd semantics and retains icon column, darkens substitute numbers, makes substitute links at least 24px, increases Away scout process numeral contrast. These are proposed localized intentional differences, not blanket screenshot exemptions. Two repeat mobile homepage screenshots and element diagnostics are saved. Strict original comparator remains unchanged pending inspection of actual diff evidence. No merge until accessibility and all visual release gates are resolved.

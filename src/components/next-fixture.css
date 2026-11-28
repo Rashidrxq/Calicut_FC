@@ -14,3 +14,7 @@
 html[data-kit=away] .nf-details{background:#fafbf6}html[data-kit=away] .nf-poster{background:radial-gradient(ellipse at 20% 12%,#2b8580,transparent 52%),radial-gradient(ellipse at 90% 90%,#075659,transparent 48%),#063538}
 @media(max-width:850px){.nf-shell{grid-template-columns:1fr}.nf-poster{min-height:340px}.nf-details dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nf-details dl>div{align-items:flex-start;gap:6px}.nf-details dd{font-size:.85rem}.nf-crest-ring{width:clamp(88px,18vw,132px)}}
 @media(max-width:520px){.nf-poster{min-height:300px;padding:14px}.nf-match{gap:8px;padding:24px 0}.nf-team{gap:10px}.nf-team-name{font-size:1.15rem}.nf-crest-ring{width:clamp(70px,23vw,100px)}.nf-versus span{display:none}.nf-versus b{font-size:2.5rem}.nf-poster-top,.nf-poster-bottom{font-size:.52rem;letter-spacing:.06em}.nf-details dl{grid-template-columns:1fr;gap:0}.nf-links{grid-template-columns:1fr}.nf-links>a+a{border-left:0;border-top:1px solid var(--line)}.nf-header h2{font-size:3.4rem}.nf-header>a{font-size:.75rem}.nf-eyebrow{font-size:.63rem}}
+
+/* Definition groups must contain dt/dd directly. Preserve the existing icon column. */
+.nf-details dl>div{position:relative;display:block;padding-left:31px;min-height:0}.nf-details dt>svg{position:absolute;left:0;top:50%;transform:translateY(-50%);color:#007b78}.nf-details dl>div>svg{display:none}
+@media(max-width:850px){.nf-details dl>div{padding-left:25px}.nf-details dt>svg{top:11px;transform:none}}

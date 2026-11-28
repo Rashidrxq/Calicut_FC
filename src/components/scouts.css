@@ -16,3 +16,6 @@
 .scout-form :focus-visible{outline:3px solid #007b78;outline-offset:2px}
 @media(max-width:800px){.scout-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scout-report{grid-template-columns:1fr}}
 @media(max-width:500px){.scout-hero{width:100%;margin:0}.scout-hero-image{inset:0}.scout-hero-image::after{background:linear-gradient(90deg,#061725e0,#06353890),linear-gradient(0deg,#061725,transparent 80%)}.scout-hero-copy h1{font-size:clamp(3.8rem,16vw,6rem)}.scout-hero-top,.scout-hero-bottom{font-size:.58rem}.scout-fields{grid-template-columns:1fr}.scout-method-grid article{padding:12px}.scout-method-grid h3{font-size:1.6rem}.scout-form-actions .scout-cta{width:100%}}
+
+/* Preserve muted numeral treatment while increasing contrast in the light kit. */
+html[data-kit=away] .scout-method-grid article>span{opacity:1;color:#456460}

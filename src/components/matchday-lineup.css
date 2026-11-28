@@ -14,3 +14,6 @@ html[data-kit=away] .matchday-lineup{--lu-bg:#f3f6ed;--lu-teal:#006e70;--lu-ink:
 @media(prefers-reduced-motion:reduce){.lineup-portrait img{transition:none}.lineup-tile:hover .lineup-portrait img{transform:none}}
 
 .lineup-heading-opponent strong{font:700 clamp(1rem,2.5vw,1.8rem)/1.05 var(--display);max-width:22ch;overflow-wrap:anywhere}.lineup-heading>div:first-child{min-width:0}.lineup-heading-opponent{min-width:0;flex:0 1 30%}@media(max-width:480px){.lineup-heading{display:block}.lineup-heading-opponent{display:flex;align-items:center;justify-content:start;text-align:left;margin-top:15px}.lineup-heading-opponent strong{font-size:1.1rem}}
+
+/* Accessible substitute numbers and minimum 24px link targets. Keep tile palette and type. */
+.lineup-bench-tile b{color:#005c5b}.lineup-bench-tile a{min-height:24px;align-items:center}

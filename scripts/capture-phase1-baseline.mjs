@@ -59,6 +59,10 @@ async function capture(path,viewport){
   if(entry.details.brokenImages.length)failures.push("Broken first-party images");
   await mkdir(resolve(out,"screenshots",viewport.name),{recursive:true});
   await page.screenshot({path:resolve(out,screenshot),fullPage:true,animations:"disabled",caret:"hide",timeout:30000});
+  if(path==="/"&&viewport.name==="mobile"){
+   entry.mobileDiagnostic=await page.evaluate(()=>({elements:document.elementsFromPoint(253,526).map(e=>({tag:e.tagName,className:typeof e.className==="string"?e.className:e.getAttribute("class")})),fonts:document.fonts.status}));
+   for(let i=1;i<=2;i++){await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:resolve(out,"screenshots/mobile/home-repeat-"+i+".png"),fullPage:true,animations:"disabled",caret:"hide",timeout:30000});}
+  }
   entry.captured=true;
  }catch(e){failures.push(String(e));}
  finally{if(log.errors.length||log.failed.length||log.httpErrors.length)failures.push("Browser/first-party resource errors");entry.status=failures.length?"failed":"passed";await context.close();}
