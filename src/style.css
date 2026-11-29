@@ -1,17 +1,6 @@
 @import "tailwindcss";
 /* Jersey-derived palette from the supplied club photography. */
-:root {
-  --teal: #036d77;
-  --deep-navy: #062c42;
-  --night: #061725;
-  --aqua: #49dfcf;
-  --white: #f3fafb;
-  --muted: #b9d1d8;
-  --line: #284b59;
-  --display: "Barlow Condensed", sans-serif;
-  --body: "Barlow", sans-serif;
-  color-scheme: dark;
-}
+@import "./ui/tokens.css";
 * {
   box-sizing: border-box;
 }

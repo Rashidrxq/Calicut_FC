@@ -1,0 +1,3 @@
+# Phase 2.5 — reusable UI system
+
+Phase 2.4 CI passed at 2c9f463. Initial audit identified existing root palette/type tokens and native FAQ disclosures shared by tickets and store. Extracted exact existing home/away declarations into src/ui/tokens.css and a wrapper-free native Disclosure component. No new palette, class names, layout or dependencies. Existing feature-specific styles stay local; no broad CSS normalization. Token contract and disclosure source checks added; browser and visual regression remain authoritative. Remaining work: audit repeated buttons, headings, notices, fields and cards; extract only genuinely identical semantic structures and preserve variant CSS. Feature inventory remains 94.

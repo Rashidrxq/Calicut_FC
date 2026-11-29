@@ -1,3 +1,4 @@
+import {clubPaths,staticPages,pageUrl,playerPage} from "../src/routes/registry.js";
 // Build-time validation for all eight editorial datasets. No data mutation.
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
@@ -10,8 +11,7 @@ const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinit
 const instant=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(x)&&date(x.slice(0,10))&&Number.isFinite(Date.parse(x));
 const score=x=>Array.isArray(x)&&x.length===2&&x.every(integer);
 const url=x=>{try{return typeof x==="string"&&new URL(x).protocol==="https:";}catch{return false;}};
-const clubPaths=["club","club/identity","club/management","club/partners","club/honours","club/stadium","club/scouts","club/careers"];
-const internalRoutes=new Set(["/","/squad","/squad/matchday","/fixtures","/news","/fans","/fans/register","/account","/account/tickets","/tickets","/store",...clubPaths.map(p=>"/"+p)]);
+const internalRoutes=new Set(staticPages.map(pageUrl));
 export function validateData(data,{assetExists=()=>true}={}){
  const errors=[];const check=(ok,path,detail)=>{if(!ok)errors.push(path+": "+detail);};
  function list(value,path,fn,key){
@@ -21,7 +21,7 @@ export function validateData(data,{assetExists=()=>true}={}){
  }
  const fields=(x,p,names)=>names.forEach(k=>check(text(x[k]),p+"."+k,"required non-empty string"));
  const squad=Array.isArray(data.squad)?data.squad:[];
- const routes=new Set([...internalRoutes,...squad.filter(p=>record(p)&&slug(p.slug)).map(p=>"/squad/"+p.slug)]);
+ const routes=new Set([...internalRoutes,...squad.filter(p=>record(p)&&slug(p.slug)).map(p=>pageUrl(playerPage(p.slug)))]);
  const link=x=>url(x)||(typeof x==="string"&&routes.has(x.startsWith("#/")?x.slice(1):x));
  list(data.squad,"squad",(x,p)=>{
   fields(x,p,["name","country"]);check(slug(x.slug)&&x.slug!=="matchday",p+".slug","invalid or reserved route slug");check(integer(x.number)&&x.number>0,p+".number","expected positive integer");check(["GK","DEF","MID","FWD"].includes(x.position),p+".position","unknown position");

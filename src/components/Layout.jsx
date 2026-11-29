@@ -1,20 +1,12 @@
-import { SponsorLogo } from "./SponsorLogo";
+import { SponsorLogo } from "../features/club/SponsorLogo";
 import { UserRound } from "lucide-react";
 import { KitThemeSwitch } from "./KitThemeSwitch";
-import { SponsorLaser } from "./SponsorLaser";
+import { SponsorLaser } from "../features/club/SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
-export const pages = {
-  home: "Home",
-  club: "The club",
-  squad: "Squad",
-  fixtures: "Fixtures & results",
-  news: "News",
-  fans: "Fan zone",
-  tickets: "Tickets",
-  store: "Store",
-};
+import {navigationPages,pageUrl} from "../routes/registry.js";
+export const pages = navigationPages;
 export const socials = {
   Instagram: "https://www.instagram.com/calicut_fc_official/",
   Facebook: "https://www.facebook.com/calicutfootballclub",
@@ -114,7 +106,7 @@ export function Header({ page }) {
                   {sections.map((item) => (
                     <li key={item.path}>
                       <a
-                        href={"/" + item.path}
+                        href={pageUrl(item.path)}
                         aria-current={page === item.path ? "page" : undefined}
                         onClick={() => {
                           setClubOpen(false);
@@ -130,7 +122,7 @@ export function Header({ page }) {
             ) : (
               <a
                 key={key}
-                href={key === "home" ? "/" : "/" + key}
+                href={pageUrl(key)}
                 onClick={() => setOpen(false)}
                 aria-current={page === key ? "page" : undefined}
               >
@@ -201,7 +193,7 @@ export function Footer() {
             <h3>Explore the club</h3>
             <div className="footer-links">
               {Object.entries(pages).map(([key, label]) => (
-                <a key={key} href={key === "home" ? "/" : "/" + key}>
+                <a key={key} href={pageUrl(key)}>
                   {label}
                 </a>
               ))}

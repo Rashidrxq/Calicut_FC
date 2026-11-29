@@ -2,7 +2,7 @@ name: Production smoke verification
 on:
   workflow_dispatch:
   push:
-    branches: ["engineering/phase-1-5-regression"]
+    branches: ["engineering/phase-1-5-regression", "engineering/phase-2-*"]
 permissions:
   contents: read
 jobs:

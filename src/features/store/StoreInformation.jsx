@@ -1,0 +1,6 @@
+import React from "react";
+import {Disclosure} from "../../ui/Disclosure";
+import {ArrowUpRight} from "lucide-react";
+import kitDetail from "../../assets/home-kit.webp";
+export function StoreInformation(){return <><section className="shop-story"><div className="wrap shop-story-inner"><img src={kitDetail} alt="Close-up of the Calicut FC crest on the navy and teal shirt" loading="lazy" width="620" height="594"/><div><span className="shop-eyebrow">BEYOND THE SHIRT</span><h2>For the club.<br/>For the city.</h2><p>Discover the lighthouse, the colours and the identity that unite the Beacons.</p><a href="/club/identity">Explore club identity <ArrowUpRight size={19}/></a></div></div></section>
+<section className="wrap shop-help"><h2>Store information.</h2><div><Disclosure question="When will products be available?">This is an independent supporter-site collection preview. Product availability and launch dates are not confirmed.</Disclosure><Disclosure question="Can I place an order?">No. The preview bag is a local demonstration. Checkout, payments and shipping are not active.</Disclosure><Disclosure question="How do I know my size?">Sizes shown are illustrative options only. A verified size chart will be provided with real product data.</Disclosure></div></section></>;}

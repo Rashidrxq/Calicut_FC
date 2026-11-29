@@ -1,0 +1,14 @@
+/* Existing club palette and typography; preserve both kit themes. */
+:root {
+  --teal: #036d77;
+  --deep-navy: #062c42;
+  --night: #061725;
+  --aqua: #49dfcf;
+  --white: #f3fafb;
+  --muted: #b9d1d8;
+  --line: #284b59;
+  --display: "Barlow Condensed", sans-serif;
+  --body: "Barlow", sans-serif;
+  color-scheme: dark;
+}
+html[data-kit="away"]{color-scheme:light;--night:#f3f6ed;--white:#092d3b;--deep-navy:#dfece7;--aqua:#006e70;--teal:#007b78;--muted:#3b5c61;--line:#b6ceca}

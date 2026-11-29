@@ -1,24 +1,6 @@
 import React, { useRef, useState, useSyncExternalStore } from "react";
 
-const key = "cfc:kit-theme";
-const signal = "cfc:kit-change";
-const snapshot = () => document.documentElement.dataset.kit === "away";
-const serverSnapshot = () => false;
-function apply(away, save = true) {
-  const html = document.documentElement;
-  if (away) html.dataset.kit = "away";
-  else delete html.dataset.kit;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = away ? "#f3f6ed" : "#082335";
-  if (save) try { localStorage.setItem(key, away ? "away" : "home"); } catch {}
-  window.dispatchEvent(new Event(signal));
-}
-function subscribe(callback) {
-  const storage = event => { if (event.key === key || event.key === null) apply(event.newValue === "away", false); };
-  window.addEventListener(signal, callback);
-  window.addEventListener("storage", storage);
-  return () => { window.removeEventListener(signal, callback); window.removeEventListener("storage", storage); };
-}
+import {snapshot,apply,subscribe,serverSnapshot} from "../lib/kit-theme-store.js";
 
 export function KitThemeSwitch() {
   const away = useSyncExternalStore(subscribe, snapshot, serverSnapshot);

@@ -1,7 +1,9 @@
 name: Phase 1.5 cross-browser and accessibility
 on:
   push:
-    branches: ["engineering/phase-1-5-regression"]
+    branches: ["engineering/phase-1-5-regression", "engineering/phase-2-*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

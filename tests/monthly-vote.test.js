@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {resolveNominees,nomineeSlugs,monthKey,nextMonthStart,readVote,castVote} from "../src/components/monthly-vote-model.js";
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {resolveNominees,nomineeSlugs,monthKey,nextMonthStart,readVote,castVote} from "../src/features/supporters/monthly-vote-model.js";
 const roster=JSON.parse(readFileSync(new URL("../data/squad.json",import.meta.url),"utf8"));
 function storage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};}
 test("four unique nominees exist in roster",()=>{assert.equal(resolveNominees(nomineeSlugs.map(slug=>({slug}))).length,4);assert.equal(new Set(nomineeSlugs).size,4);assert.throws(()=>resolveNominees([]));});

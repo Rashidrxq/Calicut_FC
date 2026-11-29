@@ -2,3 +2,11 @@ node_modules/
 dist/
 test-results/
 .prerender/
+
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.p12
+*.pfx
