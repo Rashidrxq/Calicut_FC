@@ -1,4 +1,4 @@
-import { BadRequestException, Body, CanActivate, Controller, ExecutionContext, Get, Header, Injectable, Module, Post, Req, Res, ServiceUnavailableException, UnauthorizedException, UseGuards, HttpException, HttpStatus } from '@nestjs/common';
+import { BadRequestException, Body, CanActivate, Controller, ExecutionContext, ForbiddenException, Get, Header, Injectable, Module, Post, Req, Res, ServiceUnavailableException, UnauthorizedException, UseGuards, HttpException, HttpStatus } from '@nestjs/common';
 import { Throttle, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { generateRegistrationOptions, generateAuthenticationOptions, verifyRegistrationResponse, verifyAuthenticationResponse, type RegistrationResponseJSON, type AuthenticationResponseJSON } from '@simplewebauthn/server';
 import { createHash, randomBytes } from 'node:crypto';
@@ -38,12 +38,26 @@ function requireOrigin(req: IncomingMessage) {
 export class AdminGuard implements CanActivate {
   constructor(private readonly db: DatabaseService) {}
   async canActivate(context: ExecutionContext) {
-    const request = context.switchToHttp().getRequest<IncomingMessage>();
+    const request = context.switchToHttp().getRequest<IncomingMessage & { adminId?: string; adminRole?: string; adminEmail?: string }>();
     if (!['HEAD','GET','OPTIONS'].includes(request.method || '')) requireOrigin(request);
-    const session = await this.db.adminSession.findFirst({where:{
-      digest:digest(cookie(request,'session')), expires:{gt:new Date()}, admin:{disabled:false}
-    }});
+    const session = await this.db.adminSession.findFirst({
+      where:{ digest:digest(cookie(request,'session')), expires:{gt:new Date()}, admin:{disabled:false} },
+      include:{ admin:{ select:{ role:true, email:true } } },
+    });
     if (!session) throw new UnauthorizedException();
+    request.adminId = session.adminId;
+    request.adminRole = session.admin.role;
+    request.adminEmail = session.admin.email;
+    return true;
+  }
+}
+
+@Injectable()
+export class SuperAdminGuard extends AdminGuard {
+  override async canActivate(context: ExecutionContext) {
+    await super.canActivate(context);
+    const request = context.switchToHttp().getRequest<IncomingMessage & { adminRole?: string }>();
+    if (request.adminRole !== 'SUPER_ADMIN') throw new ForbiddenException('Super admin role required');
     return true;
   }
 }
@@ -223,7 +237,9 @@ class AdminController {
   @Get('session')
   @UseGuards(AdminGuard)
   @Header('Cache-Control','no-store')
-  session() { return {authenticated:true}; }
+  session(@Req() req: IncomingMessage & { adminId?: string; adminRole?: string; adminEmail?: string }) {
+    return {authenticated:true, adminId: req.adminId, role: req.adminRole, email: req.adminEmail};
+  }
 
   @Post('logout')
   async logout(@Req() req: IncomingMessage, @Res({passthrough:true}) res: ServerResponse) {
@@ -234,5 +250,5 @@ class AdminController {
   }
 }
 
-@Module({imports:[DatabaseModule,ThrottlerModule.forRoot([{ttl:60000,limit:60}])],controllers:[AdminController],providers:[AdminGuard],exports:[AdminGuard]})
+@Module({imports:[DatabaseModule,ThrottlerModule.forRoot([{ttl:60000,limit:60}])],controllers:[AdminController],providers:[AdminGuard,SuperAdminGuard],exports:[AdminGuard,SuperAdminGuard]})
 export class AdminAuthModule {}

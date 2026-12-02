@@ -1,5 +1,8 @@
+import { JerseyCampaign } from "./JerseyCampaign";
+import { MatchdayGuide } from "./MatchdayGuide";
 import React, { useEffect, useRef, useState } from "react";
 import news from "../../data/news.json";
+import { resolvePublicMediaSrc, useLiveNews } from "../lib/public-api.js";
 import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
 import champions from "../assets/champions.webp";
@@ -15,12 +18,13 @@ import { MatchTickets } from "./MatchTickets";
 import { MatchCentre, NextFixture, results } from "./Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
+  const liveNews = useLiveNews(news);
   return (
     <div className="newsgrid">
-      {!news.length && <p role="status">Club stories awaiting updates.</p>}
-      {news.map((n) => (
+      {!liveNews.length && <p role="status">Club stories awaiting updates.</p>}
+      {liveNews.map((n) => (
         <a className="story" key={n.title} href={articleHref(n)}>
-          <img src={images[n.image]} alt="" loading="lazy" />
+          <img src={n.imageUrl ? resolvePublicMediaSrc(n.imageUrl) : images[n.image]} alt="" loading="lazy" />
           <div className="metadata">
             {n.category} <span> / </span> {dateLabel(n.date)}
           </div>
@@ -77,6 +81,7 @@ export function Home() {
     <>
       <HomeHero />
       <MatchCentre compact />
+      <MatchdayGuide />
       <MatchTickets />
       <section className="wrap block">
         <div className="sectionhead">
@@ -136,6 +141,7 @@ export function Home() {
         <FanRegistration />
         <NextFixture />
       </div>
+      <JerseyCampaign />
     </>
   );
 }

@@ -3,6 +3,7 @@ import Crosshair from "./Crosshair";
 import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import squad from "../../data/squad.json";
 import honours from "../../data/honours.json";
+import { resolvePublicMediaSrc, useLiveHonours, useLivePlayers, useLiveSettings } from "../lib/public-api.js";
 import { crest } from "./Layout";
 import "./home-hero.css";
 
@@ -12,22 +13,29 @@ const roles = { FWD: "Forward", MID: "Midfielder", GK: "Goalkeeper" };
 const shield = honours.find(honour => honour.year === 2026 && honour.season === 3);
 
 export function HomeHero() {
+  const liveSquad = useLivePlayers(squad);
+  const liveHonours = useLiveHonours(honours);
+  const settings = useLiveSettings();
+  const hp = settings?.homepage || {};
+  const liveFeatured = ["maximiliano-urruti", "emil-benny", "mirshad-michu"]
+    .map(slug => liveSquad.find(player => player.slug === slug)).filter(Boolean);
+  const liveShield = liveHonours.find(honour => honour.year === 2026 && honour.season === 3) || shield;
   const [active, setActive] = useState(0);
   const heroRef = useRef(null);
   const crosshairEnabled=useCrosshairEnabled();
-  const player = featured[active] || featured[0];
+  const player = liveFeatured[active] || liveFeatured[0] || featured[0];
   return <section ref={heroRef} className="match-poster" aria-labelledby="poster-title">
     <div className="poster-field" aria-hidden="true"><div className="pitch-markings"/></div>
     <div className="poster-layout">
       <div className="poster-intro">
-        <p className="poster-city"><span aria-hidden="true"/> KOZHIKODE, KERALA</p>
-        <h1 id="poster-title">Calicut<br/><em>Football</em><br/>Club<span>.</span></h1>
-        <p className="poster-motto">Kerala’s passion.<br/>One league. One vision.</p>
+        <p className="poster-city"><span aria-hidden="true"/> {hp.heroEyebrow || "KOZHIKODE, KERALA"}</p>
+        <h1 id="poster-title">{hp.heroHeadline ? hp.heroHeadline : <>Calicut<br/><em>Football</em><br/>Club<span>.</span></>}</h1>
+        <p className="poster-motto">{hp.heroSubheadline || <>Kerala’s passion.<br/>One league. One vision.</>}</p>
         <a className="poster-button" href="/club">Discover the club <span aria-hidden="true">↗</span></a>
       </div>
       <div className="poster-athlete">{player ? <>
         <div className="poster-shirt-number" aria-hidden="true">{player.number}</div>
-        <img key={player.slug} className="poster-portrait" src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined} alt={player.name+" in Calicut FC colours"} fetchPriority="high"/>
+        <img key={player.slug} className="poster-portrait" src={resolvePublicMediaSrc(player.photo)} alt={player.name+" in Calicut FC colours"} fetchPriority="high"/>
         <a href={"/squad/"+player.slug} className="poster-name" aria-label={"View "+player.name+"’s profile"}>
           <span>NO. {player.number} / {roles[player.position]}</span>
           <strong>{player.name} <i aria-hidden="true">↗</i></strong>

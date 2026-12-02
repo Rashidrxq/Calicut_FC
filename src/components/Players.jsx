@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import squad from "../../data/squad.json";
+import { resolvePublicMediaSrc, useLivePlayers } from "../lib/public-api.js";
 import { crest } from "./Layout";
 import "./players.css";
 
@@ -22,7 +23,7 @@ function PlayerImage({ player, priority = false }) {
     return (
       <img
         className="player-photo"
-        src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined}
+        src={resolvePublicMediaSrc(player.photo)}
         alt=""
         loading={priority ? "eager" : "lazy"}
         onError={() => setFailed(true)}
@@ -126,7 +127,9 @@ const statLabels = {
 };
 
 export function PlayerProfile({ player }) {
-  const parts = player.name.split(" ");
+  const liveSquad = useLivePlayers(squad);
+  const livePlayer = liveSquad.find((p) => p.slug === player.slug) || player;
+  const parts = livePlayer.name.split(" ");
   const surname = parts.pop();
   const others = squad.filter((p) => p !== player);
   const teammates = [

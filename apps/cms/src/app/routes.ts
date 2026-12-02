@@ -1,25 +1,25 @@
 import type {Module} from '../model';
 export const routes={
-  "Overview": "/",
-  "Squad & staff": "/squad",
-  "Player statistics": "/players",
-  "News & editorial": "/news",
-  "Fixtures & results": "/fixtures",
-  "Match centre": "/match-centre",
-  "Tickets": "/tickets",
-  "Voting & polls": "/voting",
-  "Moments & TV": "/moments",
-  "Sponsors": "/sponsors",
-  "Club store": "/store",
-  "Honours": "/honours",
-  "Club information": "/club",
-  "Media library": "/media",
-  "Homepage": "/homepage",
-  "Supporters": "/supporters",
-  "SEO": "/seo",
-  "Administrators": "/administrators",
-  "Audit logs": "/audit",
-  "Settings": "/settings"
+  "Overview": "/admin",
+  "Squad & staff": "/admin/squad",
+  "Player statistics": "/admin/players",
+  "News & editorial": "/admin/news",
+  "Fixtures & results": "/admin/fixtures",
+  "Match centre": "/admin/match-centre",
+  "Tickets": "/admin/tickets",
+  "Voting & polls": "/admin/voting",
+  "Moments & TV": "/admin/moments",
+  "Sponsors": "/admin/sponsors",
+  "Club store": "/admin/store",
+  "Honours": "/admin/honours",
+  "Club information": "/admin/club",
+  "Media library": "/admin/media",
+  "Homepage": "/admin/homepage",
+  "Supporters": "/admin/supporters",
+  "SEO": "/admin/seo",
+  "Administrators": "/admin/administrators",
+  "Audit logs": "/admin/audit",
+  "Settings": "/admin/settings"
 } as const satisfies Record<Module,string>;
 export function routeFor(module:Module){return routes[module]}
-export function matchRoute(path:string):Module|null{return (Object.keys(routes) as Module[]).find(m=>routes[m]===path.replace(/\/+$/,'')||routes[m]==='/'&&path==='/')??null}
+export function matchRoute(path:string):Module|null{const clean=path.replace(/\/+$/,'')||'/';return (Object.keys(routes) as Module[]).find(m=>routes[m]===clean)??null}

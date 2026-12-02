@@ -3,11 +3,14 @@ import React, { useEffect, useRef } from "react";
 
 import { Header, Footer } from "./components/Layout";
 import { Home, NewsPage } from "./components/Editorial";
+import { ClubShortcuts } from "./components/ClubShortcuts";
 import { Squad, Fans } from "./components/Community";
 import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";
 import { PlayerProfile, playerForRoute } from "./components/Players";
 import sections from "../data/club-sections.json";
+import squad from "../data/squad.json";
+import { useLiveClubSections, useLivePlayers, useLiveSettings } from "./lib/public-api.js";
 import { ClubHub } from "./components/ClubHub";
 import { StorePage } from "./components/StorePage";
 import { TicketPage } from "./components/TicketPage";
@@ -16,8 +19,17 @@ import { SupporterAccount } from "./components/SupporterAccount";
 import { FanRegistration } from "./components/FanRegistration";
 export function App({ page = "home" }) {
   const main = useRef(null);
-  const section = sections.find((item) => item.path === page);
-  const player = playerForRoute(page);
+  const liveSections = useLiveClubSections(sections);
+  const liveSquad = useLivePlayers(squad);
+  const settings = useLiveSettings();
+  const section = liveSections.find((item) => item.path === page);
+  const player = liveSquad.find((p) => page === "squad/" + p.slug) || playerForRoute(page);
+  useEffect(() => {
+    const seoTitle = settings?.seo?.title;
+    if (page === "home" && seoTitle && typeof document !== "undefined") {
+      document.title = seoTitle;
+    }
+  }, [page, settings]);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver((entries) => {
@@ -86,6 +98,7 @@ export function App({ page = "home" }) {
         )}
       </main>
       <Footer />
+      {page === "home" && <ClubShortcuts />}
     </>
   );
 }

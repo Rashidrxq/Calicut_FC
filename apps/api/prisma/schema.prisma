@@ -4,42 +4,67 @@ generator client {
   moduleFormat = "cjs"
   importFileExtension = ""
 }
+
 datasource db {
   provider = "postgresql"
 }
+
 enum PublicationStatus {
   DRAFT
   PUBLISHED
   ARCHIVED
 }
-model Player {
-  id String @id @default(uuid()) @db.Uuid
-  slug String @unique
-  name String
-  number Int
-  position String
-  country String
-  photo String?
-  status PublicationStatus @default(DRAFT)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  @@index([status, position])
+
+enum MediaDriver {
+  LOCAL
+  CLOUDINARY
+  S3
 }
-model Honour {
-  id String @id @default(uuid()) @db.Uuid
-  season Int
-  year Int
-  honour String
-  summary String?
-  status PublicationStatus @default(DRAFT)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  @@unique([season, honour])
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+  DOCUMENT
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  COMPLETED
+  POSTPONED
+}
+
+enum MatchEventType {
+  GOAL
+  ASSIST
+  YELLOW_CARD
+  RED_CARD
+  SUBSTITUTION
+}
+
+enum MomentKind {
+  VIDEO
+  PHOTO
+  HIGHLIGHT
+}
+
+enum ReservationStatus {
+  HELD
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
 }
 
 model Admin {
   id String @id @default(uuid()) @db.Uuid
   email String @unique
+  role AdminRole @default(ADMIN)
   inviteHash String? @unique
   inviteExpires DateTime?
   passwordHash String?
@@ -51,6 +76,7 @@ model Admin {
   counter BigInt @default(0)
   disabled Boolean @default(false)
   sessions AdminSession[]
+  auditLogs AuditLog[]
 }
 
 model AdminSession {
@@ -75,4 +101,330 @@ model AdminPasswordAttempt {
   windowStart DateTime
   count Int
   @@index([windowStart])
+}
+
+model Player {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  name String
+  number Int
+  position String
+  country String
+  photo String?
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  matchEvents MatchEvent[]
+  matchLineups MatchLineup[]
+  pollOptions PollOption[]
+  @@index([status, position])
+  @@index([deletedAt])
+}
+
+model Honour {
+  id String @id @default(uuid()) @db.Uuid
+  season Int
+  year Int
+  honour String
+  summary String?
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@unique([season, honour])
+  @@index([deletedAt])
+}
+
+model MediaAsset {
+  id String @id @default(uuid()) @db.Uuid
+  driver MediaDriver
+  key String
+  folder String
+  originalName String
+  mimeType String
+  kind MediaKind
+  sizeBytes Int
+  externalUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([kind, createdAt])
+  @@index([deletedAt])
+}
+
+model NewsArticle {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  title String
+  summary String
+  body String
+  category String
+  coverImage String?
+  publishedAt DateTime?
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([status, publishedAt])
+  @@index([deletedAt])
+}
+
+model Fixture {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  opponent String
+  opponentShort String?
+  opponentCrest String?
+  competition String
+  stage String
+  venue String
+  isHome Boolean @default(true)
+  kickoffAt DateTime?
+  matchStatus MatchStatus @default(SCHEDULED)
+  clubScore Int?
+  opponentScore Int?
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  events MatchEvent[]
+  lineups MatchLineup[]
+  ticketMatches TicketMatch[]
+  @@index([status, kickoffAt])
+  @@index([deletedAt])
+}
+
+model MatchEvent {
+  id String @id @default(uuid()) @db.Uuid
+  fixtureId String @db.Uuid
+  fixture Fixture @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+  playerId String? @db.Uuid
+  player Player? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  minute Int
+  type MatchEventType
+  playerName String
+  detail String?
+  isClub Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([fixtureId, minute])
+  @@index([deletedAt])
+}
+
+model MatchLineup {
+  id String @id @default(uuid()) @db.Uuid
+  fixtureId String @db.Uuid
+  fixture Fixture @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+  playerId String? @db.Uuid
+  player Player? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  playerName String
+  shirtNumber Int
+  position String
+  isStarter Boolean @default(true)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([fixtureId, isStarter, sortOrder])
+  @@index([deletedAt])
+}
+
+model Poll {
+  id String @id @default(uuid()) @db.Uuid
+  question String
+  description String?
+  opensAt DateTime?
+  closesAt DateTime?
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  options PollOption[]
+  votes PollVote[]
+  @@index([status, opensAt])
+  @@index([deletedAt])
+}
+
+model PollOption {
+  id String @id @default(uuid()) @db.Uuid
+  pollId String @db.Uuid
+  poll Poll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  playerId String? @db.Uuid
+  player Player? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  label String
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  votes PollVote[]
+  @@index([pollId, sortOrder])
+  @@index([deletedAt])
+}
+
+model PollVote {
+  id String @id @default(uuid()) @db.Uuid
+  pollId String @db.Uuid
+  poll Poll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  optionId String @db.Uuid
+  option PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  voterKey String
+  createdAt DateTime @default(now())
+  @@unique([pollId, voterKey])
+  @@index([optionId])
+}
+
+model Moment {
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  kind MomentKind @default(VIDEO)
+  mediaUrl String?
+  thumbnailUrl String?
+  externalUrl String?
+  publishedAt DateTime?
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([status, publishedAt])
+  @@index([deletedAt])
+}
+
+model Sponsor {
+  id String @id @default(uuid()) @db.Uuid
+  name String
+  tier String
+  logoUrl String?
+  websiteUrl String?
+  season Int
+  sortOrder Int @default(0)
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([status, season, sortOrder])
+  @@index([deletedAt])
+}
+
+model StoreProduct {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  name String
+  description String?
+  priceInr Int
+  imageUrl String?
+  category String
+  variants Json?
+  inStock Boolean @default(true)
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([status, category])
+  @@index([deletedAt])
+}
+
+model TicketMatch {
+  id String @id @default(uuid()) @db.Uuid
+  fixtureId String @db.Uuid
+  fixture Fixture @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+  standName String
+  priceInr Int
+  capacity Int
+  reservedCount Int @default(0)
+  status PublicationStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  reservations TicketReservation[]
+  @@index([fixtureId, status])
+  @@index([deletedAt])
+}
+
+model TicketReservation {
+  id String @id @default(uuid()) @db.Uuid
+  ticketMatchId String @db.Uuid
+  ticketMatch TicketMatch @relation(fields: [ticketMatchId], references: [id], onDelete: Cascade)
+  holderName String
+  holderEmail String
+  quantity Int
+  code String @unique
+  expiresAt DateTime
+  reservationStatus ReservationStatus @default(HELD)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([ticketMatchId, reservationStatus])
+  @@index([expiresAt])
+  @@index([deletedAt])
+}
+
+model SiteSetting {
+  id String @id @default(uuid()) @db.Uuid
+  key String @unique
+  value Json
+  description String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdById String? @db.Uuid
+  updatedById String? @db.Uuid
+  deletedAt DateTime?
+  deletedById String? @db.Uuid
+  @@index([deletedAt])
+}
+
+model AuditLog {
+  id String @id @default(uuid()) @db.Uuid
+  actorAdminId String? @db.Uuid
+  actorAdmin Admin? @relation(fields: [actorAdminId], references: [id], onDelete: SetNull)
+  action String
+  entityType String
+  entityId String
+  metadata Json?
+  createdAt DateTime @default(now())
+  @@index([entityType, entityId])
+  @@index([createdAt])
 }

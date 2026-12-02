@@ -1,0 +1,92 @@
+.club-shortcut-trigger, #club-shortcuts {
+  --fab-right: max(18px, env(safe-area-inset-right));
+  --fab-bottom: max(18px, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: auto var(--fab-right) var(--fab-bottom) auto;
+  margin: 0;
+}
+.club-shortcut-trigger {
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #71e6d8;
+  background: linear-gradient(135deg, #145860, #062c42 68%);
+  color: #062c42;
+  box-shadow: inset 0 0 0 3px #092c39, 0 5px 18px #00192555;
+}
+.club-shortcut-trigger img { width: 31px; height: 39px; object-fit: contain; }
+.club-fab-seal {
+  position: absolute;
+  bottom: -2px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #71e6d8;
+  border: 2px solid #062c42;
+  transition: transform 240ms ease;
+}
+.club-shortcut-trigger:has(+ #club-shortcuts:popover-open) .club-fab-seal { transform: rotate(45deg); }
+
+#club-shortcuts {
+  bottom: calc(var(--fab-bottom) + 64px);
+  right: calc(var(--fab-right) + 1px);
+  max-height: calc(100dvh - var(--fab-bottom) - 76px);
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow-y: auto;
+  pointer-events: none;
+}
+#club-shortcuts:popover-open { display: grid; justify-items: end; gap: 7px; }
+#club-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 9px;
+  color: white;
+  text-decoration: none;
+}
+.club-fab-disc, .club-fab-label { pointer-events: auto; box-shadow: 0 2px 5px #021d3040; }
+.club-fab-disc {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #9df1e5;
+  background: #073943;
+  border: 1px solid #6aa7a7;
+}
+.club-fab-label {
+  padding: 6px 12px;
+  border-radius: 7px 2px 2px 7px;
+  background: #062c42;
+  border-inline-end: 2px solid #49dfcf;
+  font: 600 .93rem/1.25 var(--body);
+}
+#club-shortcuts a:is(:hover,:focus-visible) .club-fab-disc { background: #92ebdf; color: #063538; }
+#club-shortcuts a:focus-visible { outline: 2px solid #49dfcf; outline-offset: 2px; border-radius: 5px; }
+@media (hover: hover) and (pointer: fine) {
+  .club-fab-label { opacity: 0; transform: translateX(5px); pointer-events: none; }
+  #club-shortcuts a:is(:hover,:focus-visible) .club-fab-label { opacity: 1; transform: none; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #club-shortcuts:popover-open a { animation: club-fab-spring 460ms both; animation-delay: calc(var(--step) * 45ms); transform-origin: right center; }
+  .club-fab-label { transition: opacity 120ms, transform 160ms ease-out; }
+}
+@keyframes club-fab-spring {
+  0% { opacity: 0; transform: translateY(24px) scale(.78); }
+  54% { opacity: 1; transform: translateY(-4px) scale(1.045); }
+  76% { transform: translateY(1.5px) scale(.985); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .club-fab-seal { transition: none; } }
+@media (max-height: 330px) { #club-shortcuts { pointer-events: auto; } }

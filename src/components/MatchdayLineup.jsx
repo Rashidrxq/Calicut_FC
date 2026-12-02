@@ -2,6 +2,7 @@ import React,{useState} from "react";
 import {ArrowLeft,ArrowUpRight,Info} from "lucide-react";
 import squad from "../../data/squad.json";
 import fixtures from "../../data/fixtures.json";
+import { resolvePublicMediaSrc, useLiveFixtures, useLivePlayers } from "../lib/public-api.js";
 import {availableLineup} from "./matchday-lineup-model";
 import "./matchday-lineup.css";
 const lineup=availableLineup(squad);
@@ -10,7 +11,7 @@ const previewFixture=fixtures.upcoming.find(game=>game.opponent==="Thiruvanantha
 const href=p=>"/squad/"+p.slug;
 function Portrait({player}){
  const [failed,setFailed]=useState(false);
- return player.photo&&!failed?<img src={"/"+player.photo.replace(/^\//,"")} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<svg className="lineup-shirt" viewBox="0 0 110 120" aria-hidden="true"><path d="M34 14 12 24 2 48l23 13 8-15v65h44V46l8 15 23-13-10-24-22-10Q55 36 34 14Z" fill="#086c70" stroke="#78e3cf" strokeWidth="2"/><path d="M37 17Q55 35 73 17" fill="none" stroke="#f0faf6" strokeWidth="4"/><text x="55" y="75" textAnchor="middle" fill="#fff" fontSize="34" fontWeight="800">{player.number}</text></svg>;
+ return player.photo&&!failed?<img src={resolvePublicMediaSrc(player.photo)} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<svg className="lineup-shirt" viewBox="0 0 110 120" aria-hidden="true"><path d="M34 14 12 24 2 48l23 13 8-15v65h44V46l8 15 23-13-10-24-22-10Q55 36 34 14Z" fill="#086c70" stroke="#78e3cf" strokeWidth="2"/><path d="M37 17Q55 35 73 17" fill="none" stroke="#f0faf6" strokeWidth="4"/><text x="55" y="75" textAnchor="middle" fill="#fff" fontSize="34" fontWeight="800">{player.number}</text></svg>;
 }
 function PlayerTile({slot,index}){
  const p=slot.player;
