@@ -20,7 +20,7 @@ Vite bakes `VITE_*` variables into the bundle **at build time** (`npm run build`
 
 | Variable | Required | Example | Description |
 | :--- | :--- | :--- | :--- |
-| `VITE_API_BASE` | Yes (Production) | `https://api.yourdomain.com/api/v1/public` | Base URL for all `/api/v1/public/*` calls in `src/lib/public-api.js`. Defaults to `http://127.0.0.1:3001/api/v1/public` in local dev. |
+| `VITE_API_BASE` | Yes (Production) | `/api/v1/public` *(single Vercel project)* or `https://api.yourdomain.com/api/v1/public` | Base URL for all `/api/v1/public/*` calls in `src/lib/public-api.js`. Defaults to `http://127.0.0.1:3001/api/v1/public` in local dev. |
 
 > **Important:** Whenever you change `VITE_API_BASE`, you must **rebuild / redeploy** the frontend so Vite embeds the new URL.
 

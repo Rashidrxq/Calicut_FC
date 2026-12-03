@@ -1,11 +1,11 @@
 import { SponsorLogo } from "./SponsorLogo";
-import { ChevronDown, UserRound } from "lucide-react";
+import { ChevronDown, Shield, UserRound } from "lucide-react";
 import { KitThemeSwitch } from "./KitThemeSwitch";
 import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
-import { useLiveClubSections, useLiveSponsors } from "../lib/public-api.js";
+import { publicApiBase, useLiveClubSections, useLiveSponsors } from "../lib/public-api.js";
 export const pages = {
   home: "Home",
   club: "The club",
@@ -79,6 +79,7 @@ export function Header({ page }) {
           <div className="kit-utility-actions">
             <a href="https://www.superleaguekerala.com/">SUPER LEAGUE KERALA ↗</a>
             <a className="my-tickets-link" href="/account" aria-label="My Account" aria-current={page === "account" ? "page" : undefined}><UserRound size={15} aria-hidden="true" /> My Account</a>
+            <a className="my-tickets-link" href={publicApiBase().startsWith("http") ? publicApiBase().replace(/\/api\/v1\/public$/, "/admin") : "/admin"} aria-label="Admin login"><Shield size={15} aria-hidden="true" /> Admin</a>
             <KitThemeSwitch />
           </div>
         </div>

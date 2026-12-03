@@ -106,6 +106,12 @@ npm start
    ```
 5. Reverse-proxy `api.yourdomain.com` → `127.0.0.1:3001` (with Caddy: `reverse_proxy 127.0.0.1:3001`).
 
+### Option C: Single-Domain Setup (Vercel Frontend + Render Backend Rewrites)
+Already configured in root `vercel.json` (`https://calicut-fc.vercel.app` → `https://calicut-fc.onrender.com`):
+1. Deploy `apps/api` + `/admin` on Render (Option A above) with `ADMIN_ORIGIN=https://calicut-fc.vercel.app` and `PUBLIC_ORIGIN=https://calicut-fc.vercel.app`.
+2. On the `calicut-fc` Vercel project (**Root Directory:** `.`), set `VITE_API_BASE=/api/v1/public`.
+3. `vercel.json` rewrites `/api/:path*`, `/admin`, and `/admin/:path*` to `https://calicut-fc.onrender.com`, so everything runs under `https://calicut-fc.vercel.app`.
+
 ---
 
 ## 5. First-Time Database & Media Seeding (Fresh Neon DB)
