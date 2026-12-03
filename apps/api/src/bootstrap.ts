@@ -46,7 +46,7 @@ export async function createApp() {
 
   const adminDist = resolveAdminDist();
   if (adminDist) {
-    app.useStaticAssets(adminDist, { prefix: '/admin', index: 'index.html' });
+    app.useStaticAssets(adminDist, { prefix: '/admin', index: false, redirect: false });
     app.use('/admin', (req: { method?: string }, res: { setHeader(name: string, value: string): void; sendFile(path: string): void }, next: () => void) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') return next();
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
