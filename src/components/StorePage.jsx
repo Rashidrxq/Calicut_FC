@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Heart, X, Minus, Plus, ChevronRight } from "lucide-react";
 import { ProductArt } from "./ClubStore";
 import products from "../../data/store-products.json";
+import { useLiveStore } from "../lib/public-api.js";
 import kitDetail from "../assets/home-kit.webp";
 import "./store-page.css";
 import {readStorePreview} from "./store-preview-model";
@@ -10,6 +11,7 @@ const categories = ["All", "Kits", "Lifestyle", "Accessories"];
 const storageKey = "cfc-store-preview-v1";
 
 export function StorePage() {
+  const liveProducts = useLiveStore(products);
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
@@ -38,15 +40,15 @@ export function StorePage() {
   }, [panel]);
 
   const count = bag.reduce((sum, line) => sum + line.qty, 0);
-  const visible = products.filter(p => (category === "All" || p.category === category)
+  const visible = liveProducts.filter(p => (category === "All" || p.category === category)
     && (!savedOnly || favorites.includes(p.id))
     && (p.name + " " + p.category + " " + p.description).toLowerCase().includes(query.trim().toLowerCase()));
   if (sort === "az") visible.sort((a,b) => a.name.localeCompare(b.name));
-  const selected = products.find(p => p.id === panel);
+  const selected = liveProducts.find(p => p.id === panel);
   function choose(value) { setCategory(value); setSavedOnly(false); }
   function open(value, event) {
     lastTrigger.current = event.currentTarget;
-    const product = products.find(p => p.id === value);
+    const product = liveProducts.find(p => p.id === value);
     setSize(product?.sizes.length === 1 ? product.sizes[0] : "");
     setPanel(value);
   }

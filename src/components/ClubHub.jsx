@@ -5,6 +5,7 @@ import { ManagementPage } from "./ManagementPage";
 import React from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
+import { useLiveClubSections, useLiveHonours } from "../lib/public-api.js";
 import { AboutClub } from "./AboutClub";
 import { crest, socials } from "./Layout";
 import champions from "../assets/champions.webp";
@@ -95,6 +96,7 @@ const chapters = {
   "club/careers": Careers,
 };
 export function ClubHub({ section }) {
+  const liveSections = useLiveClubSections(sections);
   if (section.path === "club/stadium") return <StadiumPage />;
   if (section.path === "club/scouts") return <ScoutsPage />;
   if (section.path === "club") return <AboutClub />;
@@ -120,7 +122,7 @@ export function ClubHub({ section }) {
       </header>
       <div className="wrap club-body">
         <aside className="chapter-index" aria-label="Club sections">
-          {sections.map((item) => (
+          {liveSections.map((item) => (
             <a
               key={item.path}
               href={"/" + item.path}

@@ -1,0 +1,1 @@
+import type {Module,RecordRow} from '../model';export interface AsyncContentService{list(module:Module):Promise<RecordRow[]>;save(module:Module,row:RecordRow):Promise<void>;archive(module:Module,id:string):Promise<void>}

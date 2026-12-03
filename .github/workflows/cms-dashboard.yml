@@ -1,0 +1,55 @@
+name: CMS dashboard
+on:
+  push:
+    branches: [engineering/phase-4-cms]
+    paths: ['apps/cms/**', 'data/**', '.github/workflows/cms-dashboard.yml']
+  pull_request:
+    paths: ['apps/cms/**', 'data/**', '.github/workflows/cms-dashboard.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/cms
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - name: Verify demo credentials absent from production
+        run: '! grep -R -F "CalicutDemo123!" dist'
+      - name: Build hosted mock preview and verify no demo credentials
+        run: |
+          npm run build -- --mode cms-preview
+          ! grep -R -F "CalicutDemo123!" dist
+          grep -RqF "Open demo dashboard" dist
+          npm run build
+          ! grep -R -F "Open demo dashboard" dist
+      - name: Prepare original dashboard with identical resolved dependencies
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/cms-baseline" 4fbe5011c5447ec0323d70c49d4242e9a1726dea
+          cp package.json package-lock.json "$RUNNER_TEMP/cms-baseline/apps/cms/"
+          npm ci --ignore-scripts --prefix "$RUNNER_TEMP/cms-baseline/apps/cms"
+      - name: Install browser test runner
+        run: |
+          npm ci --ignore-scripts --prefix ../..
+          ../../node_modules/.bin/playwright install --with-deps chromium
+      - name: Compare original and refactored CMS
+        run: node test/browser-regression.cjs
+      - name: Verify production and hosted preview in a browser
+        if: '!cancelled()'
+        run: node test/hosted-preview.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cms-regression-evidence
+          path: apps/cms/evidence/

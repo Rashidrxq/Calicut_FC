@@ -1,10 +1,11 @@
 import { SponsorLogo } from "./SponsorLogo";
-import { UserRound } from "lucide-react";
+import { ChevronDown, Shield, UserRound } from "lucide-react";
 import { KitThemeSwitch } from "./KitThemeSwitch";
 import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
+import { publicApiBase, useLiveClubSections, useLiveSponsors } from "../lib/public-api.js";
 export const pages = {
   home: "Home",
   club: "The club",
@@ -36,6 +37,7 @@ export function Brand() {
   );
 }
 export function Header({ page }) {
+  const liveSections = useLiveClubSections(sections);
   const [clubOpen, setClubOpen] = useState(false);
   const clubControl = useRef(null);
   const clubGroup = useRef(null);
@@ -76,7 +78,8 @@ export function Header({ page }) {
           <span>KOZHIKODE, KERALA</span>
           <div className="kit-utility-actions">
             <a href="https://www.superleaguekerala.com/">SUPER LEAGUE KERALA ↗</a>
-            <a className="my-tickets-link" href="/account" aria-label="My Account" aria-current={page==="account"?"page":undefined}><UserRound size={15} aria-hidden="true"/> My Account</a>
+            <a className="my-tickets-link" href="/account" aria-label="My Account" aria-current={page === "account" ? "page" : undefined}><UserRound size={15} aria-hidden="true" /> My Account</a>
+            <a className="my-tickets-link" href={publicApiBase().startsWith("http") ? publicApiBase().replace(/\/api\/v1\/public$/, "/admin") : "/admin"} aria-label="Admin login"><Shield size={15} aria-hidden="true" /> Admin</a>
             <KitThemeSwitch />
           </div>
         </div>
@@ -106,12 +109,13 @@ export function Header({ page }) {
                   aria-expanded={clubOpen}
                   aria-controls="club-subnavigation"
                   className={page.split("/")[0] === "club" ? "within-club" : ""}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
                   onClick={() => setClubOpen(!clubOpen)}
                 >
-                  The club <span aria-hidden="true">⌄</span>
+                  The club <ChevronDown size={14} aria-hidden="true" />
                 </button>
                 <ul id="club-subnavigation" hidden={!clubOpen}>
-                  {sections.map((item) => (
+                  {liveSections.map((item) => (
                     <li key={item.path}>
                       <a
                         href={"/" + item.path}
@@ -167,6 +171,10 @@ export const kitPartners = [
 
 export function Footer() {
   const sponsorSurface = useRef(null);
+  const liveSponsors = useLiveSponsors();
+  const partners = liveSponsors.length
+    ? liveSponsors.map((s) => ({ name: s.name, role: s.tier, logo: s.resolvedLogoUrl || s.logoUrl }))
+    : kitPartners.map(([name, role]) => ({ name, role, logo: null }));
   return (
     <footer className="club-footer">
       <section className="partner-wall" aria-label="Season three kit partners">
@@ -178,10 +186,10 @@ export function Footer() {
         </div>
         <div className="wrap partner-wall-content">
           <ul ref={sponsorSurface}>
-            {kitPartners.map(([name, role]) => (
-              <li key={name}>
-                <SponsorLogo name={name}/>
-                <small>{role}</small>
+            {partners.map((p) => (
+              <li key={p.name}>
+                {p.logo ? <img src={p.logo} alt={p.name} loading="lazy" style={{ maxHeight: 42, width: "auto", objectFit: "contain" }} /> : <SponsorLogo name={p.name} />}
+                <small>{p.role}</small>
               </li>
             ))}
           </ul>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import squad from "../../data/squad.json";
+import { useLivePlayers } from "../lib/public-api.js";
 import { Socials, socials } from "./Layout";
 import { DirectoryCard } from "./Players";
 import { FanHero } from "./FanHero";
@@ -31,13 +32,14 @@ function PositionSection({ label, players }) {
   );
 }
 export function Squad() {
+  const liveSquad = useLivePlayers(squad);
   const [filter, setFilter] = useState("All");
   const groups = Object.entries(positions)
     .filter(([key]) => key !== "All" && (filter === "All" || key === filter))
     .map(([key, label]) => ({
       key,
       label,
-      players: squad
+      players: liveSquad
         .filter((p) => p.position === key)
         .sort((a, b) => a.number - b.number),
     }));

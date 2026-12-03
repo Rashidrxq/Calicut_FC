@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
 import fixtures from "../../data/fixtures.json";
+import { useLiveClubSections, useLiveFixtures, useLiveHonours } from "../lib/public-api.js";
 import champions from "../assets/champions.webp";
 import shield from "../assets/shield.webp";
 import kit from "../assets/home-kit.webp";
@@ -11,8 +12,9 @@ import "./about-club.css";
 const archiveImages = { 2024: champions, 2026: shield };
 
 function HonoursArchive() {
-  const [year, setYear] = useState(honours.at(-1)?.year);
-  const entry = honours.find((item) => item.year === year);
+  const liveHonours = useLiveHonours(honours);
+  const [year, setYear] = useState(liveHonours.at(-1)?.year);
+  const entry = liveHonours.find((item) => item.year === year) ?? liveHonours.at(-1);
   if (!entry) return <section className="ac-archive"><div className="wrap"><h2>Honours archive</h2><p role="status">Honours records awaiting updates.</p></div></section>;
   return (
     <section className="ac-archive">
@@ -24,7 +26,7 @@ function HonoursArchive() {
             role="group"
             aria-label="Choose an honours season"
           >
-            {honours.map((h) => (
+            {liveHonours.map((h) => (
               <button
                 key={h.year}
                 aria-pressed={year === h.year}
@@ -68,6 +70,8 @@ function HonoursArchive() {
 }
 
 export function AboutClub() {
+  const liveSections = useLiveClubSections(sections);
+  const liveFixtures = useLiveFixtures(fixtures);
   return (
     <article className="about-feature">
       <header className="ac-cover">
@@ -163,7 +167,7 @@ export function AboutClub() {
               <i className="ac-chevron" aria-hidden="true" />
             </a>
             <div className="ac-chapter-list">
-              {sections.filter(s => !["club","club/stadium"].includes(s.path)).map(s =>
+              {liveSections.filter(s => !["club","club/stadium"].includes(s.path)).map(s =>
                 <a key={s.path} href={"/"+s.path}>
                   {s.label}<i className="ac-chevron" aria-hidden="true" />
                 </a>
@@ -173,7 +177,7 @@ export function AboutClub() {
           <details>
             <summary>Across Super League Kerala</summary>
             <p>
-              {fixtures.leagueClubs
+              {(liveFixtures.leagueClubs || [])
                 .filter((n) => n !== "Calicut FC")
                 .join(" · ")}
             </p>

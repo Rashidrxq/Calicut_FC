@@ -1,0 +1,1 @@
+import {createMock,type Module,type RecordRow} from '../model';import type {AsyncContentService} from './contracts';export function createAsyncMock(initial:Partial<Record<Module,RecordRow[]>>):AsyncContentService{const service=createMock(initial);return {async list(m){return service.list(m)},async save(m,r){service.save(m,r)},async archive(m,id){service.archive(m,id)}}}

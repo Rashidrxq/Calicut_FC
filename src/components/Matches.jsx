@@ -1,5 +1,6 @@
 import React from "react";
 import fixtures from "../../data/fixtures.json";
+import { useLiveFixtures } from "../lib/public-api.js";
 import { scoreboardCrest } from "../lib/teams.js";
 import { dateLabel } from "../lib/editorial-format.js";
 import "./scoreboard.css";
@@ -9,7 +10,8 @@ export const results = [...fixtures.results].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 export function NextFixture() {
-  return <NextFixtureCard upcoming={fixtures.upcoming} season={fixtures.season} />;
+  const live = useLiveFixtures(fixtures);
+  return <NextFixtureCard upcoming={live.upcoming} season={live.season} />;
 }
 function TeamMark({ name, side }) {
   const file = scoreboardCrest(name);
@@ -18,7 +20,9 @@ function TeamMark({ name, side }) {
 }
 
 export function MatchCentre({ compact = false }) {
-  const m = results[0];
+  const live = useLiveFixtures(fixtures);
+  const liveResults = [...live.results].sort((a, b) => b.date.localeCompare(a.date));
+  const m = liveResults[0];
   if (compact && !m) return <section className="last-board" aria-labelledby="last-score-heading"><header><h2 id="last-score-heading">Latest result</h2><span>Super League Kerala</span></header><div className="board-base"><p role="status">Match results awaiting updates.</p><a href="/fixtures">Match centre →</a></div></section>;
   if (compact)
     return (
@@ -32,5 +36,5 @@ export function MatchCentre({ compact = false }) {
         <div className="board-base"><div><time dateTime={m.date}>{dateLabel(m.date)}</time><span>{m.venue}</span></div><a href="/fixtures">Match centre <span aria-hidden="true">→</span></a></div>
       </section>
     );
-  return <FixturePoster season={fixtures.season} results={results} upcoming={fixtures.upcoming} />;
+  return <FixturePoster season={live.season} results={liveResults} upcoming={live.upcoming} />;
 }

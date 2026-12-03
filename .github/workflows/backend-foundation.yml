@@ -1,0 +1,56 @@
+name: Backend foundation
+on:
+  push:
+    branches: [engineering/phase-4-cms]
+  pull_request:
+    paths: ['apps/api/**', 'apps/cms/**', '.github/workflows/backend-foundation.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://cfc:cfc_test@127.0.0.1:5432/cfc?connect_timeout=3&pool_timeout=3
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cfc
+          POSTGRES_PASSWORD: cfc_test
+          POSTGRES_DB: cfc
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cfc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run db:seed
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:db
+      - run: npm audit --audit-level=high
+      - name: Install browser and CMS dependencies
+        working-directory: .
+        run: |
+          npm ci --ignore-scripts
+          npm ci --ignore-scripts --prefix apps/cms
+          npx playwright install --with-deps chromium
+      - name: Verify administrator login in real browser against PostgreSQL
+        working-directory: apps/cms
+        run: node test/admin-auth-browser.cjs

@@ -1,0 +1,11 @@
+Phase 1.1: entry point delegates to App; layouts own navigation; features own login and overview; reusable table/editor; asynchronous service contract and mock adapter. Preserve CSS and dataset adapter. Vite 7.3.8 addresses prior audit recommendation. Lockfile and browser verification pending. Domain-specific models and routing remain later phases.
+
+CI 46227741473 passed all checks, zero vulnerabilities. Exact generated lockfile committed; npm ci restored. Browser gate compares original commit 4fbe501 with candidate using identical resolved CMS dependencies, Chromium 1440x900 and 390x844, four screenshots per viewport and CRUD/signout journeys; strict PNG equality, no baseline regeneration. Root locked Playwright used without modifying root package files. Results pending.
+
+Phase 1.1 certified by CI 46227824259: all eight baseline/candidate PNG comparisons identical; interaction journeys and security audit passed. Phase 1.2 introduced reusable Button, Field, Status and Modal primitives and brand CSS tokens without intended visual changes; added modal keyboard checks without removing original assertions. No new dependencies. Further primitives and accessibility audit pending CI.
+
+Phase 1.2 initial CI 46227923725 passed eight identical screenshots and modal keyboard assertions. Feedback primitives now integrated into application loading/error/success, login error and empty table states. Browser assertions added for successful mutation notification and empty search. Final certification pending. No routing changes yet.
+
+CI 46228081041 passed all existing checks. Added isolated development-only browser fixture using injected asynchronous service to verify actual App loading, rejected list/save and invalid login. No routing until this gate passes.
+
+Phase 1.2 certified: CI 46228222591 passed feedback faults, eight identical PNGs, keyboard and CRUD checks, zero vulnerabilities. Phase 1.3 uses native History API, 19 typed canonical routes, unknown URLs replaced with overview; dev login retains requested path, reload requires login, production remains disabled. Isolated feedback fixture path preserved. Tests cover route mapping and browser history, all module links and login guards. CI pending.

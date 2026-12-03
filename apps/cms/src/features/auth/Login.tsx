@@ -1,0 +1,1 @@
+import {demoLogin} from '../../model';import {LiquidGlassSignIn} from '../../components/ui/liquid-glass-sign-in';export function Login({onLogin}:{onLogin:()=>void}){return <LiquidGlassSignIn authenticate={(email,password)=>demoLogin(import.meta.env.DEV,email,password)} onLogin={onLogin}/>;}

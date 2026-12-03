@@ -1,0 +1,1 @@
+import {fixtureService} from '../fixtures/data';import {squadService} from '../squad/data';import {createMatchService} from './model';export const matchService=createMatchService(()=>fixtureService.list(),()=>squadService.list());

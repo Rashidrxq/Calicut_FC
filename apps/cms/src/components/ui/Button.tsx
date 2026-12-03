@@ -1,0 +1,1 @@
+import type {ComponentProps} from 'react';export function Button({variant='default',className='',...props}:ComponentProps<'button'>&{variant?:'default'|'primary'}){return <button {...props} className={[variant==='primary'?'primary':'',className].filter(Boolean).join(' ')}/>}

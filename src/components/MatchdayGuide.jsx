@@ -1,5 +1,6 @@
 import React from "react";
 import { ChevronDown, MapPin } from "lucide-react";
+import { useLiveSettings } from "../lib/public-api.js";
 import "./matchday-guide.css";
 
 const entrances = [
@@ -24,8 +25,8 @@ const entrances = [
   },
 ];
 
-function StandGuide({ stand }) {
-  const mapUrl = "/matchday/" + stand.map;
+function StandGuide({ stand, overrideUrl }) {
+  const mapUrl = overrideUrl || ("/matchday/" + stand.map);
   return (
     <details className="ems-stand">
       <summary>
@@ -44,13 +45,16 @@ function StandGuide({ stand }) {
 }
 
 export function MatchdayGuide() {
+  const settings = useLiveSettings();
+  const standImages = settings?.supporters?.standImages || {};
+  const crestUrl = settings?.["club-info"]?.crestUrl || "/crest.webp";
   return (
     <section className="ems-guide" id="matchday-guide" aria-labelledby="ems-title">
       <div className="wrap ems-layout">
         <header className="ems-cover">
-          <img className="ems-photo" src="/matchday/beacons.webp" width="900" height="546" loading="lazy" alt="Calicut supporters in teal and navy outside EMS Stadium" />
+          <img className="ems-photo" src={standImages.beacons || "/matchday/beacons.webp"} width="900" height="546" loading="lazy" alt="Calicut supporters in teal and navy outside EMS Stadium" />
           <div className="ems-cover-copy">
-            <img src="/crest.webp" width="45" height="54" alt="" />
+            <img src={crestUrl} width="45" height="54" alt="" />
             <p><MapPin size={15} aria-hidden="true" /> Kozhikode</p>
             <h2 id="ems-title">Matchday <br />at EMS<span>.</span></h2>
           </div>
@@ -59,7 +63,13 @@ export function MatchdayGuide() {
           <p className="ems-caption">Calicut FC v Thrissur Magic FC · <time dateTime="2026-11-22">22 Nov 2026</time></p>
           <h3>Find your gate</h3>
           <p>Check the stand and gate on your ticket, take the road listed for your stand and arrive early to settle in before kickoff.</p>
-          {entrances.map(stand => <StandGuide key={stand.name} stand={stand} />)}
+          {entrances.map(stand => (
+            <StandGuide
+              key={stand.name}
+              stand={stand}
+              overrideUrl={stand.map === "aster-gallery.webp" ? standImages.asterGallery : standImages.futurepoint}
+            />
+          ))}
           <p className="ems-note">These maps cover the Thrissur match. For another fixture, follow the entry details on your ticket.</p>
         </div>
       </div>

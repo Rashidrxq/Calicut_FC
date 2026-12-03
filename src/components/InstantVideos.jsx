@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X, ArrowUpRight } from "lucide-react";
 import videos from "../../data/instant-videos.json";
+import { useLiveMoments } from "../lib/public-api.js";
 import "./instant-videos.css";
 
 const watchUrl = (id) => "https://www.youtube.com/watch?v=" + id;
@@ -8,6 +9,7 @@ const watchUrl = (id) => "https://www.youtube.com/watch?v=" + id;
 const categories = ["Goals", "Assists", "Dribbles", "Celebrations", "Match highlights", "Saves"];
 
 export function InstantVideos({ items = videos }) {
+  const liveItems = useLiveMoments(items);
   const rail = useRef(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
@@ -83,7 +85,7 @@ export function InstantVideos({ items = videos }) {
             event.preventDefault();
             move(event.key === "ArrowLeft" ? -1 : 1);
           }}>
-        {items.length === 0 && categories.map((category, index) => (
+        {liveItems.length === 0 && categories.map((category, index) => (
           <li className="instant-video-card instant-video-placeholder" key={category}>
             <div className="instant-video-poster">
               <span className="instant-video-category">{category}</span>
@@ -98,7 +100,7 @@ export function InstantVideos({ items = videos }) {
             </div>
           </li>
         ))}
-        {items.map((video) => (
+        {liveItems.map((video) => (
           <li className="instant-video-card" key={video.id}>
             <a href={watchUrl(video.id)} onClick={(event) => play(event, video)}
                aria-label={"Watch " + video.title}>

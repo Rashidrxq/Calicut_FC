@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cfc
+      POSTGRES_PASSWORD: cfc_local_only
+      POSTGRES_DB: cfc
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "cfc", "-d", "cfc"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - cfc_dev_db:/var/lib/postgresql/data
+volumes:
+  cfc_dev_db:

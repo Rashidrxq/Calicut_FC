@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Award,ArrowRight,ArrowUpRight,Check,CalendarDays,LockKeyhole,ShieldCheck,UserRound} from "lucide-react";
 import squad from "../../data/squad.json";
+import { resolvePublicMediaSrc, useLivePlayers } from "../lib/public-api.js";
 import {availableNominees,monthKey,nextMonthStart,readVote,castVote,votePrefix,InvalidSavedVoteError} from "./monthly-vote-model";
 import "./monthly-vote.css";
 
@@ -11,9 +12,11 @@ const endLabel=month=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long
 
 function NomineePortrait({player}){
  const [failed,setFailed]=useState(false);
- return <div className="potm-portrait"><span aria-hidden="true">{String(player.number).padStart(2,"0")}</span>{player.photo&&!failed?<img src={"/"+player.photo.replace(/^\//,"")} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<UserRound className="potm-fallback" size={64} aria-hidden="true"/>}</div>;
+ return <div className="potm-portrait"><span aria-hidden="true">{String(player.number).padStart(2,"0")}</span>{player.photo&&!failed?<img src={resolvePublicMediaSrc(player.photo)} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<UserRound className="potm-fallback" size={64} aria-hidden="true"/>}</div>;
 }
 export function MonthlyVote({homepage=false}){
+ const liveSquad = useLivePlayers(squad);
+ const liveNominees = availableNominees(liveSquad);
  const Heading=homepage?"h2":"h3";
  const [month,setMonth]=useState(""),[vote,setVote]=useState(null),[selected,setSelected]=useState(""),[ready,setReady]=useState(false),[error,setError]=useState("");
  const busy=useRef(false),current=useRef("");
@@ -69,7 +72,7 @@ export function MonthlyVote({homepage=false}){
   return()=>{window.clearInterval(timer);window.removeEventListener("storage",onStorage);window.removeEventListener("focus",sync);};
  },[]);
  function confirm(e){
-  e.preventDefault();if(!nominees.length||!ready||vote||!selected||busy.current)return;
+  e.preventDefault();if(!liveNominees.length||!ready||vote||!selected||busy.current)return;
   busy.current=true;
   try{
    const result=castVote(window.localStorage,month,selected);
@@ -79,14 +82,14 @@ export function MonthlyVote({homepage=false}){
   }catch{setError("Local storage is unavailable. Your vote has not been saved.");}
   finally{busy.current=false;}
  }
- const winner=nominees.find(p=>p.slug===vote);
+ const winner=liveNominees.find(p=>p.slug===vote);
  return <section ref={glowRef} className={"potm"+(homepage?" potm-compact":"")} aria-labelledby="potm-title">
   <div className="potm-heading-group"><div className="potm-mast"><div className="potm-mast-copy"><span>THE BEACONS / FAN AWARDS</span><Heading id="potm-title">Player of{homepage?" ":<br/>}the <em>month.</em></Heading><p>{homepage?"Four nominees. One vote. Your choice.":"Your voice. Your choice. Celebrate the player who stood out."}</p></div>{!homepage&&<div className="potm-medallion" aria-hidden="true"><Award size={68} strokeWidth={1.25}/><span>FAN'S<br/>CHOICE</span></div>}</div>
-  <div className="potm-period"><div><CalendarDays size={19} aria-hidden="true"/><div><strong>{month?monthLabel(month):"Monthly voting"}</strong><small>{month?"Closes "+endLabel(month)+", 23:59 IST":"Loading voting period…"}</small></div></div><span className="potm-period-state">{winner?<Check size={16}/>:<LockKeyhole size={16}/>} {!nominees.length?"Shortlist unavailable":winner?"Vote recorded":ready?"Demo voting open":"Checking availability"}</span></div></div>
+  <div className="potm-period"><div><CalendarDays size={19} aria-hidden="true"/><div><strong>{month?monthLabel(month):"Monthly voting"}</strong><small>{month?"Closes "+endLabel(month)+", 23:59 IST":"Loading voting period…"}</small></div></div><span className="potm-period-state">{winner?<Check size={16}/>:<LockKeyhole size={16}/>} {!liveNominees.length?"Shortlist unavailable":winner?"Vote recorded":ready?"Demo voting open":"Checking availability"}</span></div></div>
   {!homepage&&<p className="potm-notice">Demo shortlist — four illustrative nominees from the existing squad, not an official award shortlist. One vote per calendar month on this browser. No real poll or public results.</p>}
-  {!nominees.length?<p role="status">Voting preview awaiting nominee updates.</p>:<form onSubmit={confirm}>
+  {!liveNominees.length?<p role="status">Voting preview awaiting nominee updates.</p>:<form onSubmit={confirm}>
    <fieldset className="potm-fieldset" disabled={!ready||!!vote}><legend>Choose your player</legend><div className="potm-grid">
-    {nominees.map((p,index)=><label key={p.slug} className={"potm-card potm-card-"+index} data-selected={selected===p.slug||vote===p.slug?"":undefined}>
+    {liveNominees.map((p,index)=><label key={p.slug} className={"potm-card potm-card-"+index} data-selected={selected===p.slug||vote===p.slug?"":undefined}>
       <input className="potm-radio" type="radio" name="potm-nominee" value={p.slug} checked={(vote||selected)===p.slug} onChange={()=>{setSelected(p.slug);setError("");}} aria-label={"Vote for "+p.name}/>
       <NomineePortrait player={p}/>{homepage&&<span className="potm-ballot-index" aria-hidden="true">0{index+1} / 04</span>}
       <span className="potm-choice-mark" aria-hidden="true">{(selected===p.slug||vote===p.slug)&&<Check size={18}/>}</span>

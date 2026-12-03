@@ -2,3 +2,7 @@ node_modules/
 dist/
 test-results/
 .prerender/
+
+.env
+.env.*
+!.env.example

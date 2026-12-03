@@ -1,0 +1,34 @@
+# Temporary private CMS staging API. Existing database is adopted, not duplicated.
+services:
+  - type: web
+    name: calicut-fc-staging-api
+    runtime: node
+    plan: free
+    region: oregon
+    branch: engineering/phase-4-cms
+    autoDeployTrigger: "off"
+    rootDir: apps/api
+    buildCommand: npm ci --include=dev --ignore-scripts && npm run build
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_ORIGIN
+        value: https://calicut-fc-cms-rashidxxmhd.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: calicut-fc-staging-db
+          property: connectionString
+databases:
+  - name: calicut-fc-staging-db
+    databaseName: calicut_fc_staging_db
+    user: calicut_fc_staging_db_user
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+    ipAllowList: []
