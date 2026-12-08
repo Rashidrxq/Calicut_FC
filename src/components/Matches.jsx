@@ -1,12 +1,12 @@
 import React from "react";
-import fixtures from "../../data/fixtures.json";
+import { fixtures } from "../lib/public-editorial.js";
 import { useLiveFixtures } from "../lib/public-api.js";
 import { scoreboardCrest } from "../lib/teams.js";
 import { dateLabel } from "../lib/editorial-format.js";
 import "./scoreboard.css";
 import { FixturePoster } from "./FixturePoster";
 import { NextFixtureCard } from "./NextFixtureCard";
-export const results = [...fixtures.results].sort((a, b) =>
+export const results = fixtures.results.filter(match => !match.stage).sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 export function NextFixture() {
@@ -27,7 +27,7 @@ export function MatchCentre({ compact = false }) {
   if (compact)
     return (
       <section className="last-board" aria-labelledby="last-score-heading">
-        <header><h2 id="last-score-heading">Latest result</h2><span>Super League Kerala</span></header>
+        <header><h2 id="last-score-heading">Latest result</h2><span>{m.stage || "Super League Kerala"}</span></header>
         <div className="board-pitch">
           <TeamMark name={m.home} side="Home"/>
           <div className="board-tally"><small>Full time</small><b>{m.score[0]}<i>–</i>{m.score[1]}</b></div>

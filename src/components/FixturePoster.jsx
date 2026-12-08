@@ -25,7 +25,8 @@ function ResultCard({ match }) {
     <div className="fp-ribbon"><span>{home ? "Home" : "Away"}</span><time dateTime={match.date}>{dayLabel.format(new Date(match.date))}</time></div>
     <div className="fp-face"><Badge name={opponent} /><h4>{opponent}</h4>
       <span className="fp-score-label">Calicut FC first</span><p className="fp-score"><span className="sr-only">Calicut FC </span>{scored} <i>–</i> {conceded}<span className="sr-only"> {opponent}</span></p>
-      <small>Full time · {outcome}</small>
+      <small>Full time · {outcome}{match.stage && " · " + match.stage}</small>
+      {match.aggregate && <small>{match.aggregate}</small>}
     </div>
     <Venue>{match.venue}</Venue>
   </article>;
