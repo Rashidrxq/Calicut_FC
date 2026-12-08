@@ -20,6 +20,8 @@ test("a real CMS final replaces the provisional fixture and is removed when comp
  const final={opponent:forca,stage:"Final",matchStatus:"SCHEDULED",kickoffAt:"2026-12-12T14:00:00Z"};
  assert.deepEqual(reconcileFixtures([final],fixtures).upcoming.map(match=>match.kickoff),[final.kickoffAt]);
  assert.deepEqual(reconcileFixtures([{...final,matchStatus:"COMPLETED",clubScore:2,opponentScore:1}],fixtures).upcoming,[]);
+ assert.deepEqual(reconcileFixtures([{...final,kickoffAt:null,matchStatus:"COMPLETED"}],fixtures).upcoming,[]);
+ assert.deepEqual(reconcileFixtures([{...final,kickoffAt:null,matchStatus:"POSTPONED"}],fixtures).upcoming,[]);
 });
 test("the matching stale story is replaced while unrelated CMS news is preserved",()=>{
  const other={slug:"other"};

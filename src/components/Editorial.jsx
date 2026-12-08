@@ -1,4 +1,5 @@
 import { JerseyCampaign } from "./JerseyCampaign";
+import { MatchdayAnnouncement } from "./MatchdayAnnouncement";
 import { MatchdayGuide } from "./MatchdayGuide";
 import React, { useEffect, useRef, useState } from "react";
 import { news } from "../lib/public-editorial.js";
@@ -91,6 +92,7 @@ export function Home() {
   return (
     <>
       <HomeHero />
+      <MatchdayAnnouncement />
       <MatchCentre compact />
       <MatchdayGuide />
       <MatchTickets />
