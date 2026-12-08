@@ -2,14 +2,15 @@ import React, { useEffect, useRef } from "react";
 
 
 import { Header, Footer } from "./components/Layout";
-import { Home, NewsPage, NewsArticle } from "./components/Editorial";
+import { Home, NewsPage } from "./components/Editorial";
+import { NewsArticle } from "./components/NewsArticle";
+import { newsSlug } from "./lib/news-reader.js";
 import { ClubShortcuts } from "./components/ClubShortcuts";
 import { Squad, Fans } from "./components/Community";
 import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";
 import { PlayerProfile, playerForRoute } from "./components/Players";
 import sections from "../data/club-sections.json";
-import { news } from "./lib/public-editorial.js";
 import squad from "../data/squad.json";
 import { useLiveClubSections, useLivePlayers, useLiveSettings } from "./lib/public-api.js";
 import { ClubHub } from "./components/ClubHub";
@@ -24,7 +25,7 @@ export function App({ page = "home" }) {
   const liveSquad = useLivePlayers(squad);
   const settings = useLiveSettings();
   const section = liveSections.find((item) => item.path === page);
-  const article = news.find(item => item.slug && item.body?.length && page === "news/" + item.slug);
+  const articleSlug = newsSlug(page);
   const player = liveSquad.find((p) => page === "squad/" + p.slug) || playerForRoute(page);
   useEffect(() => {
     const seoTitle = settings?.seo?.title;
@@ -64,7 +65,7 @@ export function App({ page = "home" }) {
       >
         Skip to content
       </a>
-      <Header page={article ? "news" : player || page === "squad/matchday" ? "squad" : page === "fans/register" ? "fans" : page} />
+      <Header page={articleSlug ? "news" : player || page === "squad/matchday" ? "squad" : page === "fans/register" ? "fans" : page} />
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
@@ -88,8 +89,8 @@ export function App({ page = "home" }) {
           <Squad />
         ) : page === "fans" ? (
           <Fans />
-        ) : article ? (
-          <NewsArticle article={article} />
+        ) : articleSlug ? (
+          <NewsArticle slug={articleSlug} />
         ) : page === "news" ? (
           <NewsPage />
         ) : page === "fixtures" ? (

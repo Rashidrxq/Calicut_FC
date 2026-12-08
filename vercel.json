@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/news/:slug([a-z0-9-]+)", "destination": "/_news-reader" },
     { "source": "/api/:path*", "destination": "https://calicut-fc.onrender.com/api/:path*" },
     { "source": "/admin", "destination": "https://calicut-fc.onrender.com/admin" },
     { "source": "/admin/:path*", "destination": "https://calicut-fc.onrender.com/admin/:path*" }
