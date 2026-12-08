@@ -32,6 +32,7 @@ export function reconcileFixtures(rows, fallback) {
         stage: row.stage,
         opponent: row.opponent,
         kickoff: row.kickoffAt || null,
+        matchStatus: row.matchStatus,
         venue: row.venue || null,
         opponentCrestUrl: row.opponentCrestUrl || null,
       });
@@ -43,7 +44,9 @@ export function reconcileFixtures(rows, fallback) {
     const hasMatch = upcoming.some(game => game.opponent === local.opponent && sameStage(game.stage, local.stage));
     const finished = completed.some(game => game.stage && sameStage(game.stage, local.stage) &&
       (game.home === local.opponent || game.away === local.opponent));
-    if (!hasMatch && !finished) reconciled.push(local);
+    const ended = rows.some(row => row.opponent === local.opponent && sameStage(row.stage, local.stage) &&
+      ["COMPLETED", "POSTPONED", "CANCELLED"].includes(row.matchStatus));
+    if (!hasMatch && !finished && !ended) reconciled.push(local);
   }
   return { ...fallback, results: completed.sort((a, b) => b.date.localeCompare(a.date)), upcoming: reconciled };
 }
