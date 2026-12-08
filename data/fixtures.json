@@ -78,29 +78,12 @@
       "away": "Calicut FC",
       "score": [3, 2],
       "venue": "Jawaharlal Nehru Stadium, Kochi"
-    },
-    {
-      "date": "2026-12-02",
-      "home": "Thiruvananthapuram Kombans FC",
-      "away": "Calicut FC",
-      "score": [2, 2],
-      "venue": "Chandrasekharan Nair Stadium, Thiruvananthapuram",
-      "stage": "SLK semi-final · First leg"
-    },
-    {
-      "date": "2026-12-06",
-      "home": "Calicut FC",
-      "away": "Thiruvananthapuram Kombans FC",
-      "score": [4, 3],
-      "venue": "EMS Corporation Stadium, Kozhikode",
-      "stage": "SLK semi-final · Second leg",
-      "aggregate": "Calicut FC win 6–5 on aggregate"
     }
   ],
   "upcoming": [
     {
-      "stage": "SLK final",
-      "opponent": "Forca Kochi FC",
+      "stage": "SLK semi-final",
+      "opponent": "Thiruvananthapuram Kombans FC",
       "kickoff": null,
       "venue": null
     }

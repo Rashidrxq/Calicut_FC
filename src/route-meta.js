@@ -1,4 +1,4 @@
-import news from "../data/news.json";
+import { news } from "./lib/public-editorial.js";
 import squad from "../data/squad.json";
 export const metadata = {
   "home": [

@@ -3,10 +3,8 @@ const now=Date.parse("2026-11-28T12:00:00Z");
 test("next fixture prefers nearest future confirmed kickoff",()=>{const unknown={kickoff:null},past={kickoff:"2026-11-27T12:00:00Z"},late={kickoff:"2026-12-05T12:00:00Z"},soon={kickoff:"2026-11-29T12:00:00Z"};assert.equal(nextFixture([unknown,past,late,soon],now),soon);assert.equal(nextFixture([past,unknown],now),unknown);assert.equal(nextFixture([past],now),null);});
 test("countdown only for valid future kickoffs",()=>{assert.deepEqual(kickoffCountdown("2026-11-29T13:15:00Z",now),{days:1,hours:1,minutes:15});assert.equal(kickoffCountdown(null,now),null);assert.equal(kickoffCountdown("invalid",now),null);assert.equal(kickoffCountdown("2026-11-27T12:00:00Z",now),null);});
 
-import {readFileSync} from "node:fs";
 import {reconcileFixtures,reconcileNews} from "../src/lib/editorial-live.js";
-const load = file => JSON.parse(readFileSync(new URL("../data/"+file+".json",import.meta.url),"utf8"));
-const fixtures = load("fixtures");
+import {fixtures,news} from "../src/lib/public-editorial.js";
 const kombans = "Thiruvananthapuram Kombans FC";
 const forca = "Forca Kochi FC";
 const stale = {slug:"upcoming-slk-semi-final-thiruvananthapuram-kombans-fc",opponent:kombans,stage:"SLK semi-final",matchStatus:"SCHEDULED"};
@@ -25,7 +23,7 @@ test("a real CMS final replaces the provisional fixture and is removed when comp
 });
 test("the matching stale story is replaced while unrelated CMS news is preserved",()=>{
  const other={slug:"other"};
- const articles=reconcileNews([{slug:"semi-final",title:"Old" },other],load("news"));
+ const articles=reconcileNews([{slug:"semi-final",title:"Old" },other],news);
  assert.equal(articles.length,2);
  assert.equal(articles[0].url,"/news/semi-final");
  assert.match(articles[0].title,/4–3/);

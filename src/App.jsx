@@ -9,7 +9,7 @@ import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";
 import { PlayerProfile, playerForRoute } from "./components/Players";
 import sections from "../data/club-sections.json";
-import news from "../data/news.json";
+import { news } from "./lib/public-editorial.js";
 import squad from "../data/squad.json";
 import { useLiveClubSections, useLivePlayers, useLiveSettings } from "./lib/public-api.js";
 import { ClubHub } from "./components/ClubHub";

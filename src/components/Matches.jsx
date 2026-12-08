@@ -1,5 +1,5 @@
 import React from "react";
-import fixtures from "../../data/fixtures.json";
+import { fixtures } from "../lib/public-editorial.js";
 import { useLiveFixtures } from "../lib/public-api.js";
 import { scoreboardCrest } from "../lib/teams.js";
 import { dateLabel } from "../lib/editorial-format.js";

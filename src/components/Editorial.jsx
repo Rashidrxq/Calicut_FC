@@ -1,7 +1,7 @@
 import { JerseyCampaign } from "./JerseyCampaign";
 import { MatchdayGuide } from "./MatchdayGuide";
 import React, { useEffect, useRef, useState } from "react";
-import news from "../../data/news.json";
+import { news } from "../lib/public-editorial.js";
 import { resolvePublicMediaSrc, useLiveNews } from "../lib/public-api.js";
 import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
