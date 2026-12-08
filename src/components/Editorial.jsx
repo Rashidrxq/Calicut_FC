@@ -36,6 +36,17 @@ export function NewsGrid() {
     </div>
   );
 }
+export function NewsArticle({ article }) {
+  return <article className="wrap block">
+    <a href="/news">← All news</a>
+    <header className="sectionhead">
+      <div><span className="kicker">{article.category} / <time dateTime={article.date}>{dateLabel(article.date)}</time></span><h1>{article.title}</h1></div>
+    </header>
+    {article.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+    <p><a href={article.sourceUrl}>Source: Khel Now ↗</a></p>
+    <p><a href="/fixtures">Fixtures & results →</a></p>
+  </article>;
+}
 export function NewsPage() {
   return <>
     <NewsHero articles={news} images={images} />

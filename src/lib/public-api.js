@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { reconcileFixtures, reconcileNews } from "./editorial-live.js";
 
 const DEFAULT_API = "http://127.0.0.1:3001/api/v1/public";
 const cache = new Map();
@@ -67,7 +68,7 @@ export function useLiveNews(fallback) {
     fetchPublic("/news").then((rows) => {
       if (!active || !Array.isArray(rows) || rows.length === 0) return;
       setItems(
-        rows.map((r) => ({
+        reconcileNews(rows.map((r) => ({
           id: r.id,
           slug: r.slug,
           category: r.category,
@@ -78,7 +79,7 @@ export function useLiveNews(fallback) {
           source: "Calicut FC",
           url: `#/news/${r.slug}`,
           imageUrl: r.coverImageUrl || r.coverImage || null,
-        })),
+        })), fallback),
       );
     });
     return () => {
@@ -94,35 +95,7 @@ export function useLiveFixtures(fallback) {
     let active = true;
     fetchPublic("/fixtures").then((rows) => {
       if (!active || !Array.isArray(rows) || rows.length === 0) return;
-      const results = [];
-      const upcoming = [];
-      for (const r of rows) {
-        if (r.matchStatus === "COMPLETED" && r.clubScore != null && r.opponentScore != null) {
-          results.push({
-            date: r.kickoffAt ? String(r.kickoffAt).slice(0, 10) : "",
-            home: r.isHome ? "Calicut FC" : r.opponent,
-            away: r.isHome ? r.opponent : "Calicut FC",
-            score: r.isHome ? [r.clubScore, r.opponentScore] : [r.opponentScore, r.clubScore],
-            venue: r.venue,
-            opponentCrestUrl: r.opponentCrestUrl || null,
-          });
-        } else if (r.matchStatus === "SCHEDULED" || r.matchStatus === "LIVE") {
-          upcoming.push({
-            stage: r.stage,
-            opponent: r.opponent,
-            kickoff: r.kickoffAt || null,
-            venue: r.venue || null,
-            opponentCrestUrl: r.opponentCrestUrl || null,
-          });
-        }
-      }
-      results.sort((a, b) => b.date.localeCompare(a.date));
-      setData({
-        season: fallback.season || "2026–27",
-        leagueClubs: fallback.leagueClubs || [],
-        results: results.length ? results : fallback.results,
-        upcoming: upcoming.length ? upcoming : fallback.upcoming,
-      });
+      setData(reconcileFixtures(rows, fallback));
     });
     return () => {
       active = false;

@@ -7,7 +7,7 @@ import {availableLineup} from "./matchday-lineup-model";
 import "./matchday-lineup.css";
 const lineup=availableLineup(squad);
 const {starters,bench}=lineup||{starters:[],bench:[]};
-const previewFixture=fixtures.upcoming.find(game=>game.opponent==="Thiruvananthapuram Kombans FC");
+const previewFixture=fixtures.upcoming[0];
 const href=p=>"/squad/"+p.slug;
 function Portrait({player}){
  const [failed,setFailed]=useState(false);
