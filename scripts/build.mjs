@@ -28,6 +28,12 @@ for (const [page, [title, description]] of Object.entries(metadata)) {
   await writeFile(file, html);
 }
 await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).filter(p=>p!=="account"&&!p.startsWith("account/")).map(p=>'  <url><loc>'+base+(p==="home"?"/":"/"+p)+'</loc></url>').join("\n")+'\n</urlset>\n');
+// Filesystem routes win on Vercel. This shell handles new CMS slugs before the next build.
+await writeFile("dist/_news-reader.html", template
+  .replace(/<title>[^<]*<\/title>/, "<title>Club dispatch | Calicut FC</title>")
+  .replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex,follow$2")
+  .replace(/<link rel="canonical"[^>]*>/, "")
+  .replace('<div id="root"></div>', '<div id="root"><main><h1>Loading story</h1><a href="/news">Back to news</a></main></div>'));
 await writeFile("dist/404.html", template.replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2").replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
 await rm(".prerender", {recursive:true,force:true});
 console.log("Prerendered "+Object.keys(metadata).length+" pages");

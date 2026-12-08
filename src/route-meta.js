@@ -78,5 +78,5 @@ export const metadata = {
     "Explore careers on the independent Calicut FC supporter website."
   ]
 };
-for (const article of news.filter(item => item.slug && item.body?.length)) metadata["news/"+article.slug] = [article.title+" | Calicut FC", article.summary];
+for (const article of news.filter(item => item.slug)) metadata["news/"+article.slug] = [article.title+" | Calicut FC", article.summary];
 for (const p of squad) metadata["squad/"+p.slug] = [p.name+" | Calicut FC player profile", "Explore "+p.name+"’s Calicut FC player profile, shirt number "+p.number+" and available season statistics."];

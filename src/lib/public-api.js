@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { reconcileFixtures, reconcileNews } from "./editorial-live.js";
+import { reconcileFixtures } from "./editorial-live.js";
+import { liveNewsArticles } from "./news-reader.js";
 
 const DEFAULT_API = "http://127.0.0.1:3001/api/v1/public";
 const cache = new Map();
@@ -61,32 +62,23 @@ export function useLivePlayers(fallback) {
   return items;
 }
 
-export function useLiveNews(fallback) {
-  const [items, setItems] = useState(fallback);
+export function usePublicNews(fallback) {
+  const [news, setNews] = useState({ items: fallback, status: "loading" });
   useEffect(() => {
     let active = true;
     fetchPublic("/news").then((rows) => {
-      if (!active || !Array.isArray(rows) || rows.length === 0) return;
-      setItems(
-        reconcileNews(rows.map((r) => ({
-          id: r.id,
-          slug: r.slug,
-          category: r.category,
-          date: r.publishedAt ? String(r.publishedAt).slice(0, 10) : "",
-          title: r.title,
-          summary: r.summary,
-          body: r.body,
-          source: "Calicut FC",
-          url: `#/news/${r.slug}`,
-          imageUrl: r.coverImageUrl || r.coverImage || null,
-        })), fallback),
-      );
+      if (!active) return;
+      setNews(Array.isArray(rows)
+        ? { items: liveNewsArticles(rows, fallback), status: "ready" }
+        : { items: fallback, status: "offline" });
     });
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, [fallback]);
-  return items;
+  return news;
+}
+
+export function useLiveNews(fallback) {
+  return usePublicNews(fallback).items;
 }
 
 export function useLiveFixtures(fallback) {

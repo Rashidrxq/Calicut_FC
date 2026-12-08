@@ -50,9 +50,3 @@ export function reconcileFixtures(rows, fallback) {
   }
   return { ...fallback, results: completed.sort((a, b) => b.date.localeCompare(a.date)), upcoming: reconciled };
 }
-
-export function reconcileNews(live, fallback) {
-  const corrected = fallback.filter(article => article.slug && article.body?.length);
-  const slugs = new Set(corrected.map(article => article.slug));
-  return [...corrected, ...live.filter(article => !slugs.has(article.slug))];
-}

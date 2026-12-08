@@ -1,0 +1,77 @@
+.cfc-reading { --news-paper: #edf4f2; --news-ink: #142d38; overflow-wrap: anywhere; }
+.cfc-reading-frame { max-width: 1020px; }
+.cfc-reading-header {
+  background: linear-gradient(126deg, #061725 26%, #093343 82%, #0a3f42);
+  border-bottom: 1px solid #3b767d;
+  padding-block: clamp(1.25rem, 4vw, 2.8rem) clamp(2rem, 6vw, 4rem);
+}
+.cfc-reading-nav, .cfc-reading-more-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+}
+.cfc-reading-nav {
+  border-bottom: 1px solid #5e85928a; padding-bottom: .95rem;
+  color: #d8e9ea;
+}
+.cfc-reading-nav > span, .cfc-reading-meta, .cfc-reading-edition,
+.cfc-reading-source span, .cfc-reading-more li span {
+  font: 700 .73rem/1.3 var(--body, system-ui); letter-spacing: .12em; text-transform: uppercase;
+}
+.cfc-reading-nav a, .cfc-reading-source a, .cfc-reading-more-heading a, .cfc-reading-empty a {
+  display: inline-flex; align-items: center; gap: .45rem; font-weight: 700;
+}
+.cfc-reading-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem;
+  margin-top: clamp(1.25rem, 5vw, 3rem); color: #c0e0e3;
+}
+.cfc-reading-meta > span {
+  border-inline-start: 3px solid var(--aqua); padding-inline-start: .65rem; color: #b2f4e5;
+}
+.cfc-reading h1 {
+  color: #f4fcfb; max-width: 19ch; margin: .42rem 0 0; text-wrap: balance;
+  font: 800 clamp(2.7rem, 7vw, 5.9rem)/.96 var(--display, system-ui);
+  letter-spacing: -.02em;
+}
+.cfc-reading p.cfc-reading-lead {
+  color: #d2e9ea; max-width: 59ch; margin: 1rem 0 0;
+  font: 400 clamp(1.03rem, 2.2vw, 1.35rem)/1.45 var(--body, system-ui);
+}
+.cfc-reading-paper { background: var(--news-paper); color: var(--news-ink); padding: clamp(1.3rem, 4vw, 2.75rem) 0; }
+.cfc-reading-photo {
+  aspect-ratio: 2.15; margin: 0 0 clamp(1.75rem, 5vw, 3.6rem); border-radius: 9px; overflow: hidden;
+  background: #193746;
+}
+.cfc-reading-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+.cfc-reading-column { max-width: 64ch; margin-inline: auto; }
+.cfc-reading-edition { display: block; color: #265d61; border-bottom: 1px solid #a1bfbd; padding-bottom: .65rem; }
+.cfc-reading-column p, .cfc-reading-column li {
+  color: var(--news-ink); font: 400 clamp(1.05rem, 2vw, 1.22rem)/1.72 var(--body, system-ui);
+  white-space: pre-line; margin-block: 1.1em;
+}
+.cfc-reading-column ul { list-style: disc; padding-inline-start: 1.4rem; }
+.cfc-reading-column li { margin-block: .35em; }
+.cfc-reading-column h2 { font: 800 2.15rem/1.04 var(--display, system-ui); margin-top: .8em; color: #123643; }
+.cfc-reading-source {
+  margin-top: 1.75rem; background: #e1efed; border: 1px solid #b3d0cc; border-inline-start: 3px solid #066d68;
+  border-radius: 5px; padding: .9rem 1rem; display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; justify-content: space-between;
+}
+.cfc-reading-source div { display: grid; gap: .2rem; }
+.cfc-reading-source span { color: #3c6566; }
+.cfc-reading-source strong { color: #123643; }
+.cfc-reading-source a { color: #075b57; text-decoration: underline; text-underline-offset: .18em; min-height: 44px; }
+.cfc-reading-source a:focus-visible { outline-color: #075b57; }
+.cfc-reading-more { padding-block: 2.1rem 3rem; }
+.cfc-reading-more h2 { margin: 0; font: 800 clamp(1.85rem, 4vw, 2.6rem)/1 var(--display, system-ui); }
+.cfc-reading-more-heading a, .cfc-reading-nav a { min-height: 44px; }
+.cfc-reading-more ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; padding: 0; list-style: none; margin: 1rem 0 0; }
+.cfc-reading-more li a {
+  height: 100%; min-height: 5.5rem; display: grid; grid-template-columns: 1fr auto;
+  align-content: center; gap: .25rem .5rem; border: 1px solid #456772; border-radius: 7px; padding: .8rem 1rem;
+}
+.cfc-reading-more li span { grid-column: 1/-1; color: #9fd4d4; }
+.cfc-reading-more li strong { font: 800 1.42rem/1.1 var(--display, system-ui); }
+.cfc-reading-empty h1 { margin: .6rem 0; }
+@media (max-width: 620px) {
+  .cfc-reading-photo { aspect-ratio: 1.58; }
+  .cfc-reading-more ul { grid-template-columns: 1fr; }
+  .cfc-reading-nav > span { font-size: .61rem; }
+}

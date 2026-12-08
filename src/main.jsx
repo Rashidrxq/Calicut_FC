@@ -11,11 +11,13 @@ import "./components/kit-theme.css";
 import { showClubIntro } from "./components/club-loader";
 import { App } from "./App";
 import { metadata } from "./route-meta";
+import { newsSlug } from "./lib/news-reader.js";
 const legacy = location.hash.startsWith("#/") ? location.hash.slice(2) : null;
 const path = location.pathname.replace(/^\/+|\/+$/g, "") || "home";
-const page = legacy && Object.hasOwn(metadata, legacy) ? legacy : path;
+const legacyPage = legacy && (Object.hasOwn(metadata, legacy) || newsSlug(legacy));
+const page = legacyPage ? legacy : path;
 const root = document.getElementById("root");
-if (legacy && Object.hasOwn(metadata, legacy)) {
+if (legacyPage) {
   location.replace((legacy === "home" ? "/" : "/" + legacy) + location.search);
 } else {
   if (Object.hasOwn(metadata, page)) showClubIntro();
@@ -23,7 +25,7 @@ if (legacy && Object.hasOwn(metadata, legacy)) {
     hydrateRoot(root, <App page={page} />);
   } else {
     const info = metadata[page];
-    document.title = info?.[0] || "Page unavailable | Calicut FC";
+    document.title = info?.[0] || (newsSlug(page) ? "Club dispatch | Calicut FC" : "Page unavailable | Calicut FC");
     createRoot(root).render(<App page={page} />);
   }
 }

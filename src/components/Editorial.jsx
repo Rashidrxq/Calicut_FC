@@ -3,9 +3,8 @@ import { MatchdayAnnouncement } from "./MatchdayAnnouncement";
 import { MatchdayGuide } from "./MatchdayGuide";
 import React, { useEffect, useRef, useState } from "react";
 import { news } from "../lib/public-editorial.js";
-import { resolvePublicMediaSrc, useLiveNews } from "../lib/public-api.js";
-import shield from "../assets/shield.webp";
-import match from "../assets/match.webp";
+import { useLiveNews } from "../lib/public-api.js";
+import { newsCover } from "./NewsArticle";
 import champions from "../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
 import { NewsHero } from "./NewsHero";
@@ -17,43 +16,31 @@ import { ClubStore } from "./ClubStore";
 import { FanRegistration } from "./FanRegistration";
 import { MatchTickets } from "./MatchTickets";
 import { MatchCentre, NextFixture, results } from "./Matches";
-const images = { shield, match, champions };
-export function NewsGrid() {
-  const liveNews = useLiveNews(news);
+export function NewsGrid({ articles }) {
   return (
     <div className="newsgrid">
-      {!liveNews.length && <p role="status">Club stories awaiting updates.</p>}
-      {liveNews.map((n) => (
-        <a className="story" key={n.title} href={articleHref(n)}>
-          <img src={n.imageUrl ? resolvePublicMediaSrc(n.imageUrl) : images[n.image]} alt="" loading="lazy" />
+      {!articles.length && <p role="status">Club stories awaiting updates.</p>}
+      {articles.map((n) => (
+        <a className="story" key={n.slug} href={articleHref(n)}>
+          <img src={newsCover(n)} alt="" loading="lazy" />
           <div className="metadata">
             {n.category} <span> / </span> {dateLabel(n.date)}
           </div>
           <h3>{n.title}</h3>
           <p>{n.summary}</p>
-          <strong>{n.source} ↗</strong>
+          <strong>Read story →</strong>
         </a>
       ))}
     </div>
   );
 }
-export function NewsArticle({ article }) {
-  return <article className="wrap block">
-    <a href="/news">← All news</a>
-    <header className="sectionhead">
-      <div><span className="kicker">{article.category} / <time dateTime={article.date}>{dateLabel(article.date)}</time></span><h1>{article.title}</h1></div>
-    </header>
-    {article.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-    <p><a href={article.sourceUrl}>Source: Khel Now ↗</a></p>
-    <p><a href="/fixtures">Fixtures & results →</a></p>
-  </article>;
-}
 export function NewsPage() {
+  const articles = useLiveNews(news);
   return <>
-    <NewsHero articles={news} images={images} />
+    <NewsHero articles={articles} cover={newsCover} />
     <section className="wrap block" id="all-news" aria-labelledby="all-news-title">
-      <div className="sectionhead"><div><span className="kicker">CALICUT FC / THE NEWSROOM</span><h2 id="all-news-title">All stories<span>.</span></h2></div><span className="kicker">{news.length} STORIES</span></div>
-      <NewsGrid />
+      <div className="sectionhead"><div><span className="kicker">CALICUT FC / THE NEWSROOM</span><h2 id="all-news-title">All stories<span>.</span></h2></div><span className="kicker">{articles.length} STORIES</span></div>
+      <NewsGrid articles={articles} />
     </section>
   </>;
 }
@@ -89,6 +76,7 @@ function Counter({ value, label }) {
   );
 }
 export function Home() {
+  const articles = useLiveNews(news);
   return (
     <>
       <HomeHero />
@@ -106,7 +94,7 @@ export function Home() {
           </div>
           <a href="/news">ALL NEWS ↗</a>
         </div>
-        <NewsGrid />
+        <NewsGrid articles={articles} />
       </section>
       <section className="wrap block potm-home" id="player-of-the-month">
         <MonthlyVote homepage />
