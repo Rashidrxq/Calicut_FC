@@ -31,6 +31,7 @@ export function MatchdayAnnouncement() {
   const live = useLiveFixtures(fixtures);
   const latest = useRef(live.upcoming);
   const dialogRef = useRef(null);
+  const titleRef = useRef(null);
   const [game, setGame] = useState(null);
 
   useEffect(() => {
@@ -64,12 +65,17 @@ export function MatchdayAnnouncement() {
   }, []);
 
   useEffect(() => {
-    if (game && dialogRef.current && !dialogRef.current.open) dialogRef.current.showModal();
+    if (game && dialogRef.current && !dialogRef.current.open) {
+      dialogRef.current.showModal();
+      titleRef.current?.focus({ preventScroll: true });
+    }
   }, [game]);
 
   if (!game) return null;
   const kickoff = game.kickoff ? new Date(game.kickoff) : null;
   const venue = game.venue && !/^(to be confirmed|tbc|tbd)$/i.test(game.venue.trim()) ? game.venue : null;
+  const stage = game.stage || "Upcoming fixture";
+  const final = /\bfinal\b/i.test(stage) && !/semi/i.test(stage);
   return <dialog
     className="cfc-announce"
     ref={dialogRef}
@@ -81,26 +87,37 @@ export function MatchdayAnnouncement() {
     }}
   >
     <div className="cfc-announce-inner">
-      <div className="cfc-announce-top">
-        <span><i aria-hidden="true" /> SUPER LEAGUE KERALA</span>
-        <button type="button" aria-label="Close matchday announcement" onClick={() => dialogRef.current?.close()}>
-          <X size={22} aria-hidden="true" />
-        </button>
+      <div className="cfc-announce-poster">
+        <div className="cfc-announce-top">
+          <span>SUPER LEAGUE<br />KERALA</span>
+          <button type="button" aria-label="Close matchday announcement" onClick={() => dialogRef.current?.close()}>
+            <X size={21} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="cfc-announce-heading">
+          <p className="cfc-announce-kicker">{final ? "MATCHDAY ANNOUNCEMENT" : stage}</p>
+          <h2 id="cfc-announce-title" tabIndex={-1} ref={titleRef}>{final ? "The final" : "Next match"}<span>.</span></h2>
+        </div>
+        <div className="cfc-announce-match">
+          <ClubBadge name={clubName} />
+          <span className="cfc-announce-versus">vs</span>
+          <ClubBadge name={game.opponent} />
+        </div>
       </div>
-      <p className="cfc-announce-kicker">CALICUT FC / MATCHDAY</p>
-      <h2 id="cfc-announce-title">{game.stage || "Next fixture"}</h2>
-      <div className="cfc-announce-match">
-        <ClubBadge name={clubName} />
-        <span className="cfc-announce-versus">vs</span>
-        <ClubBadge name={game.opponent} />
+      <div className="cfc-announce-stub">
+        <div id="cfc-announce-schedule" className="cfc-announce-details">
+          <span className="cfc-announce-detail-label">MATCH DETAILS</span>
+          {!kickoff && !venue
+            ? <p><CalendarDays size={16} aria-hidden="true" /> Kickoff and venue to be confirmed</p>
+            : <>
+              <p><CalendarDays size={16} aria-hidden="true" /> {kickoff
+                ? <time dateTime={game.kickoff}>{dayLabel.format(kickoff)} · {timeLabel.format(kickoff)} IST</time>
+                : "Kickoff to be confirmed"}</p>
+              <p><MapPin size={16} aria-hidden="true" /> {venue || "Venue to be confirmed"}</p>
+            </>}
+        </div>
+        <a className="cfc-announce-link" href="/fixtures">View fixtures <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
-      <div id="cfc-announce-schedule" className="cfc-announce-details">
-        <p><CalendarDays size={17} aria-hidden="true" /> {kickoff
-          ? <time dateTime={game.kickoff}>{dayLabel.format(kickoff)} · {timeLabel.format(kickoff)} IST</time>
-          : "Kickoff to be confirmed"}</p>
-        <p><MapPin size={17} aria-hidden="true" /> {venue || "Venue to be confirmed"}</p>
-      </div>
-      <a className="cfc-announce-link" href="/fixtures">View fixtures <ArrowUpRight size={18} aria-hidden="true" /></a>
     </div>
   </dialog>;
 }
