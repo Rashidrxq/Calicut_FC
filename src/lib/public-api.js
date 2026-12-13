@@ -189,13 +189,13 @@ export function useLiveSponsors() {
   return items;
 }
 
-export function useLiveSettings() {
-  const [settings, setSettings] = useState({});
+export function useLiveSettings(initial = {}) {
+  const [settings, setSettings] = useState(initial);
   useEffect(() => {
     let active = true;
     fetchPublic("/settings").then((rows) => {
-      if (!active || !Array.isArray(rows)) return;
-      setSettings(Object.fromEntries(rows.map((r) => [r.key, r.value])));
+      if (!active) return;
+      setSettings(Array.isArray(rows) ? Object.fromEntries(rows.map((r) => [r.key, r.value])) : {});
     });
     return () => {
       active = false;
