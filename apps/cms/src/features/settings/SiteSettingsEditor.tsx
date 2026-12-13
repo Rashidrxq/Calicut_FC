@@ -202,15 +202,6 @@ export function SiteSettingsEditor({ module }: { module: Module }) {
                 <Field label="Campaign Title"><input value={str('campaignTitle')} onChange={(e) => set('campaignTitle', e.target.value)} /></Field>
                 <Field label="Campaign Subtitle"><input value={str('campaignSubtitle')} onChange={(e) => set('campaignSubtitle', e.target.value)} /></Field>
               </div>
-              <h3>Opening announcement</h3>
-              <Field label="Show a featured story on the homepage"><input type="checkbox" checked={data.announcementEnabled === true} onChange={(e) => set('announcementEnabled', e.target.checked)} /></Field>
-              <Field label="Announcement title"><input maxLength={100} value={str('announcementTitle')} onChange={(e) => set('announcementTitle', e.target.value)} /></Field>
-              <Field label="Announcement summary"><textarea rows={2} maxLength={200} value={str('announcementSummary')} onChange={(e) => set('announcementSummary', e.target.value)} /></Field>
-              <Field label="Story path (for example, /news/match-report)"><input value={str('announcementHref')} onChange={(e) => set('announcementHref', e.target.value)} /></Field>
-              <Field label="Announcement image URL"><input value={str('announcementImage')} onChange={(e) => set('announcementImage', e.target.value)} /></Field>
-              <Field label="Image description"><input value={str('announcementImageAlt')} onChange={(e) => set('announcementImageAlt', e.target.value)} /></Field>
-              <Field label="Image credit text"><input value={str('announcementImageCredit')} onChange={(e) => set('announcementImageCredit', e.target.value)} /></Field>
-              <Field label="Image source URL"><input type="url" value={str('announcementImageSource')} onChange={(e) => set('announcementImageSource', e.target.value)} /></Field>
             </>
           )}
 
