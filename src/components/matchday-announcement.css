@@ -138,3 +138,13 @@ body:has(.cfc-announce[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cfc-announce[open] { animation: none; }
 }
+
+.cfc-announce-feature { border-color: #e2c7799c; --poster-mint: #f0d38a; }
+.cfc-announce-feature-head { padding: .65rem clamp(.9rem, 4vw, 1.4rem); background: #08252e; }
+.cfc-announce-feature-photo { margin: 0; position: relative; background: #06212b; }
+.cfc-announce-feature-photo img:not([hidden]) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.cfc-announce-feature-photo figcaption { position: absolute; bottom: .45rem; right: .5rem; }
+.cfc-announce-feature-photo:has(img[hidden]) figcaption { display: none; }
+.cfc-announce-feature-photo a { display: inline-flex; align-items: center; gap: .25rem; padding: .18rem .42rem; background: #061b24ef; color: #fff; font: 600 .68rem/1.4 var(--body, system-ui); }
+.cfc-announce-feature .cfc-announce-stub { border-top: 1px solid #d3b767; }
+.cfc-announce-feature h2 { font-size: clamp(1.65rem, 5vw, 2.8rem); line-height: .97; letter-spacing: -.02em; }

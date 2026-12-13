@@ -5,6 +5,7 @@ import squad from "../../data/squad.json";
 import honours from "../../data/honours.json";
 import { resolvePublicMediaSrc, useLiveHonours, useLivePlayers, useLiveSettings } from "../lib/public-api.js";
 import { crest } from "./Layout";
+import { homeAnnouncement } from "../lib/home-announcement.js";
 import "./home-hero.css";
 
 const featured = ["maximiliano-urruti", "emil-benny", "mirshad-michu"]
@@ -17,6 +18,7 @@ export function HomeHero() {
   const liveHonours = useLiveHonours(honours);
   const settings = useLiveSettings();
   const hp = settings?.homepage || {};
+  const announcement = homeAnnouncement(hp);
   const liveFeatured = ["maximiliano-urruti", "emil-benny", "mirshad-michu"]
     .map(slug => liveSquad.find(player => player.slug === slug)).filter(Boolean);
   const liveShield = liveHonours.find(honour => honour.year === 2026 && honour.season === 3) || shield;
@@ -29,9 +31,9 @@ export function HomeHero() {
     <div className="poster-layout">
       <div className="poster-intro">
         <p className="poster-city"><span aria-hidden="true" /> {hp.heroEyebrow || "KOZHIKODE, KERALA"}</p>
-        <h1 id="poster-title">{hp.heroHeadline ? hp.heroHeadline : <>Calicut<br /><em>Football</em><br />Club<span>.</span></>}</h1>
+        <h1 id="poster-title" className={hp.heroHeadline?.length > 18 ? "poster-title-long" : undefined}>{hp.heroHeadline ? hp.heroHeadline : <>Calicut<br /><em>Football</em><br />Club<span>.</span></>}</h1>
         <p className="poster-motto">{hp.heroSubheadline || <>Kerala’s passion.<br />One league. One vision.</>}</p>
-        <a className="poster-button" href="/club">Discover the club <span aria-hidden="true">↗</span></a>
+        <a className="poster-button" href={announcement?.href || "/club"}>{announcement ? "Read the story" : "Discover the club"} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="poster-athlete">{player ? <>
         <div className="poster-shirt-number" aria-hidden="true">{player.number}</div>
